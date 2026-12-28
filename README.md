@@ -114,3 +114,11 @@ node scripts/export-board.mjs https://your-site.example/api/board
 ```
 
 会同时更新 `data/board.json` 与 `public/data/board.json`，提交后静态托管即更新。
+
+## 部署状态（2026-12-28）
+
+- 线上网址：https://knowledge-network.karyllddx.workers.dev （Cloudflare Worker 单文件部署，前端内嵌，`/api/*` 同契约）
+- D1 数据库：`knowledge-network`，id `5eedfd68-198e-45ed-b3ad-e0268a95a6c7`，binding 名 `DB`
+- 写入鉴权：`ADMIN_TOKEN` 为 Worker secret，值存本地 `.admin-token`（已 gitignore，不进仓库）
+- 更新方式：重跑部署 helper `~/workspace/custom-connectors/custom.cloudflare/bin/deploy_knowledge_network.py`（幂等：复用 D1、重建表、按 `data/board.json` 全量重灌种子、重新上传 Worker）。注意全量重灌会覆盖 D1 中经 API 新增的数据，同步前先确保 `data/board.json` 是最新快照。
+- 日常新增走 `POST /api/entries`（Bearer ADMIN_TOKEN），attention_count 与共现自动维护。
