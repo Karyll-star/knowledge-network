@@ -22,3 +22,49 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: node scripts/deploy-cloudflare.mjs
+
+      - name: Trigger Obsidian sync (repository_dispatch)
+        env:
+          OBSIDIAN_GITHUB_REPO: ${{ vars.OBSIDIAN_GITHUB_REPO || 'Karyll-star/obsidian-my' }}
+          OBSIDIAN_GITHUB_TOKEN: ${{ secrets.OBSIDIAN_GITHUB_TOKEN }}
+          COMMIT_SHA: ${{ github.sha }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          node -e '
+            const repo = (process.env.OBSIDIAN_GITHUB_REPO || "").trim();
+            const token = (process.env.OBSIDIAN_GITHUB_TOKEN || "").trim();
+            if (!repo || !token) {
+              console.log("::notice::OBSIDIAN_GITHUB_TOKEN not configured; skipped Obsidian repository_dispatch.");
+              process.exit(0);
+            }
+            const firstLine = (process.env.COMMIT_MSG || "").split(/\r?\n/)[0].slice(0, 120);
+            (async () => {
+              const res = await fetch(`https://api.github.com/repos/${repo}/dispatches`, {
+                method: "POST",
+                headers: {
+                  authorization: `Bearer ${token}`,
+                  accept: "application/vnd.github+json",
+                  "x-github-api-version": "2022-11-28",
+                  "user-agent": "knowledge-network-deploy-action",
+                  "content-type": "application/json",
+                },
+                body: JSON.stringify({
+                  event_type: "knowledge-network-updated",
+                  client_payload: {
+                    source: "deploy-workflow",
+                    commit_sha: process.env.COMMIT_SHA || "",
+                    commit_message: firstLine,
+                    triggered_at: new Date().toISOString(),
+                  },
+                }),
+              });
+              if (!res.ok) {
+                const detail = await res.text().catch(() => "");
+                console.log(`::warning::Obsidian repository_dispatch failed (${res.status}): ${detail.slice(0, 200)}`);
+                process.exit(0);
+              }
+              console.log(`Dispatched knowledge-network-updated to ${repo} (HTTP ${res.status})`);
+            })().catch(err => {
+              console.log(`::warning::Obsidian repository_dispatch error: ${err.message}`);
+            });
+          '

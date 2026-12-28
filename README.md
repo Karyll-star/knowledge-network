@@ -108,7 +108,8 @@ npx wrangler pages dev public --d1 DB
 
 ## 同步到 Obsidian GitHub 仓库
 
-- 实时触发：在 Cloudflare Worker/Pages 设置 `OBSIDIAN_GITHUB_REPO` 与 secret `OBSIDIAN_GITHUB_TOKEN` 后，每次 `POST /api/entries` 写入成功都会异步触发目标仓库的 `repository_dispatch`（事件名 `knowledge-network-updated`）。
+- **快照推送自动触发（`deploy.yml`）**：在 `Karyll-star/knowledge-network` 仓库 `Settings -> Secrets and variables -> Actions -> Secrets` 添加 `OBSIDIAN_GITHUB_TOKEN`（仅授权 `Karyll-star/obsidian-my` 的 `Contents: Read and write`），每次推送 `data/board.json` 完成部署后会自动发送 `repository_dispatch`（`knowledge-network-updated`）。
+- **API 写入自动触发（Worker）**：在 Cloudflare Worker 同时设置 `OBSIDIAN_GITHUB_REPO` 与 secret `OBSIDIAN_GITHUB_TOKEN` 后，每次 `POST /api/entries` 写入成功也会异步触发同一事件。
 - 手动本地导出：
   ```bash
   node scripts/export-obsidian.mjs --source data/board.json --out "AI+/mind"

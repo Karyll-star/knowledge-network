@@ -126,11 +126,11 @@ export default {
         return new Response(bytes, { headers });
       }
       if (path === "/api/board" && request.method === "GET")
-        return json(await getBoard(env.DB));
+        return json(await getBoard(env.DB), 200, request, true);
       if (path === "/api/terms" && request.method === "GET")
-        return json({ terms: (await getBoard(env.DB)).terms });
+        return json({ terms: await getTerms(env.DB) }, 200, request, true);
       if (path === "/data/board.json" && request.method === "GET")
-        return json(await getBoard(env.DB));
+        return json(await getBoard(env.DB), 200, request, true);
       if (path === "/api/entries" && request.method === "POST") {
         const denied = requireAdmin(request, env);
         if (denied) return denied;

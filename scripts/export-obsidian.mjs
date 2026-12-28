@@ -210,7 +210,6 @@ function renderTermDoc(t, relatedEntries, termStemMap) {
   const lastAtt = String(t.last_attention_at || "").slice(0, 10) || undefined;
 
   const fm = {
-    kn_term_id: t.id ?? undefined,
     domain: t.domain || "未分类",
     attention_count: t.attention_count ?? 0,
     last_attention_at: lastAtt,
@@ -377,16 +376,15 @@ async function main() {
   mkdirSync(entriesDir, { recursive: true });
   if (opts.withTerms) mkdirSync(termsDir, { recursive: true });
 
-  // Deduplicate sanitized term filenames deterministically if collisions ever occur.
+  // Deduplicate sanitized term filenames deterministically (case-insensitive safe on Windows/macOS, independent of volatile term IDs).
   const termStemMap = new Map();
-  const usedTermStems = new Set();
-  for (const t of terms) {
-    let stem = termStem(t.name);
-    if (usedTermStems.has(stem.toLowerCase())) {
-      stem = `${stem}-${t.id ?? usedTermStems.size}`;
-    }
-    usedTermStems.add(stem.toLowerCase());
-    termStemMap.set(t.name, stem);
+  const stemCounts = new Map();
+  for (const t of [...terms].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))) {
+    const base = termStem(t.name);
+    const key = base.toLowerCase();
+    const count = (stemCounts.get(key) || 0) + 1;
+    stemCounts.set(key, count);
+    termStemMap.set(t.name, count === 1 ? base : `${base}-${count}`);
   }
 
   // Index term -> related entries (matching frontend logic).
