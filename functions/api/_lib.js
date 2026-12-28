@@ -135,38 +135,7 @@ async function runBatched(db, stmts) {
   }
 }
 
-export async function triggerObsidianSync(env, payload = {}) {
-  const repo = String(env?.OBSIDIAN_GITHUB_REPO || "").trim();
-  const token = String(env?.OBSIDIAN_GITHUB_TOKEN || "").trim();
-  if (!repo || !token) return { triggered: false, reason: "not_configured" };
-  try {
-    const res = await fetch(`https://api.github.com/repos/${repo}/dispatches`, {
-      method: "POST",
-      headers: {
-        authorization: `Bearer ${token}`,
-        accept: "application/vnd.github+json",
-        "x-github-api-version": "2022-11-28",
-        "user-agent": "knowledge-network-worker",
-        "content-type": "application/json",
-      },
-      body: JSON.stringify({
-        event_type: "knowledge-network-updated",
-        client_payload: payload,
-      }),
-    });
-    if (!res.ok) {
-      const detail = await res.text().catch(() => "");
-      console.error(`obsidian dispatch failed (${res.status}): ${detail.slice(0, 200)}`);
-      return { triggered: false, status: res.status };
-    }
-    return { triggered: true, status: res.status };
-  } catch (err) {
-    console.error("obsidian dispatch error:", err);
-    return { triggered: false, error: String(err?.message || err) };
-  }
-}
-
-export async function addEntry(db, body, ctx = {}) {
+export async function addEntry(db, body) {
   const { date, type, title, summary = "", detail_md = "", source_url = null, terms = [] } = body || {};
   if (!date || !title || !["news", "question"].includes(type))
     return json({ error: "date, title and type(news|question) are required" }, 400);
@@ -207,11 +176,13 @@ export async function addEntry(db, body, ctx = {}) {
     }
   }
 
-  let termsTouched = 0;
   const mentionedList = [...mentioned.values()];
-  if (mentionedList.length) {
-    // Batch upsert all mentioned terms and retrieve their IDs in one roundtrip.
-    const upsertSql = `INSERT INTO terms (name,domain,explanation,attention_count,last_attention_at)
+  if (!mentionedList.length) {
+    return json({ ok: true, id: entryId, terms_touched: 0 }, 201);
+  }
+
+  // Batch upsert all mentioned terms and retrieve their IDs in one roundtrip.
+  const upsertSql = `INSERT INTO terms (name,domain,explanation,attention_count,last_attention_at)
      VALUES (?1,?2,?3,1,?4)
      ON CONFLICT(name) DO UPDATE SET
        domain=CASE WHEN excluded.domain<>'' THEN excluded.domain ELSE terms.domain END,
@@ -219,53 +190,31 @@ export async function addEntry(db, body, ctx = {}) {
        attention_count=terms.attention_count+1,
        last_attention_at=excluded.last_attention_at
      RETURNING id`;
-    const upsertStmts = mentionedList.map(t =>
-      db.prepare(upsertSql).bind(t.name, t.domain || "", t.explanation || "", now)
-    );
-    const upsertResults = await db.batch(upsertStmts);
-    const termIds = [];
-    for (const res of upsertResults) {
-      const row = res.results?.[0];
-      if (row?.id != null) termIds.push(row.id);
-    }
+  const upsertStmts = mentionedList.map(t =>
+    db.prepare(upsertSql).bind(t.name, t.domain || "", t.explanation || "", now)
+  );
+  const upsertResults = await db.batch(upsertStmts);
+  const termIds = [];
+  for (const res of upsertResults) {
+    const row = res.results?.[0];
+    if (row?.id != null) termIds.push(row.id);
+  }
 
-    // Batch entry_terms and pairwise cooccurrences into minimal D1 roundtrips.
-    const sorted = [...new Set(termIds)].sort((a, b) => a - b);
-    termsTouched = sorted.length;
-    const linkSql = "INSERT OR IGNORE INTO entry_terms (entry_id,term_id) VALUES (?1,?2)";
-    const coocSql = `INSERT INTO term_cooccurrences (term_a_id,term_b_id,count,last_seen_at) VALUES (?1,?2,1,?3)
+  // Batch entry_terms and pairwise cooccurrences into minimal D1 roundtrips.
+  const sorted = [...new Set(termIds)].sort((a, b) => a - b);
+  const linkSql = "INSERT OR IGNORE INTO entry_terms (entry_id,term_id) VALUES (?1,?2)";
+  const coocSql = `INSERT INTO term_cooccurrences (term_a_id,term_b_id,count,last_seen_at) VALUES (?1,?2,1,?3)
      ON CONFLICT(term_a_id,term_b_id) DO UPDATE SET count=count+1,last_seen_at=excluded.last_seen_at`;
-    const writeStmts = [];
-    for (const tid of sorted) {
-      writeStmts.push(db.prepare(linkSql).bind(entryId, tid));
-    }
-    for (let i = 0; i < sorted.length; i++) {
-      for (let j = i + 1; j < sorted.length; j++) {
-        writeStmts.push(db.prepare(coocSql).bind(sorted[i], sorted[j], now));
-      }
-    }
-    await runBatched(db, writeStmts);
+  const writeStmts = [];
+  for (const tid of sorted) {
+    writeStmts.push(db.prepare(linkSql).bind(entryId, tid));
   }
-
-  const { env, waitUntil } = ctx || {};
-  const canDispatch = Boolean(env?.OBSIDIAN_GITHUB_REPO && env?.OBSIDIAN_GITHUB_TOKEN);
-  if (canDispatch) {
-    const task = triggerObsidianSync(env, {
-      entry_id: entryId,
-      date,
-      type,
-      title,
-      terms_touched: termsTouched,
-      triggered_at: now,
-    });
-    if (typeof waitUntil === "function") waitUntil(task);
-    else await task;
+  for (let i = 0; i < sorted.length; i++) {
+    for (let j = i + 1; j < sorted.length; j++) {
+      writeStmts.push(db.prepare(coocSql).bind(sorted[i], sorted[j], now));
+    }
   }
+  await runBatched(db, writeStmts);
 
-  return json({
-    ok: true,
-    id: entryId,
-    terms_touched: termsTouched,
-    obsidian_sync: canDispatch ? "dispatched" : "disabled",
-  }, 201);
+  return json({ ok: true, id: entryId, terms_touched: sorted.length }, 201);
 }
