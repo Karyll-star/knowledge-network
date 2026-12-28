@@ -103,16 +103,6 @@ npx wrangler pages dev public --d1 DB
 | `ADMIN_TOKEN` | 写入接口口令（Cloudflare secret / Vercel env） |
 | `DATABASE_URL` | 仅 Vercel：Postgres 连接串 |
 | `DB`（binding） | 仅 Cloudflare：D1 数据库绑定，见 `wrangler.toml` |
-| `OBSIDIAN_GITHUB_REPO` | 可选：接收实时同步事件的 Obsidian GitHub 仓库（如 `Karyll-star/obsidian-my`） |
-| `OBSIDIAN_GITHUB_TOKEN` | 可选（Cloudflare secret）：仅授权目标 Obsidian 仓库 `Contents: Read and write` 的 Fine-grained PAT，`POST /api/entries` 成功后异步发送 `repository_dispatch`（`knowledge-network-updated`）触发同步 |
-
-## 同步到 Obsidian GitHub 仓库
-
-- 实时触发：在 Cloudflare Worker/Pages 设置 `OBSIDIAN_GITHUB_REPO` 与 secret `OBSIDIAN_GITHUB_TOKEN` 后，每次 `POST /api/entries` 写入成功都会异步触发目标仓库的 `repository_dispatch`（事件名 `knowledge-network-updated`）。
-- 手动本地导出：
-  ```bash
-  node scripts/export-obsidian.mjs --source data/board.json --out "AI+/mind"
-  ```
 
 ## 刷新静态快照
 
