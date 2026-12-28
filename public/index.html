@@ -169,7 +169,7 @@ body.dragging,body.dragging *{user-select:none!important;-webkit-user-select:non
   font-size:12px;color:var(--muted);line-height:1.48;margin-top:3px;flex-shrink:0;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
-.summary.expanded{overflow-y:auto;cursor:default}
+.summary.expanded{height:auto;min-height:134px;max-height:760px;overflow-y:auto;cursor:default}
 .summary.expanded b{white-space:normal}
 .summary.expanded .sum{display:block;-webkit-line-clamp:unset;overflow:visible}
 .summary .tags{margin-top:auto;padding-top:7px;white-space:nowrap;overflow:hidden;flex-shrink:0}
@@ -1048,12 +1048,12 @@ function buildTimeline(){
     for(let ri=0;ri<b.rows.length;ri++){
       const row=b.rows[ri];
       for(let ci=0;ci<row.length;ci++){
-        const e=row[ci],x=ci*(cardW+GAP),exp=e.id===expandedId,h=exp?EXPAND_H:TITLE_H;
+        const e=row[ci],x=ci*(cardW+GAP),exp=e.id===expandedId,h=exp?EXPAND_H:TITLE_H,sumH=exp?"auto":`${TITLE_H}px`;
         const sx=AXIS_X-GAP-(ci+1)*(SUM_W+GAP)+GAP;
         const isNews=e.type==="news",typeCls=isNews?"type-news":"type-question",typeLabel=isNews?"新闻":"问题";
         const termCount=(e.terms||[]).length;
         layout.cards.set(e.id,{x,y:ry,w:cardW,h});
-        parts.push(`<div class="summary${exp?" expanded selected":""}" data-open="${e.id}" data-sum="${e.id}" style="left:${sx}px;top:${ry}px;width:${SUM_W}px;height:${h}px"><div class="sum-top"><span class="sum-kind"><span class="kdot ${isNews?"news":"question"}"></span>${typeLabel}</span><span class="sum-cnt">${termCount} 词</span></div><b>${esc(e.title)}</b><div class="sum">${esc(e.summary||"")}</div><div class="tags">${buildTagHtml(e.terms||[],exp)}</div></div>`);
+        parts.push(`<div class="summary${exp?" expanded selected":""}" data-open="${e.id}" data-sum="${e.id}" style="left:${sx}px;top:${ry}px;width:${SUM_W}px;height:${sumH}"><div class="sum-top"><span class="sum-kind"><span class="kdot ${isNews?"news":"question"}"></span>${typeLabel}</span><span class="sum-cnt">${termCount} 词</span></div><b>${esc(e.title)}</b><div class="sum">${esc(e.summary||"")}</div><div class="tags">${buildTagHtml(e.terms||[],exp)}</div></div>`);
         parts.push(`<article class="card ${typeCls}${exp?" expanded":""}" data-card="${e.id}" style="left:${x}px;top:${ry}px;width:${cardW}px;height:${h}px"><div class="card-head" data-toggle="${e.id}"><span class="head-left"><span class="type-pill"><span class="type-dot"></span>${typeLabel}</span></span><span class="head-right"><span class="meta-date">${esc(e.date)}</span>${e.source_url?`<a class="src-link" href="${esc(e.source_url)}" target="_blank" rel="noopener">来源 ${ICON_EXT}</a>`:""}<span class="chev" aria-hidden="true">${ICON_CHEVRON}</span></span></div><div class="card-main"><h2 class="card-title" data-toggle="${e.id}">${esc(e.title)}</h2><div class="card-extra">${exp?`<div class="body">${getRenderedMd(e)}</div>`:""}</div></div></article>`);
       }
       ry+=b.rowHs[ri]+GAP;
@@ -1115,11 +1115,11 @@ function setExpanded(nextId){
         if(row[ci].id===expandedId){rowH=EXPAND_H;break;}
       }
       for(let ci=0;ci<row.length;ci++){
-        const e=row[ci],h=e.id===expandedId?EXPAND_H:TITLE_H,x=ci*(cardW+GAP);
+        const e=row[ci],exp=e.id===expandedId,h=exp?EXPAND_H:TITLE_H,x=ci*(cardW+GAP);
         const ref=domRefs.items.get(e.id);
         if(ref){
           ref.sumEl.style.top=ry+"px";
-          ref.sumEl.style.height=h+"px";
+          ref.sumEl.style.height=exp?"auto":TITLE_H+"px";
           ref.cardEl.style.top=ry+"px";
           ref.cardEl.style.height=h+"px";
         }
