@@ -6,3 +6,5 @@ node_modules/
 !.env.example
 seed.sql
 .admin-token
+.sync-state.json
+__pycache__/
