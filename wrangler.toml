@@ -1,0 +1,14 @@
+# Cloudflare Pages + D1 deployment template.
+# 1) npx wrangler d1 create knowledge-network   -> paste database_id below
+# 2) npx wrangler d1 execute knowledge-network --file=schema.sql --remote
+# 3) node scripts/seed-d1.mjs > seed.sql && npx wrangler d1 execute knowledge-network --file=seed.sql --remote
+# 4) Set secret: npx wrangler pages secret put ADMIN_TOKEN
+# 5) Deploy: npx wrangler pages deploy public --project-name knowledge-network
+name = "knowledge-network"
+compatibility_date = "2026-12-28"
+pages_build_output_dir = "public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "knowledge-network"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
