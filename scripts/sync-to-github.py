@@ -27,7 +27,50 @@ def call(method, path, body=None):
     except urllib.error.HTTPError as e:
         return e.code, json.loads(e.read().decode() or "{}")
 
+STATE = os.path.expanduser("~/workspace/knowledge-network/.sync-state.json")
+
+def pull_first():
+    """Pull user-side GitHub changes before pushing (standing rule 2026-12-28).
+    State file records last-seen remote blob shas. A file is pulled only when
+    remote changed since last sync and local did not; both-changed is reported
+    as conflict and local is kept. Board snapshots are excluded (overwritten)."""
+    import hashlib
+    state = {}
+    if os.path.exists(STATE):
+        state = json.load(open(STATE))
+    s, d = call("GET", f"/repos/{REPO}/git/trees/main?recursive=1")
+    if s != 200:
+        print("pull check failed", s); return []
+    pulled, new_state = [], {}
+    for t in d.get("tree", []):
+        if t["type"] != "blob":
+            continue
+        new_state[t["path"]] = t["sha"]
+        if t["path"] in ("data/board.json", "public/data/board.json"):
+            continue
+        p = os.path.join(ROOT, t["path"])
+        local = None
+        if os.path.exists(p):
+            data = open(p, "rb").read()
+            local = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+        if local == t["sha"]:
+            continue
+        if state.get(t["path"]) == t["sha"]:
+            continue  # remote unchanged; local edit wins, will push
+        if local is not None and state.get(t["path"]) not in (None, local):
+            print("CONFLICT both changed, keep local:", t["path"]); continue
+        s2, d2 = call("GET", f"/repos/{REPO}/contents/{t['path']}")
+        if s2 != 200:
+            print("pull failed", t["path"], s2); continue
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "wb") as f:
+            f.write(base64.b64decode(d2["content"]))
+        pulled.append(t["path"]); print("pulled", t["path"])
+    json.dump(new_state, open(STATE, "w"))
+    return pulled
+
 def main():
+    pull_first()
     with open(sys.argv[1]) as f:
         raw = json.load(f)
     data = raw.get("data", raw)
