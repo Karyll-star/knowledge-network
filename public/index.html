@@ -8,8 +8,9 @@
 :root{--bg:#eef1f6;--card:#fff;--ink:#1c2430;--muted:#6b7686;--line:#d8dee8;--accent:#3b6fd4}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:linear-gradient(160deg,#dfe8f5,#f3e9e2 55%,#e4efe6)}
-#viewport{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab}
+#viewport{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #viewport.dragging{cursor:grabbing}
+body.dragging,body.dragging *{user-select:none!important;-webkit-user-select:none!important}
 #world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 .axis{position:absolute;width:3px;background:linear-gradient(#9db6d8,#c9a68a);border-radius:2px}
 .axis::after{content:"▼";position:absolute;bottom:-26px;left:-7px;color:#c9a68a;font-size:16px}
@@ -27,11 +28,12 @@ html,body{height:100%;overflow:hidden;font-family:-apple-system,"PingFang SC","M
 .summary.expanded .tags{white-space:normal;overflow:visible}
 .tag.more{background:#dfe7f5;color:#35507e;font-weight:600}
 .tag{display:inline-block;background:#e8eef9;color:#35507e;border-radius:999px;padding:1px 8px;font-size:11px;margin:3px 3px 0 0;cursor:pointer}
-.card{position:absolute;background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgba(50,70,110,.16);padding:18px 20px;overflow:hidden;contain:layout style}
+.card{position:absolute;background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgba(50,70,110,.16);padding:18px 20px;overflow:hidden;contain:layout style;display:flex;flex-direction:column}
 .card .meta{font-size:12px;color:var(--muted);margin-bottom:6px}
 .card h2{font-size:19px;line-height:1.4;cursor:pointer}
-.card .expand-btn{margin-top:10px;border:1px solid var(--line);background:#f4f7fc;border-radius:999px;padding:5px 14px;font-size:13px;cursor:pointer}
-.card .body{margin-top:14px;overflow-y:auto;line-height:1.75;font-size:15px;padding-right:6px}
+.card > h2:hover{color:var(--accent)}
+.card .card-extra{flex:1;min-height:0;display:flex;flex-direction:column}
+.card .body{flex:1;min-height:0;margin-top:14px;overflow-y:auto;line-height:1.75;font-size:15px;padding-right:6px}
 .card .body h2{font-size:19px;margin:18px 0 8px;cursor:default}
 .card .body h3{font-size:16.5px;margin:14px 0 6px}
 .card .body p{margin:8px 0}
@@ -51,7 +53,7 @@ html,body{height:100%;overflow:hidden;font-family:-apple-system,"PingFang SC","M
 .wikilink.missing{color:#a0a8b5;border-bottom-style:dotted}
 .hashtag{color:#7a5fb0;cursor:pointer}
 #puzzle{position:absolute}
-#toolbar{position:fixed;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;background:rgba(255,255,255,.75);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8);border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(50,70,110,.18);z-index:20}
+#toolbar{position:fixed;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;background:rgba(255,255,255,.75);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8);border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(50,70,110,.18);z-index:20;user-select:none;-webkit-user-select:none}
 #toolbar button{border:0;background:transparent;padding:7px 15px;border-radius:999px;font-size:14px;cursor:pointer;color:var(--ink)}
 #toolbar button:hover{background:rgba(59,111,212,.12)}
 #toolbar .title{font-weight:700;padding:7px 10px}
@@ -63,7 +65,7 @@ html,body{height:100%;overflow:hidden;font-family:-apple-system,"PingFang SC","M
 #panel .art{padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
 #panel .art b{font-size:15px;line-height:1.45;display:block}
 #panel .art span{font-size:12.5px;color:var(--muted);line-height:1.55;display:block;margin-top:3px}
-#ball{display:none}
+#ball,#ballmenu{display:none;user-select:none;-webkit-user-select:none}
 @media(max-width:768px){
  #toolbar{display:none}
  #ball{display:flex;position:fixed;right:18px;bottom:26px;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.8);backdrop-filter:blur(12px);box-shadow:0 10px 26px rgba(50,70,110,.28);z-index:25;align-items:center;justify-content:center;font-size:22px;cursor:pointer;touch-action:none}
@@ -433,7 +435,7 @@ function buildTimeline(){
         const sx=AXIS_X-GAP-(ci+1)*(SUM_W+GAP)+GAP;
         layout.cards.set(e.id,{x,y:ry,w:cardW,h});
         parts.push(`<div class="summary${exp?" expanded selected":""}" data-open="${e.id}" data-sum="${e.id}" style="left:${sx}px;top:${ry}px;width:${SUM_W}px;height:${h}px"><b>${esc(e.title)}</b><div class="sum">${esc(e.summary||"")}</div><div class="tags">${buildTagHtml(e.terms||[],exp)}</div></div>`);
-        parts.push(`<article class="card" data-card="${e.id}" style="left:${x}px;top:${ry}px;width:${cardW}px;height:${h}px"><div class="meta">${esc(e.date)} · ${e.type==="news"?"新闻":"问题"}${e.source_url?` · <a href="${esc(e.source_url)}" target="_blank" rel="noopener">来源</a>`:""}</div><h2 data-toggle="${e.id}">${esc(e.title)}</h2><div class="card-extra">${exp?`<div class="body" style="height:${EXPAND_H-130}px">${getRenderedMd(e)}</div><button class="expand-btn" data-toggle="${e.id}">收起</button>`:`<button class="expand-btn" data-toggle="${e.id}">展开阅读</button>`}</div></article>`);
+        parts.push(`<article class="card" data-card="${e.id}" style="left:${x}px;top:${ry}px;width:${cardW}px;height:${h}px"><div class="meta">${esc(e.date)} · ${e.type==="news"?"新闻":"问题"}${e.source_url?` · <a href="${esc(e.source_url)}" target="_blank" rel="noopener">来源</a>`:""}</div><h2 data-toggle="${e.id}">${esc(e.title)}</h2><div class="card-extra">${exp?`<div class="body">${getRenderedMd(e)}</div>`:""}</div></article>`);
       }
       ry+=b.rowHs[ri]+GAP;
     }
@@ -470,9 +472,7 @@ function updateCardContent(id,exp){
   ref.sumEl.classList.toggle("expanded",exp);
   ref.sumEl.classList.toggle("selected",exp);
   ref.tagsEl.innerHTML=buildTagHtml(e.terms||[],exp);
-  ref.extraEl.innerHTML=exp
-    ?`<div class="body" style="height:${EXPAND_H-130}px">${getRenderedMd(e)}</div><button class="expand-btn" data-toggle="${e.id}">收起</button>`
-    :`<button class="expand-btn" data-toggle="${e.id}">展开阅读</button>`;
+  ref.extraEl.innerHTML=exp?`<div class="body">${getRenderedMd(e)}</div>`:"";
 }
 
 function setExpanded(nextId){
@@ -588,14 +588,21 @@ function openEntry(id){
 }
 
 /* ---------- gestures: tap vs drag arbitration ---------- */
-let pointers=new Map(),drag=null,pinch=null,moved=false;
+let pointers=new Map(),drag=null,pinch=null,moved=false,suppressClick=false;
+viewport.addEventListener("selectstart",e=>e.preventDefault());
+viewport.addEventListener("dragstart",e=>e.preventDefault());
+viewport.addEventListener("click",e=>{if(suppressClick){e.preventDefault();e.stopPropagation();suppressClick=false;}},true);
 viewport.addEventListener("pointerdown",e=>{
+  if(e.pointerType==="mouse"&&e.button!==0)return;
+  suppressClick=false;
   pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pointers.size===2){const p=[...pointers.values()];
-    pinch={d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),k:view.k,cx:(p[0].x+p[1].x)/2,cy:(p[0].y+p[1].y)/2,vx:view.x,vy:view.y};drag=null;}
+    pinch={d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),k:view.k,cx:(p[0].x+p[1].x)/2,cy:(p[0].y+p[1].y)/2,vx:view.x,vy:view.y};
+    drag=null;moved=true;viewport.classList.add("dragging");document.body.classList.add("dragging");
+    window.getSelection?.()?.removeAllRanges();}
   else{drag={sx:e.clientX,sy:e.clientY,vx:view.x,vy:view.y,target:e.target};moved=false;}
 });
-viewport.addEventListener("pointermove",e=>{
+addEventListener("pointermove",e=>{
   if(!pointers.has(e.pointerId))return;
   pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pinch&&pointers.size===2){const p=[...pointers.values()];
@@ -605,19 +612,25 @@ viewport.addEventListener("pointermove",e=>{
     view.y=pinch.cy-(pinch.cy-pinch.vy)*(k/pinch.k);view.k=k;scheduleView();moved=true;return;}
   if(!drag)return;
   const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
-  if(!moved&&Math.hypot(dx,dy)<6)return;
-  moved=true;viewport.classList.add("dragging");
+  if(!moved){
+    if(Math.hypot(dx,dy)<6)return;
+    moved=true;viewport.classList.add("dragging");document.body.classList.add("dragging");
+    window.getSelection?.()?.removeAllRanges();
+    try{viewport.setPointerCapture(e.pointerId);}catch{}
+  }
   view.x=drag.vx+dx;view.y=drag.vy+dy;scheduleView();
 });
 function endPointer(e){
+  if(!pointers.has(e.pointerId))return;
   pointers.delete(e.pointerId);
   if(pointers.size<2)pinch=null;
-  viewport.classList.remove("dragging");
+  if(!pointers.size){viewport.classList.remove("dragging");document.body.classList.remove("dragging");}
   if(drag&&!moved)handleTap(drag.target);
+  else if(moved){suppressClick=true;setTimeout(()=>{suppressClick=false;},0);}
   drag=null;
 }
-viewport.addEventListener("pointerup",endPointer);
-viewport.addEventListener("pointercancel",endPointer);
+addEventListener("pointerup",endPointer);
+addEventListener("pointercancel",endPointer);
 viewport.addEventListener("wheel",e=>{
   if(!e.ctrlKey&&!e.metaKey){
     const scroller=e.target.closest(".card .body, .summary.expanded");
