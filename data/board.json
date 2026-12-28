@@ -1,6 +1,38 @@
 {
  "entries": [
   {
+   "created_at": "2026-12-28T12:03:06.281Z",
+   "date": "2026-12-28",
+   "detail_md": "---\ndate: 2026-12-28\ntype: news\ntags: [增量落地晚报, AI工具, JEPA]\n---\n\n# 增量落地晚报 2026-12-28\n\n> [!note] 只报增量，不重复当天早报；每条写清是什么、怎么用或避什么坑。\n\n## 1. Agent-Reach：给编程 Agent 一双读中文互联网的眼睛\n\n[[Agent-Reach]] 今日 GitHub 新增约 1913 星（Trending 日榜抓取口径）。它是一个 MIT 开源的 CLI，让 Claude Code、Codex、Cursor 等编程 Agent 以只读方式读取 14 个渠道：默认可用 B站、V2EX、GitHub、YouTube 与普通网页，可选小红书、雪球、Boss 直聘、小宇宙、LinkedIn、Reddit，Twitter/Facebook/Instagram 为实验性渠道。它不发帖、不评论，登录态只存在本机 `~/.agent-reach/`，零 API 费用；语音转写需自备 Groq 等 Key。\n\n避坑：要读登录后内容就得交出 [[Cookie]]，即使只留本机也应只用小号并定期撤销；PyPI 上同名 `agent-reach` 包不是这个项目，只能从 GitHub 安装；README 推广的付费云端版与本地零费用路径是两回事。星数高不等于每个渠道现在都可用，装好先测真正需要的两三个渠道。\n\n来源：https://github.com/Panniantong/Agent-Reach\n\n## 2. 码班 Maban v1.2.0：强模型当班头、便宜模型并行干活\n\nL站今日新帖。[[码班]]（Maban / codingBot）v1.2.0，AGPL-3.0 完整开源、无账号体系与付费墙。思路是降 [[Token]] 成本：前沿强模型做「班头」拆需求与验收，便宜模型在隔离的 [[Git worktree]] 中并行写代码；桌面端基于 Electron + [[MCP]]，还能用底层 [[UIA]] 路径加固定控件编号操控 Windows 软件（作者自测钉钉 162 个控件扫描 0.06s，能走 Invoke/Value 接口就不动真鼠标），并自动截图检查 WPS/PPT 排版。\n\n避坑：Windows 10/11 有安装包含增量更新，macOS（Apple 芯片）需克隆源码自行打包；评论指出暂不能自动拉取模型、只有深色主题，作者称下版补模型拉取。0.06s 为作者自测数字。\n\n来源：https://linux.do/t/topic/3442983\n\n## 3. SSH Tool v1.0.0：Rust 原生 SSH 客户端 + 自建加密同步\n\nL站今日新帖。[[SSH Tool]] 用 [[Rust]] + [[GPUI]] 写的原生跨平台终端客户端，GPL-3.0 完整开源，刚发 v1.0.0。功能包括多协议分组管理、双栏 [[SFTP]] 文件管理、免 Agent 实时监控（每 3 秒采集 CPU/内存/网络/磁盘）、AI 运维助手（默认本地离线指南，建议命令只填入不自动回车），以及自建 [[端到端加密]] 云同步（Argon2id + AES-256-GCM，服务端只存密文；同步服务端为单 Rust 文件 + SQLite WAL，1C1G 小鸡可跑；不登录、断网时本地功能 100% 可用）。Windows 安装包 9.8MB、内存约 22MB。\n\n避坑：个人构建无苹果公证与 Windows 代码签名，首次打开会弹无法验证/SmartScreen，可自行编译或按帖子方法放行；暂无 Linux 桌面端与 Intel Mac 包（作者称 Linux 版预计次日排期）；多标签同时执行命令尚不支持。\n\n来源：https://linux.do/t/topic/3441916\n\n## 4. inclusionAI Duo v1.2 权重放出：全双工音视频世界模型\n\n蚂蚁 inclusionAI 今日按计划放出 [[Duo]] v1.2 权重。Duo 是「互惠世界模型」（Reciprocal World Model），面向实时全双工音视频对话：持续感知音视频输入、自然轮替、能打断、能回答所见内容。v1.2 号称可无固定时长连续生成且画面不随时间退化，对话轮替更自然。三版权重：`Duo-1.2-causal-base`（完整包，含 Intent、编解码与语音识别）、`Duo-1.2-distill`（4 步蒸馏叠加层，需配合 base）、`Duo-1.2-distill-quant`（FP8 量化版）；流式推理代码在仓库 vLLM-Omni 分支。\n\n避坑：流式推理配置要 8 张 NVIDIA GPU，全量权重约 154GB，本地基本跑不了；代码 Apache-2.0，但权重是 MiniMax H3 社区许可（蒸馏版源于 MiniMax H3 初始化），不是宽松开源许可，商用前先读许可；启动脚本启用 trust_remote_code，只加载可信权重。当 [[世界模型]] 路线进展看，不当可落地工具。\n\n来源：https://github.com/inclusionAI/Duo\n\n## 5. RelayRouter 限免：客户端免费四模型，新人额度有门槛\n\nL站今日帖。[[RelayRouter]] 的 Agent 客户端限时免费四个模型：gpt-4o、gpt-6-luna、deepseek-v4.1-flash、gemini-3.5-flash-lite；同时上架 kimi-k3.2-flash 与 hy4.1-flash 的中转 API。新人额度 $0.5 需回 L站帖留站内 ID 且须通过 L站注册、注册 7 天内、未领过；每周 $2 代金券与 $5 学生额度本月均已领完，1 月 1 日恢复；所谓「最高 50 元」是三项相加，非学生最高约 16.7 元，额度 30 天有效。\n\n避坑：老大没有 L站账号，新人 $0.5 这条用不上；中转站会经手全部请求内容，敏感代码别喂；价格与倍率以其模型广场实时页面为准。\n\n来源：https://linux.do/t/topic/3442295\n\n## 6. 深读：本地编码 Agent 脚手架越重、强模型越吃亏\n\nGreg Herlein 12 月 26 日的对照实验：同一本地模型 qwen4-code（Ollama，上下文 131072，temperature 1），六轮、每轮 7 个 Go/Rust 任务各 3 次，隐藏测试隔离运行。最近四轮 [[pi]] 通过 87%，为小模型设计的 [[itsy]] 通过 69%，itsy 输入 [[Token]] 为 pi 的 3-6 倍、模型调用 2.5-4 倍。主因之一是 itsy 对编码任务把 temperature 设为 0.1 导致打转：某任务改回 1.0 后通过从 1/8 升到 7/10。作者结论：小模型需要的帮助对大模型是税，约 20 个工具、60 行写入上限、中途引导消息都在拖慢强模型。\n\n边界：单模型、单机器、小样本；itsy 本为 8B-35B 小模型设计，本实验对该场景不说明问题。落地启示：按模型强弱分层配置工具数、温度与写入上限，并用自己的任务集复测。\n\n来源：https://blog.herlein.com/post/itsy-vs-pi-local-coding-agent-benchmark/\n\n## JEPA 与具身智能\n\n### Roll-JEPA 放出训练与评测代码，结果仍未复现\n\n[[Roll-JEPA]] 团队 12 月 27 日放出训练与评测代码。JEPA 复现追踪站 12 月 28 日复核：其 MT50 91.7%（按任务计、按层级计 88.8%），RoboTwin 2.0 逐行重算清洁条件成功 2158、随机条件成功 2092，与公布计数一致。但追踪站未找到训练好的策略权重，也未做模拟器复跑或同场景对照，所以状态是「代码可查、计数可核、结果未独立复现」。\n\n来源：https://jepa.fyi/replications/\n\n### 浙大 INTACT-Zero\n\n截至今日，[[INTACT-Zero]] 的论文、训练代码、权重、成功率统计、第三方复现五项仍无实质新进展：公开仓库仍只有展示网站与演示视频，匹配的论文、代码与权重未核实。不凑旧闻，继续盯。\n",
+   "id": 18,
+   "source_url": null,
+   "summary": "Agent-Reach、码班、SSH Tool、Duo v1.2 权重、RelayRouter 限免与 pi/itsy 对照实测；JEPA 板块 Roll-JEPA 代码放出、INTACT-Zero 无进展。",
+   "terms": [
+    "Agent-Reach",
+    "Cookie",
+    "码班",
+    "Git worktree",
+    "UIA",
+    "MCP",
+    "SSH Tool",
+    "Rust",
+    "GPUI",
+    "SFTP",
+    "端到端加密",
+    "Duo",
+    "世界模型",
+    "RelayRouter",
+    "pi",
+    "itsy",
+    "Token",
+    "Roll-JEPA",
+    "INTACT-Zero"
+   ],
+   "title": "增量落地晚报 2026-12-28",
+   "type": "news",
+   "updated_at": "2026-12-28T12:03:06.281Z"
+  },
+  {
    "created_at": "2026-12-28T11:11:19.186Z",
    "date": "2026-12-28",
    "detail_md": "---\ndate: 2026-12-28\ntype: question\ntags: [电子/电路, 电子/电磁防护]\n---\n\n## 先定义\n\n- **EMP（电磁脉冲）**：极短时间内释放的强电磁场，核爆高空爆炸或专用装置产生。变化的磁场在导体里感应出高压大电流，本质是「隔空给电路灌进一记浪涌」。\n- **模电**：处理连续信号的模拟电路，见 [[模电]]。\n\n## 结论：有效，且模拟前端常是最脆弱的一环\n\n1. **耦合靠导线**：EMP 感应电压正比于导线回路面积与长度。模拟前端连着传感器、天线、长线缆，等于自带接收天线；数字电路多在板内短走线，耦合弱得多。\n2. **PN 结整流**：模拟器件的结会把射频脉冲整流成直流偏移，放大器输出直接饱和、偏置点漂移，脉冲过后还要等电容充放电恢复——「没烧但瞎了几秒到几分钟」。\n3. **击穿**：感应电压超过结的反向击穿或栅氧耐压就永久损坏。运放输入端、ADC 输入脚（见 [[ADC]]）是常见死亡点。\n4. **闩锁**：CMOS 模拟芯片可能触发寄生可控硅闩锁，电源短路烧毁，直到断电才恢复。\n\n## 但「模拟」不等于「脆弱」\n\n- **真空管**几乎免疫 EMP：没有半导体结，电极间距大、耐压高。冷战时期苏联战机用电子管，抗核爆 EMP 是原因之一（另一原因是当时半导体工艺落后）。\n- **分立器件**（大功率晶体管、二极管）结面积大、耐压高，比集成 CMOS 结实。\n- **数字电路同样会死**：现代 CPU 是几十亿个纳米级晶体管，栅氧极薄，对浪涌同样敏感；只是它通常躲在电源和接口保护之后，不直面外界。\n\n## 防护（军工/航天标准做法）\n\n- 金属屏蔽外壳（法拉第笼）+ 所有进线经滤波/浪涌抑制（TVS 管、气体放电管）\n- 光纤隔离代替铜线传输，斩断耦合路径\n- 接口串联电阻限流、钳位二极管到电源轨\n- 关键系统冗余与断电重启自恢复\n\n一句话：EMP 打的是「连接外界的长导体 + 敏感半导体结」，模拟前端两样都占，所以先受伤；但老式电子管模拟设备反而是全场最抗打的。\n\n相关：[[EMP]] [[模电]] [[数电]] [[ADC]]",
@@ -317,10 +349,218 @@
  ],
  "terms": [
   {
-   "attention_count": 3,
+   "attention_count": 1,
    "cooccurrences": [
     {
-     "count": 2,
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "端到端加密"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "码班"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Agent-Reach"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Cookie"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Duo"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Git worktree"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "GPUI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "itsy"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "pi"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Roll-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SFTP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SSH Tool"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Token"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "UIA"
+    }
+   ],
+   "domain": "AI工具/API中转",
+   "entry_ids": [
+    18
+   ],
+   "explanation": "模型API中转服务，请求内容经其服务器，敏感代码不宜喂",
+   "id": 79,
+   "last_attention_at": "2026-12-28T04:00:00.000Z",
+   "name": "RelayRouter",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "端到端加密"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "码班"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Cookie"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Duo"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Git worktree"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "GPUI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "itsy"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "pi"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RelayRouter"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Roll-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SFTP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SSH Tool"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Token"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "UIA"
+    }
+   ],
+   "domain": "AI工具/Agent联网阅读",
+   "entry_ids": [
+    18
+   ],
+   "explanation": "MIT开源CLI，让编程Agent只读B站、小红书、YouTube等14个渠道，登录态只存本机",
+   "id": 68,
+   "last_attention_at": "2026-12-28T04:00:00.000Z",
+   "name": "Agent-Reach",
+   "relations": []
+  },
+  {
+   "attention_count": 4,
+   "cooccurrences": [
+    {
+     "count": 3,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "INTACT-Zero"
     },
@@ -328,6 +568,11 @@
      "count": 1,
      "last_seen_at": "2026-12-27T04:00:00.000Z",
      "name": "本地推理"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "端到端加密"
     },
     {
      "count": 1,
@@ -357,6 +602,11 @@
     {
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "码班"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "密码分析"
     },
     {
@@ -372,12 +622,22 @@
     {
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "视频监督"
     },
     {
      "count": 1,
      "last_seen_at": "2026-12-27T04:00:00.000Z",
      "name": "循环架构"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Agent-Reach"
     },
     {
      "count": 1,
@@ -392,7 +652,27 @@
     {
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Cookie"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Duo"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "Engram"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Git worktree"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "GPUI"
     },
     {
      "count": 1,
@@ -403,6 +683,11 @@
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "itsy"
     },
     {
      "count": 1,
@@ -422,7 +707,47 @@
     {
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "pi"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "RAG"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RelayRouter"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Roll-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SFTP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SSH Tool"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Token"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "UIA"
     },
     {
      "count": 1,
@@ -430,16 +755,329 @@
      "name": "VLA"
     }
    ],
-   "domain": "Agent/协议",
+   "domain": "AI工具/协议",
    "entry_ids": [
     3,
     4,
-    8
+    8,
+    18
    ],
-   "explanation": "模型上下文协议，Agent 调用外部工具的标准接口",
+   "explanation": "Model Context Protocol，Agent连接外部工具与数据源的协议",
    "id": 19,
    "last_attention_at": "2026-12-28T04:00:00.000Z",
    "name": "MCP",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "端到端加密"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Agent-Reach"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Cookie"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Duo"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Git worktree"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "GPUI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "itsy"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "pi"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RelayRouter"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Roll-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SFTP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SSH Tool"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Token"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "UIA"
+    }
+   ],
+   "domain": "AI工具/编程Agent",
+   "entry_ids": [
+    18
+   ],
+   "explanation": "Maban：强模型拆需求验收、便宜模型在隔离worktree并行写代码的桌面端",
+   "id": 70,
+   "last_attention_at": "2026-12-28T04:00:00.000Z",
+   "name": "码班",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "端到端加密"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "码班"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Agent-Reach"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Cookie"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Duo"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Git worktree"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "GPUI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "itsy"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RelayRouter"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Roll-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SFTP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SSH Tool"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Token"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "UIA"
+    }
+   ],
+   "domain": "AI工具/编程Agent",
+   "entry_ids": [
+    18
+   ],
+   "explanation": "极简编程Agent，工具少、提示短",
+   "id": 80,
+   "last_attention_at": "2026-12-28T04:00:00.000Z",
+   "name": "pi",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "端到端加密"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "码班"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Agent-Reach"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Cookie"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Duo"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Git worktree"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "GPUI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "pi"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RelayRouter"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Roll-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SFTP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SSH Tool"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Token"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "UIA"
+    }
+   ],
+   "domain": "AI工具/编程Agent",
+   "entry_ids": [
+    18
+   ],
+   "explanation": "为小本地模型设计的Rust编程Agent，护栏与引导较多",
+   "id": 81,
+   "last_attention_at": "2026-12-28T04:00:00.000Z",
+   "name": "itsy",
    "relations": []
   },
   {
@@ -753,98 +1391,6 @@
    "last_attention_at": "2026-12-28T04:00:00.000Z",
    "name": "Computer Use",
    "relations": []
-  },
-  {
-   "attention_count": 3,
-   "cooccurrences": [
-    {
-     "count": 3,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "JEPA"
-    },
-    {
-     "count": 3,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "VLA"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "主动感知"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "π1"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "动作原生预训练"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-27T04:00:00.000Z",
-     "name": "机器人基础模型"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-27T04:00:00.000Z",
-     "name": "具身智能"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-27T04:00:00.000Z",
-     "name": "可编程感官"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "视频监督"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-27T04:00:00.000Z",
-     "name": "INTACT-Zero"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "RUA"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-27T04:00:00.000Z",
-     "name": "V-JEPA"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "WAM"
-    }
-   ],
-   "domain": "世界模型",
-   "entry_ids": [
-    2,
-    7,
-    12
-   ],
-   "explanation": "智能体内部对世界如何运转的模型，用来预测、规划和想象后果。",
-   "id": 11,
-   "last_attention_at": "2026-12-28T04:00:00.000Z",
-   "name": "世界模型",
-   "relations": [
-    {
-     "from": "JEPA",
-     "label": "一条路线",
-     "to": "世界模型"
-    },
-    {
-     "from": "世界模型",
-     "label": "支撑规划",
-     "to": "具身智能"
-    }
-   ]
   },
   {
    "attention_count": 2,
@@ -1226,6 +1772,110 @@
     {
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "端到端加密"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "码班"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Agent-Reach"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Cookie"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Git worktree"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "GPUI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "itsy"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "pi"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RelayRouter"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Roll-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SFTP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SSH Tool"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Token"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "UIA"
+    }
+   ],
+   "domain": "世界模型/全双工交互",
+   "entry_ids": [
+    18
+   ],
+   "explanation": "inclusionAI的互惠世界模型，实时全双工音视频对话，v1.2权重2026-12-28放出",
+   "id": 78,
+   "last_attention_at": "2026-12-28T04:00:00.000Z",
+   "name": "Duo",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "Pages"
     },
     {
@@ -1564,7 +2214,7 @@
    "relations": []
   },
   {
-   "attention_count": 4,
+   "attention_count": 5,
    "cooccurrences": [
     {
      "count": 3,
@@ -1572,14 +2222,19 @@
      "name": "具身智能"
     },
     {
-     "count": 2,
+     "count": 3,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "JEPA"
+     "name": "MCP"
     },
     {
      "count": 2,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "MCP"
+     "name": "世界模型"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "JEPA"
     },
     {
      "count": 2,
@@ -1590,6 +2245,11 @@
      "count": 1,
      "last_seen_at": "2026-12-27T04:00:00.000Z",
      "name": "本地推理"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "端到端加密"
     },
     {
      "count": 1,
@@ -1619,6 +2279,11 @@
     {
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "码班"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "密码分析"
     },
     {
@@ -1630,11 +2295,6 @@
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "世界动作模型"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-27T04:00:00.000Z",
-     "name": "世界模型"
     },
     {
      "count": 1,
@@ -1654,12 +2314,37 @@
     {
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Agent-Reach"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "Computer Use"
     },
     {
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Cookie"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Duo"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "Engram"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Git worktree"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "GPUI"
     },
     {
      "count": 1,
@@ -1670,6 +2355,11 @@
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "itsy"
     },
     {
      "count": 1,
@@ -1689,7 +2379,47 @@
     {
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "pi"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "RAG"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RelayRouter"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Roll-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SFTP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SSH Tool"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Token"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "UIA"
     },
     {
      "count": 1,
@@ -1702,9 +2432,10 @@
     2,
     4,
     6,
-    8
+    8,
+    18
    ],
-   "explanation": "浙大 RoboParty 约18M参数纯仿真训练的机器人策略，代码权重未放",
+   "explanation": "浙大RoboParty的约18M参数纯仿真训练机器人策略，论文代码权重仍未公开",
    "id": 12,
    "last_attention_at": "2026-12-28T04:00:00.000Z",
    "name": "INTACT-Zero",
@@ -1713,6 +2444,288 @@
      "from": "INTACT-Zero",
      "label": "重点跟踪",
      "to": "JEPA"
+    }
+   ]
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "端到端加密"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "码班"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Agent-Reach"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Cookie"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Duo"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Git worktree"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "GPUI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "itsy"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "pi"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RelayRouter"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SFTP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SSH Tool"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Token"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "UIA"
+    }
+   ],
+   "domain": "具身智能/JEPA",
+   "entry_ids": [
+    18
+   ],
+   "explanation": "JEPA路线机器人策略，2026-12-27放出训练评测代码，权重未放、未复现",
+   "id": 83,
+   "last_attention_at": "2026-12-28T04:00:00.000Z",
+   "name": "Roll-JEPA",
+   "relations": []
+  },
+  {
+   "attention_count": 4,
+   "cooccurrences": [
+    {
+     "count": 3,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "JEPA"
+    },
+    {
+     "count": 3,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "VLA"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "主动感知"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "π1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "动作原生预训练"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "端到端加密"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-27T04:00:00.000Z",
+     "name": "机器人基础模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-27T04:00:00.000Z",
+     "name": "具身智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-27T04:00:00.000Z",
+     "name": "可编程感官"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "码班"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "视频监督"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Agent-Reach"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Cookie"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Duo"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Git worktree"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "GPUI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "itsy"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "pi"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RelayRouter"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Roll-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RUA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SFTP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SSH Tool"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Token"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "UIA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-27T04:00:00.000Z",
+     "name": "V-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "WAM"
+    }
+   ],
+   "domain": "具身智能/世界模型",
+   "entry_ids": [
+    2,
+    7,
+    12,
+    18
+   ],
+   "explanation": "学习环境动态并预测未来状态的模型，是JEPA等路线的核心",
+   "id": 11,
+   "last_attention_at": "2026-12-28T04:00:00.000Z",
+   "name": "世界模型",
+   "relations": [
+    {
+     "from": "JEPA",
+     "label": "一条路线",
+     "to": "世界模型"
+    },
+    {
+     "from": "世界模型",
+     "label": "支撑规划",
+     "to": "具身智能"
     }
    ]
   },
@@ -3622,6 +4635,110 @@
     {
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "端到端加密"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "码班"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Agent-Reach"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Cookie"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Duo"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Git worktree"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "GPUI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "itsy"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "pi"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RelayRouter"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Roll-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SFTP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SSH Tool"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "UIA"
+    }
+   ],
+   "domain": "大模型/计量",
+   "entry_ids": [
+    18
+   ],
+   "explanation": "模型处理文本的基本单位，决定成本与上下文占用",
+   "id": 82,
+   "last_attention_at": "2026-12-28T04:00:00.000Z",
+   "name": "Token",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "多Agent"
     },
     {
@@ -3926,6 +5043,526 @@
    "id": 29,
    "last_attention_at": "2026-12-28T04:00:00.000Z",
    "name": "Hugging Face",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "端到端加密"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "码班"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Agent-Reach"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Cookie"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Duo"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "GPUI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "itsy"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "pi"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RelayRouter"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Roll-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SFTP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SSH Tool"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Token"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "UIA"
+    }
+   ],
+   "domain": "开发工具/Git",
+   "entry_ids": [
+    18
+   ],
+   "explanation": "同一仓库多个独立工作目录，适合多Agent并行改代码互不干扰",
+   "id": 71,
+   "last_attention_at": "2026-12-28T04:00:00.000Z",
+   "name": "Git worktree",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "端到端加密"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "码班"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Agent-Reach"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Cookie"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Duo"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Git worktree"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "itsy"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "pi"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RelayRouter"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Roll-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SFTP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SSH Tool"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Token"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "UIA"
+    }
+   ],
+   "domain": "开发工具/UI框架",
+   "entry_ids": [
+    18
+   ],
+   "explanation": "Zed团队的Rust GPU加速UI框架",
+   "id": 75,
+   "last_attention_at": "2026-12-28T04:00:00.000Z",
+   "name": "GPUI",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "端到端加密"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "码班"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Agent-Reach"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Cookie"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Duo"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Git worktree"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "GPUI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "itsy"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "pi"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RelayRouter"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Roll-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SFTP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SSH Tool"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Token"
+    }
+   ],
+   "domain": "开发工具/桌面自动化",
+   "entry_ids": [
+    18
+   ],
+   "explanation": "Windows UI Automation控件接口，可不移动鼠标直接调用控件",
+   "id": 72,
+   "last_attention_at": "2026-12-28T04:00:00.000Z",
+   "name": "UIA",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "端到端加密"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "码班"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Agent-Reach"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Cookie"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Duo"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Git worktree"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "GPUI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "itsy"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "pi"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RelayRouter"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Roll-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SFTP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Token"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "UIA"
+    }
+   ],
+   "domain": "开发工具/远程运维",
+   "entry_ids": [
+    18
+   ],
+   "explanation": "Rust+GPUI原生SSH客户端，带SFTP、免Agent监控与自建加密同步",
+   "id": 73,
+   "last_attention_at": "2026-12-28T04:00:00.000Z",
+   "name": "SSH Tool",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "端到端加密"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "码班"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Agent-Reach"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Cookie"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Duo"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Git worktree"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "GPUI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "itsy"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "pi"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RelayRouter"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Roll-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SSH Tool"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Token"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "UIA"
+    }
+   ],
+   "domain": "开发工具/远程运维",
+   "entry_ids": [
+    18
+   ],
+   "explanation": "基于SSH的安全文件传输协议",
+   "id": 76,
+   "last_attention_at": "2026-12-28T04:00:00.000Z",
+   "name": "SFTP",
    "relations": []
   },
   {
@@ -4491,6 +6128,318 @@
    "id": 36,
    "last_attention_at": "2026-12-28T04:00:00.000Z",
    "name": "NVMe",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "端到端加密"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "码班"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Agent-Reach"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Cookie"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Duo"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Git worktree"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "GPUI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "itsy"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "pi"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RelayRouter"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Roll-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SFTP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SSH Tool"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Token"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "UIA"
+    }
+   ],
+   "domain": "编程语言",
+   "entry_ids": [
+    18
+   ],
+   "explanation": "强调内存安全与性能的系统编程语言",
+   "id": 74,
+   "last_attention_at": "2026-12-28T04:00:00.000Z",
+   "name": "Rust",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "码班"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Agent-Reach"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Cookie"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Duo"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Git worktree"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "GPUI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "itsy"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "pi"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RelayRouter"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Roll-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SFTP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SSH Tool"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Token"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "UIA"
+    }
+   ],
+   "domain": "网络安全/加密",
+   "entry_ids": [
+    18
+   ],
+   "explanation": "只有通信两端能解密，服务端只存密文",
+   "id": 77,
+   "last_attention_at": "2026-12-28T04:00:00.000Z",
+   "name": "端到端加密",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "端到端加密"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "码班"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Agent-Reach"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Duo"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Git worktree"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "GPUI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "itsy"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "pi"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RelayRouter"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Roll-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SFTP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SSH Tool"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Token"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "UIA"
+    }
+   ],
+   "domain": "网络安全/登录态",
+   "entry_ids": [
+    18
+   ],
+   "explanation": "网站登录凭证，交给工具即等于交出账号会话，应只用小号",
+   "id": 69,
+   "last_attention_at": "2026-12-28T04:00:00.000Z",
+   "name": "Cookie",
    "relations": []
   },
   {
