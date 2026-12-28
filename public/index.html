@@ -15,12 +15,17 @@ html,body{height:100%;overflow:hidden;font-family:-apple-system,"PingFang SC","M
 .axis::after{content:"▼";position:absolute;bottom:-26px;left:-7px;color:#c9a68a;font-size:16px}
 .date-dot{position:absolute;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--accent);transform:translate(-6px,0)}
 .date-label{position:absolute;font-weight:700;font-size:20px;color:#33415c;white-space:nowrap}
-.summary{position:absolute;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7);border-radius:18px;padding:16px;box-shadow:0 8px 28px rgba(50,70,110,.14)}
-.summary h3{font-size:15px;margin-bottom:10px;color:#33415c}
-.summary .item{padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
-.summary .item:hover{background:rgba(59,111,212,.06)}
-.summary .item b{font-size:13.5px;display:block;line-height:1.45}
-.summary .item span{font-size:12.5px;color:var(--muted);line-height:1.5;display:block;margin-top:2px}
+.summary{position:absolute;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7);border-radius:18px;padding:14px 16px;box-shadow:0 8px 28px rgba(50,70,110,.14);overflow:hidden;cursor:pointer}
+.summary:hover{background:rgba(255,255,255,.95)}
+.summary.selected{border-color:var(--accent);box-shadow:0 10px 30px rgba(59,111,212,.28)}
+.summary b{font-size:13.5px;display:block;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.summary .sum{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.summary.expanded{overflow-y:auto;cursor:default}
+.summary.expanded b{white-space:normal}
+.summary.expanded .sum{display:block;-webkit-line-clamp:unset;overflow:visible}
+.summary .tags{margin-top:5px;white-space:nowrap;overflow:hidden}
+.summary.expanded .tags{white-space:normal;overflow:visible}
+.tag.more{background:#dfe7f5;color:#35507e;font-weight:600}
 .tag{display:inline-block;background:#e8eef9;color:#35507e;border-radius:999px;padding:1px 8px;font-size:11px;margin:3px 3px 0 0;cursor:pointer}
 .card{position:absolute;background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgba(50,70,110,.16);padding:18px 20px;overflow:hidden}
 .card .meta{font-size:12px;color:var(--muted);margin-bottom:6px}
@@ -88,7 +93,7 @@ let expandedId=null;
 const world=$("#world"),viewport=$("#viewport");
 const isMobile=()=>innerWidth<=768;
 const CARD_W=()=>isMobile()?680:560, PER_ROW=()=>isMobile()?2:4;
-const TITLE_H=118, EXPAND_H=760, GAP=28, AXIS_X=-170, SUM_X=-560, SUM_W=330;
+const TITLE_H=118, EXPAND_H=760, GAP=28, AXIS_X=-170, SUM_W=330;
 let layout={cards:new Map(),dates:[],puzzle:{x:0,y:0,r:0},bounds:null};
 
 /* ---------- data ---------- */
@@ -251,14 +256,22 @@ function render(){
   for(const b of blocks){
     html+=`<div class="date-dot" style="left:${AXIS_X}px;top:${b.y+8}px"></div>
       <div class="date-label" style="left:${AXIS_X+26}px;top:${b.y}px">${b.date}</div>`;
-    html+=`<div class="summary" style="left:${SUM_X}px;top:${b.y+40}px;width:${SUM_W}px;min-height:${b.h-40}px">
-      <h3>${b.date} 概要</h3>${b.list.map(e=>`<div class="item" data-open="${e.id}"><b>${esc(e.title)}</b>
-      <span>${esc(e.summary||"")}</span>${(e.terms||[]).map(t=>`<span class="tag" data-term="${esc(t)}">${esc(t)}</span>`).join("")}</div>`).join("")}</div>`;
     let ry=b.y+64;
     b.rows.forEach((row,ri)=>{
       row.forEach((e,ci)=>{
         const x=ci*(CARD_W()+GAP),h=e.id===expandedId?EXPAND_H:TITLE_H;
         layout.cards.set(e.id,{x,y:ry,w:CARD_W(),h});
+        const sx=AXIS_X-GAP-(ci+1)*(SUM_W+GAP)+GAP, exp=e.id===expandedId;
+        const terms=e.terms||[];
+        let tagHtml;
+        if(exp){tagHtml=terms.map(t=>`<span class="tag" data-term="${esc(t)}">${esc(t)}</span>`).join("");}
+        else{let used=0,shown=[];
+          for(const t of terms){const w=[...t].length*12+26;if(used+w>SUM_W-84)break;used+=w;shown.push(t);}
+          tagHtml=shown.map(t=>`<span class="tag" data-term="${esc(t)}">${esc(t)}</span>`).join("")+
+            (terms.length>shown.length?`<span class="tag more">+${terms.length-shown.length}</span>`:"");}
+        html+=`<div class="summary${exp?" expanded selected":""}" data-open="${e.id}" style="left:${sx}px;top:${ry}px;width:${SUM_W}px;height:${h}px">
+          <b>${esc(e.title)}</b><div class="sum">${esc(e.summary||"")}</div>
+          <div class="tags">${tagHtml}</div></div>`;
         html+=`<article class="card" data-card="${e.id}" style="left:${x}px;top:${ry}px;width:${CARD_W()}px;height:${h}px">
           <div class="meta">${e.date} · ${e.type==="news"?"新闻":"问题"}${e.source_url?` · <a href="${esc(e.source_url)}" target="_blank" rel="noopener">来源</a>`:""}</div>
           <h2 data-toggle="${e.id}">${esc(e.title)}</h2>
@@ -272,7 +285,7 @@ function render(){
     layout.dates.push({date:b.date,y:b.y,h:b.h});
   }
   const pz=drawPuzzle(0,0);
-  const pcx=SUM_X-pz.R-160,pcy=pz.R+10;
+  const pcx=AXIS_X-GAP-PER_ROW()*(SUM_W+GAP)-pz.R-120,pcy=pz.R+10;
   layout.puzzle={x:pcx,y:pcy,r:pz.R};
   const pz2=drawPuzzle(pcx,pcy);
   world.innerHTML=pz2.svg+html;
