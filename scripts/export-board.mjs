@@ -11,13 +11,21 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 const src = process.argv[2] || "board-export.json";
 let raw;
-if (/^https?:\/\//.test(src)) raw = await (await fetch(src)).json();
-else raw = JSON.parse(readFileSync(src, "utf8"));
+if (/^https?:\/\//.test(src)) {
+  const res = await fetch(src);
+  if (!res.ok) throw new Error(`fetch ${src} failed: ${res.status}`);
+  raw = await res.json();
+} else {
+  raw = JSON.parse(readFileSync(src, "utf8"));
+}
 const board = raw.data ?? raw;
 if (!Array.isArray(board.entries) || !Array.isArray(board.terms))
   throw new Error("source must contain entries[] and terms[]");
 board.entries.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.id - b.id);
-const out = JSON.stringify({ generated_at: new Date().toISOString().slice(0, 10), ...board }, null, 1);
+const payload = { generated_at: new Date().toISOString().slice(0, 10), ...board };
+const pretty = JSON.stringify(payload, null, 1);
+const minified = JSON.stringify(payload);
 mkdirSync("data", { recursive: true }); mkdirSync("public/data", { recursive: true });
-writeFileSync("data/board.json", out); writeFileSync("public/data/board.json", out);
-console.log(`snapshot refreshed: ${board.entries.length} entries, ${board.terms.length} terms`);
+writeFileSync("data/board.json", pretty);
+writeFileSync("public/data/board.json", minified);
+console.log(`snapshot refreshed: ${board.entries.length} entries, ${board.terms.length} terms (public ${minified.length} B, saved ${pretty.length - minified.length} B)`);

@@ -44,4 +44,9 @@ CREATE TABLE IF NOT EXISTS board_meta (
   value TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_entries_date ON entries(date);
+CREATE INDEX IF NOT EXISTS idx_entries_date_id ON entries(date, id);
 CREATE INDEX IF NOT EXISTS idx_terms_domain ON terms(domain);
+CREATE INDEX IF NOT EXISTS idx_terms_attention ON terms(attention_count DESC, name);
+CREATE INDEX IF NOT EXISTS idx_entry_terms_term ON entry_terms(term_id);
+CREATE INDEX IF NOT EXISTS idx_term_relations_to ON term_relations(to_term_id);
+CREATE INDEX IF NOT EXISTS idx_term_cooccurrences_b ON term_cooccurrences(term_b_id);

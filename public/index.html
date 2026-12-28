@@ -15,8 +15,8 @@ html,body{height:100%;overflow:hidden;font-family:-apple-system,"PingFang SC","M
 .axis::after{content:"▼";position:absolute;bottom:-26px;left:-7px;color:#c9a68a;font-size:16px}
 .date-dot{position:absolute;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--accent);transform:translate(-6px,0)}
 .date-label{position:absolute;font-weight:700;font-size:20px;color:#33415c;white-space:nowrap}
-.summary{position:absolute;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7);border-radius:18px;padding:14px 16px;box-shadow:0 8px 28px rgba(50,70,110,.14);overflow:hidden;cursor:pointer}
-.summary:hover{background:rgba(255,255,255,.95)}
+.summary{position:absolute;background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.85);border-radius:18px;padding:14px 16px;box-shadow:0 8px 28px rgba(50,70,110,.14);overflow:hidden;cursor:pointer;contain:layout style}
+.summary:hover{background:#fff}
 .summary.selected{border-color:var(--accent);box-shadow:0 10px 30px rgba(59,111,212,.28)}
 .summary b{font-size:13.5px;display:block;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .summary .sum{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -27,7 +27,7 @@ html,body{height:100%;overflow:hidden;font-family:-apple-system,"PingFang SC","M
 .summary.expanded .tags{white-space:normal;overflow:visible}
 .tag.more{background:#dfe7f5;color:#35507e;font-weight:600}
 .tag{display:inline-block;background:#e8eef9;color:#35507e;border-radius:999px;padding:1px 8px;font-size:11px;margin:3px 3px 0 0;cursor:pointer}
-.card{position:absolute;background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgba(50,70,110,.16);padding:18px 20px;overflow:hidden}
+.card{position:absolute;background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgba(50,70,110,.16);padding:18px 20px;overflow:hidden;contain:layout style}
 .card .meta{font-size:12px;color:var(--muted);margin-bottom:6px}
 .card h2{font-size:19px;line-height:1.4;cursor:pointer}
 .card .expand-btn{margin-top:10px;border:1px solid var(--line);background:#f4f7fc;border-radius:999px;padding:5px 14px;font-size:13px;cursor:pointer}
@@ -74,7 +74,7 @@ html,body{height:100%;overflow:hidden;font-family:-apple-system,"PingFang SC","M
 </style>
 </head>
 <body>
-<div id="viewport"><div id="world"></div></div>
+<div id="viewport"><div id="world"><div id="puzzle-layer"></div><div id="timeline-layer"></div></div></div>
 <nav id="toolbar"><span class="title">知识网络白板</span>
 <button data-nav="puzzle">知识拼图</button><button data-nav="timeline">时间轴</button>
 <button data-nav="all">全览</button><button data-nav="rank">关注榜</button></nav>
@@ -86,30 +86,109 @@ html,body{height:100%;overflow:hidden;font-family:-apple-system,"PingFang SC","M
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ESC_MAP={"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"};
+const UNESC_MAP={"&amp;":"&","&lt;":"<","&gt;":">","&quot;":'"',"&#39;":"'"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>ESC_MAP[c]);
+const unesc=s=>s.replace(/&(?:amp|lt|gt|quot|#39);/g,m=>UNESC_MAP[m]);
+
 let BOARD={entries:[],terms:[]};
 let view={x:0,y:0,k:1};
 let expandedId=null;
+let lastMobile=null;
+let viewRaf=0;
+
 const world=$("#world"),viewport=$("#viewport");
+const puzzleLayer=$("#puzzle-layer"),timelineLayer=$("#timeline-layer");
+const panelEl=$("#panel"),panelBody=$("#panelBody"),ballMenu=$("#ballmenu");
+
 const isMobile=()=>innerWidth<=768;
 const CARD_W=()=>isMobile()?680:560, PER_ROW=()=>isMobile()?2:4;
 const TITLE_H=118, EXPAND_H=760, GAP=28, AXIS_X=-170, SUM_W=330;
-let layout={cards:new Map(),dates:[],puzzle:{x:0,y:0,r:0},bounds:null};
 
-/* ---------- data ---------- */
+let layout={cards:new Map(),dates:[],puzzle:{x:0,y:0,r:0},bounds:null};
+let index={
+  termMap:new Map(),
+  entryMap:new Map(),
+  termEntries:new Map(),
+  domainTerms:new Map(),
+  byDate:[],
+  mdCache:new Map()
+};
+let puzzleState={el:null,R:0};
+let domRefs={axis:null,blocks:[],items:new Map()};
+
+/* ---------- data & indexing ---------- */
+function cmpDateDesc(a,b){return b.date<a.date?-1:b.date>a.date?1:b.id-a.id;}
+function indexBoard(){
+  const termMap=new Map(),entryMap=new Map(),termEntries=new Map(),domainTerms=new Map();
+  const byDateMap=new Map();
+  BOARD.entries.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.id-b.id);
+  for(const e of BOARD.entries){
+    entryMap.set(e.id,e);
+    let list=byDateMap.get(e.date);
+    if(!list){list=[];byDateMap.set(e.date,list);}
+    list.push(e);
+  }
+  const byDate=[...byDateMap.keys()].sort().map(date=>({date,entries:byDateMap.get(date)}));
+  for(const t of BOARD.terms){
+    termMap.set(t.name,t);
+    const seenParts=new Set();
+    for(const part of (t.domain||"").split("/")){
+      if(!part||seenParts.has(part))continue;
+      seenParts.add(part);
+      let list=domainTerms.get(part);
+      if(!list){list=[];domainTerms.set(part,list);}
+      list.push(t);
+    }
+  }
+  const termEntrySets=new Map();
+  const addLink=(termName,entry)=>{
+    let set=termEntrySets.get(termName);
+    if(!set){set=new Set();termEntrySets.set(termName,set);}
+    set.add(entry);
+  };
+  for(const t of BOARD.terms){
+    for(const id of t.entry_ids||[]){
+      const e=entryMap.get(id);
+      if(e)addLink(t.name,e);
+    }
+  }
+  const wikiRe=/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g;
+  for(const e of BOARD.entries){
+    for(const name of e.terms||[])addLink(name,e);
+    if(e.detail_md){
+      wikiRe.lastIndex=0;
+      let m;
+      while((m=wikiRe.exec(e.detail_md))!==null){
+        const name=m[1].trim();
+        if(termMap.has(name))addLink(name,e);
+      }
+    }
+  }
+  for(const [name,set] of termEntrySets){
+    termEntries.set(name,[...set].sort(cmpDateDesc));
+  }
+  index={termMap,entryMap,termEntries,domainTerms,byDate,mdCache:new Map()};
+}
+
 async function loadBoard(){
   try{const r=await fetch("/api/board");if(!r.ok)throw 0;BOARD=await r.json();}
   catch(e){const r=await fetch("data/board.json");BOARD=await r.json();}
-  BOARD.entries.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.id-b.id);
-  render();navTo("timeline",true);
+  indexBoard();
+  buildPuzzle();
+  buildTimeline();
+  navTo("timeline",true);
 }
 
 /* ---------- markdown (Obsidian subset) ---------- */
 function inline(s){
   s=esc(s);
   s=s.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,(m,name,alias)=>{
-    const t=BOARD.terms.find(t=>t.name===name.trim());
-    return `<a class="wikilink${t?"":" missing"}" data-term="${esc(name.trim())}">${esc(alias||name)}</a>`;});
+    const trimmed=name.trim();
+    const rawName=unesc(trimmed);
+    const hit=index.termMap.has(rawName);
+    return `<a class="wikilink${hit?"":" missing"}" data-term="${trimmed}">${alias||trimmed}</a>`;
+  });
   s=s.replace(/`([^`]+)`/g,"<code>$1</code>");
   s=s.replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>");
   s=s.replace(/==([^=]+)==/g,"<mark>$1</mark>");
@@ -124,42 +203,49 @@ function renderMd(md){
     const rows=fm[1].split("\n").filter(l=>l.includes(":")).map(l=>{
       const i=l.indexOf(":");return `<tr><td>${esc(l.slice(0,i).trim())}</td><td>${inline(l.slice(i+1).trim())}</td></tr>`;}).join("");
     if(rows)props=`<table class="props">${rows}</table>`;}
-  const lines=md.split("\n");let html=props,i=0;
+  const lines=md.split("\n"),out=props?[props]:[];
+  let i=0;
   while(i<lines.length){
     const l=lines[i];
     if(/^```/.test(l)){let code=[];i++;while(i<lines.length&&!/^```/.test(lines[i]))code.push(lines[i++]);i++;
-      html+=`<pre><code>${esc(code.join("\n"))}</code></pre>`;continue;}
+      out.push(`<pre><code>${esc(code.join("\n"))}</code></pre>`);continue;}
     if(/^>\s*\[!(\w+)\]\s*(.*)/.test(l)){const m=l.match(/^>\s*\[!(\w+)\]\s*(.*)/);let body=[];i++;
       while(i<lines.length&&/^>/.test(lines[i]))body.push(lines[i++].replace(/^>\s?/,""));
       const cls=m[1]==="warning"?"warn":(m[1]==="tip"?"tip":"");
-      html+=`<div class="callout ${cls}"><b class="t">${inline(m[2]||m[1])}</b>${body.map(x=>`<p>${inline(x)}</p>`).join("")}</div>`;continue;}
+      out.push(`<div class="callout ${cls}"><b class="t">${inline(m[2]||m[1])}</b>${body.map(x=>`<p>${inline(x)}</p>`).join("")}</div>`);continue;}
     if(/^>/.test(l)){let body=[];while(i<lines.length&&/^>/.test(lines[i]))body.push(lines[i++].replace(/^>\s?/,""));
-      html+=`<blockquote>${body.map(x=>inline(x)).join("<br>")}</blockquote>`;continue;}
+      out.push(`<blockquote>${body.map(x=>inline(x)).join("<br>")}</blockquote>`);continue;}
     if(/^\|.*\|$/.test(l)&&/^\|[\s:|-]+\|$/.test(lines[i+1]||"")){
       const head=l.split("|").slice(1,-1);i+=2;let rows=[];
       while(i<lines.length&&/^\|.*\|$/.test(lines[i]))rows.push(lines[i++].split("|").slice(1,-1));
-      html+=`<table><tr>${head.map(c=>`<th>${inline(c.trim())}</th>`).join("")}</tr>`+
-        rows.map(r=>`<tr>${r.map(c=>`<td>${inline(c.trim())}</td>`).join("")}</tr>`).join("")+"</table>";continue;}
+      out.push(`<table><tr>${head.map(c=>`<th>${inline(c.trim())}</th>`).join("")}</tr>`+
+        rows.map(r=>`<tr>${r.map(c=>`<td>${inline(c.trim())}</td>`).join("")}</tr>`).join("")+"</table>");continue;}
     if(/^#{1,4}\s/.test(l)){const n=l.match(/^#+/)[0].length;
-      html+=`<h${Math.min(n+1,4)}>${inline(l.replace(/^#+\s/,""))}</h${Math.min(n+1,4)}>`;i++;continue;}
+      out.push(`<h${Math.min(n+1,4)}>${inline(l.replace(/^#+\s/,""))}</h${Math.min(n+1,4)}>`);i++;continue;}
     if(/^\s*[-*]\s+\[[ x]\]/.test(l)){let items=[];
       while(i<lines.length&&/^\s*[-*]\s+\[[ x]\]/.test(lines[i])){const m=lines[i++].match(/\[(.)\]\s*(.*)/);
         items.push(`<li style="list-style:none;margin-left:-18px"><input type="checkbox" disabled ${m[1]==="x"?"checked":""}> ${inline(m[2])}</li>`);}
-      html+=`<ul>${items.join("")}</ul>`;continue;}
+      out.push(`<ul>${items.join("")}</ul>`);continue;}
     if(/^\s*[-*]\s/.test(l)){let items=[];
       while(i<lines.length&&/^\s*[-*]\s/.test(lines[i]))items.push(`<li>${inline(lines[i++].replace(/^\s*[-*]\s/,""))}</li>`);
-      html+=`<ul>${items.join("")}</ul>`;continue;}
+      out.push(`<ul>${items.join("")}</ul>`);continue;}
     if(/^\s*\d+\.\s/.test(l)){let items=[];
       while(i<lines.length&&/^\s*\d+\.\s/.test(lines[i]))items.push(`<li>${inline(lines[i++].replace(/^\s*\d+\.\s/,""))}</li>`);
-      html+=`<ol>${items.join("")}</ol>`;continue;}
+      out.push(`<ol>${items.join("")}</ol>`);continue;}
     if(!l.trim()){i++;continue;}
-    html+=`<p>${inline(l)}</p>`;i++;
+    out.push(`<p>${inline(l)}</p>`);i++;
   }
+  return out.join("");
+}
+function getRenderedMd(e){
+  let html=index.mdCache.get(e.id);
+  if(html===undefined){html=renderMd(e.detail_md);index.mdCache.set(e.id,html);}
   return html;
 }
 
-/* ---------- puzzle: hierarchical circle packing ---------- */
+/* ---------- puzzle: hierarchical front-chain circle packing (cached) ---------- */
 const PALETTE=["#7d9cc4","#c98a6b","#9a8fc0","#8fae94","#c9b06b","#c48a9a","#7fb0b5","#a8a29a"];
+const PACK_PAD=2;
 function termRadius(t){return 26+Math.sqrt(Math.max(1,t.attention_count))*17;}
 function buildTree(){
   const root={name:"我的知识网络",children:new Map(),terms:[]};
@@ -171,128 +257,276 @@ function buildTree(){
   }
   return root;
 }
+function placeCircle(b,a,c){
+  const dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy;
+  if(d2){
+    const a2=(a.pr+c.pr)*(a.pr+c.pr),b2=(b.pr+c.pr)*(b.pr+c.pr);
+    if(a2>b2){
+      const x=(d2+b2-a2)/(2*d2),y=Math.sqrt(Math.max(0,b2/d2-x*x));
+      c.x=b.x-x*dx-y*dy;c.y=b.y-x*dy+y*dx;
+    }else{
+      const x=(d2+a2-b2)/(2*d2),y=Math.sqrt(Math.max(0,a2/d2-x*x));
+      c.x=a.x+x*dx-y*dy;c.y=a.y+x*dy+y*dx;
+    }
+  }else{c.x=a.x+c.pr;c.y=a.y;}
+}
+function intersects(a,b){
+  const dr=a.pr+b.pr-1e-6,dx=b.x-a.x,dy=b.y-a.y;
+  return dr>0&&dr*dr>dx*dx+dy*dy;
+}
+function chainScore(n){
+  const a=n._,b=n.next._,ab=a.pr+b.pr;
+  const dx=(a.x*b.pr+b.x*a.pr)/ab,dy=(a.y*b.pr+b.y*a.pr)/ab;
+  return dx*dx+dy*dy;
+}
+function packSiblings(items){
+  const n=items.length;
+  if(!n)return 0;
+  for(const it of items)it.pr=it.r+PACK_PAD;
+  let a=items[0];a.x=0;a.y=0;
+  if(n===1)return a.r;
+  let b=items[1];a.x=-b.pr;b.x=a.pr;b.y=0;
+  if(n===2)return a.r+b.r+PACK_PAD;
+  let c=items[2];placeCircle(b,a,c);
+  a={_:a};b={_:b};c={_:c};
+  a.next=c.prev=b;b.next=a.prev=c;c.next=b.prev=a;
+  pack:for(let i=3;i<n;++i){
+    placeCircle(a._,b._,c=items[i]);
+    c={_:c};
+    let j=b.next,k=a.prev,sj=b._.pr,sk=a._.pr;
+    do{
+      if(sj<=sk){
+        if(intersects(j._,c._)){b=j;a.next=b;b.prev=a;--i;continue pack;}
+        sj+=j._.pr;j=j.next;
+      }else{
+        if(intersects(k._,c._)){a=k;a.next=b;b.prev=a;--i;continue pack;}
+        sk+=k._.pr;k=k.prev;
+      }
+    }while(j!==k.next);
+    c.prev=a;c.next=b;a.next=b.prev=c;b=c;
+    let aa=chainScore(a);
+    while((c=c.next)!==b){
+      const ca=chainScore(c);
+      if(ca<aa){a=c;aa=ca;}
+    }
+    b=a.next;
+  }
+  let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+  for(const p of items){
+    if(p.x-p.r<minX)minX=p.x-p.r;
+    if(p.x+p.r>maxX)maxX=p.x+p.r;
+    if(p.y-p.r<minY)minY=p.y-p.r;
+    if(p.y+p.r>maxY)maxY=p.y+p.r;
+  }
+  const cx=(minX+maxX)/2,cy=(minY+maxY)/2;
+  let R=0;
+  for(const p of items){
+    p.x-=cx;p.y-=cy;
+    const d=Math.hypot(p.x,p.y)+p.r;
+    if(d>R)R=d;
+  }
+  return R;
+}
 function packNode(node){
   const kids=[...node.children.values()].map(packNode);
   const leaves=node.terms.map(t=>({term:t,r:termRadius(t)}));
   const items=[...kids.map(k=>({node:k,r:k.r})),...leaves].sort((a,b)=>b.r-a.r);
   if(!items.length)return{name:node.name,r:40,items:[]};
-  // simple front-chain packing
-  const placed=[];
-  for(const it of items){
-    if(!placed.length){it.x=0;it.y=0;placed.push(it);continue;}
-    let best=null;
-    for(let a=0;a<Math.PI*2;a+=Math.PI/60){
-      for(const p of placed){
-        const d=p.r+it.r+4,x=p.x+Math.cos(a)*d,y=p.y+Math.sin(a)*d;
-        if(placed.every(q=>Math.hypot(q.x-x,q.y-y)>=q.r+it.r+3)){
-          const score=Math.hypot(x,y)+it.r;
-          if(!best||score<best.score)best={x,y,score};
-        }
-      }
-    }
-    it.x=best?best.x:0;it.y=best?best.y:0;placed.push(it);
-  }
-  let R=0;for(const p of placed)R=Math.max(R,Math.hypot(p.x,p.y)+p.r);
-  return{name:node.name,r:R+34,items:placed};
+  const R=packSiblings(items);
+  return{name:node.name,r:R+34,items};
 }
-function drawPuzzle(cx,cy){
+function buildPuzzle(){
   const root=packNode(buildTree());
-  const R=root.r, size=R*2;
-  const topDomains=[...buildTree().children.keys()];
-  const colorOf=name=>PALETTE[Math.abs([...name].reduce((a,c)=>a+c.charCodeAt(0),0))%PALETTE.length];
-  let svg=`<svg id="puzzle" width="${size}" height="${size}" style="left:${cx-R}px;top:${cy-R}px" viewBox="${-R} ${-R} ${size} ${size}">`;
+  const R=root.r,size=R*2;
+  const colorCache=new Map();
+  const colorOf=name=>{
+    let c=colorCache.get(name);
+    if(!c){
+      let sum=0;for(let i=0;i<name.length;i++)sum+=name.charCodeAt(i);
+      c=PALETTE[Math.abs(sum)%PALETTE.length];
+      colorCache.set(name,c);
+    }
+    return c;
+  };
+  const parts=[`<svg id="puzzle" width="${size}" height="${size}" viewBox="${-R} ${-R} ${size} ${size}">`];
   const rels=[],coocs=[];
   const termPos=new Map();
-  (function collect(node,x,y,depth,top){
+  (function collect(node,x,y){
     for(const it of node.items){
       if(it.term)termPos.set(it.term.name,{x:x+it.x,y:y+it.y,r:it.r});
-      else collect(it.node,x+it.x,y+it.y,depth+1,top||it.node.name);
+      else collect(it.node,x+it.x,y+it.y);
     }
-  })(root,0,0,0,null);
+  })(root,0,0);
   for(const t of BOARD.terms){
     for(const r of t.relations||[]){if(r.from===t.name&&termPos.has(r.from)&&termPos.has(r.to))rels.push(r);}
     for(const c of t.cooccurrences||[]){if(t.name<c.name&&termPos.has(t.name)&&termPos.has(c.name))coocs.push({a:t.name,b:c.name,count:c.count});}
   }
   for(const c of coocs){const A=termPos.get(c.a),B=termPos.get(c.b);
-    svg+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#8a97a8" stroke-dasharray="5 5" stroke-width="${1+c.count}" opacity="${Math.min(.25+c.count*.18,.8)}"/>`;}
+    parts.push(`<line x1="${A.x.toFixed(1)}" y1="${A.y.toFixed(1)}" x2="${B.x.toFixed(1)}" y2="${B.y.toFixed(1)}" stroke="#8a97a8" stroke-dasharray="5 5" stroke-width="${1+c.count}" opacity="${Math.min(.25+c.count*.18,.8)}"/>`);}
   for(const r of rels){const A=termPos.get(r.from),B=termPos.get(r.to);
-    svg+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#5b7299" stroke-width="1.6" opacity=".75"/>`;}
+    parts.push(`<line x1="${A.x.toFixed(1)}" y1="${A.y.toFixed(1)}" x2="${B.x.toFixed(1)}" y2="${B.y.toFixed(1)}" stroke="#5b7299" stroke-width="1.6" opacity=".75"/>`);}
   (function draw(node,x,y,depth,top){
     const isRoot=depth===0;
     const fill=isRoot?"rgba(255,255,255,.55)":colorOf(top||node.name);
-    svg+=`<circle class="domain" data-domain="${esc(node.name)}" cx="${x}" cy="${y}" r="${node.r}" fill="${fill}" fill-opacity="${isRoot?1:.16}" stroke="${isRoot?"#b9c6da":fill}" stroke-width="${isRoot?2:1.4}"/>`;
-    svg+=`<text x="${x}" y="${y-node.r+24}" text-anchor="middle" font-size="${isRoot?26:19}" font-weight="700" fill="#33415c">${esc(node.name)}</text>`;
+    const nx=x.toFixed(1),ny=y.toFixed(1),nr=node.r.toFixed(1);
+    parts.push(`<circle class="domain" data-domain="${esc(node.name)}" cx="${nx}" cy="${ny}" r="${nr}" fill="${fill}" fill-opacity="${isRoot?1:.16}" stroke="${isRoot?"#b9c6da":fill}" stroke-width="${isRoot?2:1.4}"/>`);
+    parts.push(`<text x="${nx}" y="${(y-node.r+24).toFixed(1)}" text-anchor="middle" font-size="${isRoot?26:19}" font-weight="700" fill="#33415c">${esc(node.name)}</text>`);
     for(const it of node.items){
-      if(it.term){const t=it.term,c=colorOf(top||"");
-        svg+=`<g class="term" data-term="${esc(t.name)}" style="cursor:pointer">
-          <circle cx="${x+it.x}" cy="${y+it.y}" r="${it.r}" fill="${c}" stroke="#fff" stroke-width="2"/>
-          <text x="${x+it.x}" y="${y+it.y+5}" text-anchor="middle" font-size="${Math.max(12,Math.min(19,it.r*.42))}" fill="#fff" font-weight="600">${esc(t.name)}</text></g>`;
+      if(it.term){const t=it.term,c=colorOf(top||""),tx=(x+it.x).toFixed(1),ty=(y+it.y).toFixed(1);
+        parts.push(`<g class="term" data-term="${esc(t.name)}" style="cursor:pointer"><circle cx="${tx}" cy="${ty}" r="${it.r.toFixed(1)}" fill="${c}" stroke="#fff" stroke-width="2"/><text x="${tx}" y="${(y+it.y+5).toFixed(1)}" text-anchor="middle" font-size="${Math.max(12,Math.min(19,it.r*.42)).toFixed(1)}" fill="#fff" font-weight="600">${esc(t.name)}</text></g>`);
       }else draw(it.node,x+it.x,y+it.y,depth+1,top||it.node.name);
     }
   })(root,0,0,0,null);
-  svg+="</svg>";
-  return{svg,R};
+  parts.push("</svg>");
+  puzzleLayer.innerHTML=parts.join("");
+  puzzleState={el:$("#puzzle"),R};
+}
+function positionPuzzle(per){
+  const R=puzzleState.R;
+  const pcx=AXIS_X-GAP-per*(SUM_W+GAP)-R-120,pcy=R+10;
+  layout.puzzle={x:pcx,y:pcy,r:R};
+  if(puzzleState.el){
+    puzzleState.el.style.left=(pcx-R)+"px";
+    puzzleState.el.style.top=(pcy-R)+"px";
+  }
+  return {pcx,pcy,R};
 }
 
-/* ---------- board layout ---------- */
-function render(){
-  const byDate=new Map();
-  for(const e of BOARD.entries){if(!byDate.has(e.date))byDate.set(e.date,[]);byDate.get(e.date).push(e);}
-  const dates=[...byDate.keys()].sort();
-  layout={cards:new Map(),dates:[],puzzle:{x:0,y:0,r:0}};
-  let y=0,html="";
+/* ---------- board layout (incremental updates) ---------- */
+function buildTagHtml(terms,exp){
+  if(exp)return terms.map(t=>`<span class="tag" data-term="${esc(t)}">${esc(t)}</span>`).join("");
+  let used=0,shown=[];
+  for(const t of terms){
+    const w=[...t].length*12+26;
+    if(used+w>SUM_W-84)break;
+    used+=w;shown.push(t);
+  }
+  return shown.map(t=>`<span class="tag" data-term="${esc(t)}">${esc(t)}</span>`).join("")+
+    (terms.length>shown.length?`<span class="tag more">+${terms.length-shown.length}</span>`:"");
+}
+
+function buildTimeline(){
+  const mobile=isMobile();
+  lastMobile=mobile;
+  const per=mobile?2:4,cardW=mobile?680:560;
+  layout={cards:new Map(),dates:[],puzzle:layout.puzzle,bounds:null};
   const blocks=[];
-  for(const date of dates){
-    const list=byDate.get(date),per=PER_ROW(),w=CARD_W();
-    const rows=[];for(let i=0;i<list.length;i+=per)rows.push(list.slice(i,i+per));
-    let blockH=64;
+  let y=0;
+  for(const grp of index.byDate){
+    const list=grp.entries,rows=[];
+    for(let i=0;i<list.length;i+=per)rows.push(list.slice(i,i+per));
     const rowHs=rows.map(r=>r.some(e=>e.id===expandedId)?EXPAND_H:TITLE_H);
-    blockH+=rowHs.reduce((a,b)=>a+b+GAP,0);
-    blocks.push({date,list,rows,rowHs,y,h:blockH});
+    const blockH=64+rowHs.reduce((a,b)=>a+b+GAP,0);
+    blocks.push({date:grp.date,rows,rowHs,y,h:blockH});
     y+=blockH+70;
   }
   const totalH=y;
-  html+=`<div class="axis" style="left:${AXIS_X}px;top:0;height:${totalH}px"></div>`;
-  for(const b of blocks){
-    html+=`<div class="date-dot" style="left:${AXIS_X}px;top:${b.y+8}px"></div>
-      <div class="date-label" style="left:${AXIS_X+26}px;top:${b.y}px">${b.date}</div>`;
+  const parts=[`<div class="axis" style="left:${AXIS_X}px;top:0;height:${totalH}px"></div>`];
+  for(let bi=0;bi<blocks.length;bi++){
+    const b=blocks[bi];
+    parts.push(`<div class="date-dot" data-bdot="${bi}" style="left:${AXIS_X}px;top:${b.y+8}px"></div><div class="date-label" data-blabel="${bi}" style="left:${AXIS_X+26}px;top:${b.y}px">${esc(b.date)}</div>`);
     let ry=b.y+64;
-    b.rows.forEach((row,ri)=>{
-      row.forEach((e,ci)=>{
-        const x=ci*(CARD_W()+GAP),h=e.id===expandedId?EXPAND_H:TITLE_H;
-        layout.cards.set(e.id,{x,y:ry,w:CARD_W(),h});
-        const sx=AXIS_X-GAP-(ci+1)*(SUM_W+GAP)+GAP, exp=e.id===expandedId;
-        const terms=e.terms||[];
-        let tagHtml;
-        if(exp){tagHtml=terms.map(t=>`<span class="tag" data-term="${esc(t)}">${esc(t)}</span>`).join("");}
-        else{let used=0,shown=[];
-          for(const t of terms){const w=[...t].length*12+26;if(used+w>SUM_W-84)break;used+=w;shown.push(t);}
-          tagHtml=shown.map(t=>`<span class="tag" data-term="${esc(t)}">${esc(t)}</span>`).join("")+
-            (terms.length>shown.length?`<span class="tag more">+${terms.length-shown.length}</span>`:"");}
-        html+=`<div class="summary${exp?" expanded selected":""}" data-open="${e.id}" style="left:${sx}px;top:${ry}px;width:${SUM_W}px;height:${h}px">
-          <b>${esc(e.title)}</b><div class="sum">${esc(e.summary||"")}</div>
-          <div class="tags">${tagHtml}</div></div>`;
-        html+=`<article class="card" data-card="${e.id}" style="left:${x}px;top:${ry}px;width:${CARD_W()}px;height:${h}px">
-          <div class="meta">${e.date} · ${e.type==="news"?"新闻":"问题"}${e.source_url?` · <a href="${esc(e.source_url)}" target="_blank" rel="noopener">来源</a>`:""}</div>
-          <h2 data-toggle="${e.id}">${esc(e.title)}</h2>
-          ${e.id===expandedId?`<div class="body" style="height:${EXPAND_H-130}px">${renderMd(e.detail_md)}</div>
-            <button class="expand-btn" data-toggle="${e.id}">收起</button>`
-          :`<button class="expand-btn" data-toggle="${e.id}">展开阅读</button>`}
-        </article>`;
-      });
+    for(let ri=0;ri<b.rows.length;ri++){
+      const row=b.rows[ri];
+      for(let ci=0;ci<row.length;ci++){
+        const e=row[ci],x=ci*(cardW+GAP),exp=e.id===expandedId,h=exp?EXPAND_H:TITLE_H;
+        const sx=AXIS_X-GAP-(ci+1)*(SUM_W+GAP)+GAP;
+        layout.cards.set(e.id,{x,y:ry,w:cardW,h});
+        parts.push(`<div class="summary${exp?" expanded selected":""}" data-open="${e.id}" data-sum="${e.id}" style="left:${sx}px;top:${ry}px;width:${SUM_W}px;height:${h}px"><b>${esc(e.title)}</b><div class="sum">${esc(e.summary||"")}</div><div class="tags">${buildTagHtml(e.terms||[],exp)}</div></div>`);
+        parts.push(`<article class="card" data-card="${e.id}" style="left:${x}px;top:${ry}px;width:${cardW}px;height:${h}px"><div class="meta">${esc(e.date)} · ${e.type==="news"?"新闻":"问题"}${e.source_url?` · <a href="${esc(e.source_url)}" target="_blank" rel="noopener">来源</a>`:""}</div><h2 data-toggle="${e.id}">${esc(e.title)}</h2><div class="card-extra">${exp?`<div class="body" style="height:${EXPAND_H-130}px">${getRenderedMd(e)}</div><button class="expand-btn" data-toggle="${e.id}">收起</button>`:`<button class="expand-btn" data-toggle="${e.id}">展开阅读</button>`}</div></article>`);
+      }
       ry+=b.rowHs[ri]+GAP;
-    });
+    }
     layout.dates.push({date:b.date,y:b.y,h:b.h});
   }
-  const pz=drawPuzzle(0,0);
-  const pcx=AXIS_X-GAP-PER_ROW()*(SUM_W+GAP)-pz.R-120,pcy=pz.R+10;
-  layout.puzzle={x:pcx,y:pcy,r:pz.R};
-  const pz2=drawPuzzle(pcx,pcy);
-  world.innerHTML=pz2.svg+html;
-  layout.bounds={x1:pcx-pz.R-40,y1:-40,x2:PER_ROW()*(CARD_W()+GAP),y2:totalH+80};
+  timelineLayer.innerHTML=parts.join("");
+
+  // Cache DOM refs for O(N) style-only incremental layout updates on expand/collapse
+  const items=new Map();
+  timelineLayer.querySelectorAll("[data-sum]").forEach(el=>{
+    const id=+el.dataset.sum;
+    items.set(id,{sumEl:el,tagsEl:el.querySelector(".tags"),cardEl:null,extraEl:null});
+  });
+  timelineLayer.querySelectorAll("[data-card]").forEach(el=>{
+    const id=+el.dataset.card,ref=items.get(id);
+    if(ref){ref.cardEl=el;ref.extraEl=el.querySelector(".card-extra");}
+  });
+  const blockRefs=blocks.map((b,bi)=>({
+    date:b.date,rows:b.rows,
+    dotEl:timelineLayer.querySelector(`[data-bdot="${bi}"]`),
+    labelEl:timelineLayer.querySelector(`[data-blabel="${bi}"]`)
+  }));
+  domRefs={axis:timelineLayer.querySelector(".axis"),blocks:blockRefs,items,per,cardW};
+
+  const {pcx,R}=positionPuzzle(per);
+  layout.bounds={x1:pcx-R-40,y1:-40,x2:per*(cardW+GAP),y2:totalH+80};
   applyView();
 }
-function applyView(){world.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.k})`;}
+
+function updateCardContent(id,exp){
+  if(id==null)return;
+  const e=index.entryMap.get(id),ref=domRefs.items.get(id);
+  if(!e||!ref)return;
+  ref.sumEl.classList.toggle("expanded",exp);
+  ref.sumEl.classList.toggle("selected",exp);
+  ref.tagsEl.innerHTML=buildTagHtml(e.terms||[],exp);
+  ref.extraEl.innerHTML=exp
+    ?`<div class="body" style="height:${EXPAND_H-130}px">${getRenderedMd(e)}</div><button class="expand-btn" data-toggle="${e.id}">收起</button>`
+    :`<button class="expand-btn" data-toggle="${e.id}">展开阅读</button>`;
+}
+
+function setExpanded(nextId){
+  if(expandedId===nextId)return;
+  const prevId=expandedId;
+  expandedId=nextId;
+  if(!domRefs.axis){buildTimeline();return;}
+  updateCardContent(prevId,false);
+  updateCardContent(nextId,true);
+
+  const {per,cardW}=domRefs;
+  let y=0;
+  layout.dates.length=0;
+  for(const b of domRefs.blocks){
+    b.dotEl.style.top=(y+8)+"px";
+    b.labelEl.style.top=y+"px";
+    let ry=y+64;
+    for(const row of b.rows){
+      let rowH=TITLE_H;
+      for(let ci=0;ci<row.length;ci++){
+        if(row[ci].id===expandedId){rowH=EXPAND_H;break;}
+      }
+      for(let ci=0;ci<row.length;ci++){
+        const e=row[ci],h=e.id===expandedId?EXPAND_H:TITLE_H,x=ci*(cardW+GAP);
+        const ref=domRefs.items.get(e.id);
+        if(ref){
+          ref.sumEl.style.top=ry+"px";
+          ref.sumEl.style.height=h+"px";
+          ref.cardEl.style.top=ry+"px";
+          ref.cardEl.style.height=h+"px";
+        }
+        layout.cards.set(e.id,{x,y:ry,w:cardW,h});
+      }
+      ry+=rowH+GAP;
+    }
+    const blockH=ry-y;
+    layout.dates.push({date:b.date,y,h:blockH});
+    y+=blockH+70;
+  }
+  domRefs.axis.style.height=y+"px";
+  layout.bounds.y2=y+80;
+}
+
+function applyView(){
+  if(viewRaf){cancelAnimationFrame(viewRaf);viewRaf=0;}
+  world.style.transform=`translate3d(${view.x}px,${view.y}px,0) scale(${view.k})`;
+}
+function scheduleView(){
+  if(viewRaf)return;
+  viewRaf=requestAnimationFrame(()=>{
+    viewRaf=0;
+    world.style.transform=`translate3d(${view.x}px,${view.y}px,0) scale(${view.k})`;
+  });
+}
 function fitTo(x1,y1,x2,y2,pad=30){
   const k=Math.min((innerWidth-pad*2)/(x2-x1),(innerHeight-pad*2)/(y2-y1),1.15);
   view.k=k;view.x=(innerWidth-(x2-x1)*k)/2-x1*k;view.y=(innerHeight-(y2-y1)*k)/2-y1*k;applyView();
@@ -306,17 +540,16 @@ function navTo(where,instant){
 }
 
 /* ---------- panel ---------- */
-function openPanel(html){$("#panelBody").innerHTML=html;$("#panel").classList.add("open");}
-$("#panelClose").onclick=()=>$("#panel").classList.remove("open");
+function openPanel(html){panelBody.innerHTML=html;panelEl.classList.add("open");}
+$("#panelClose").onclick=()=>panelEl.classList.remove("open");
 function articleList(list){
   return list.map(e=>`<div class="art" data-open="${e.id}"><b>${esc(e.title)}</b>
-    <span>${e.date} · ${e.type==="news"?"新闻":"问题"}</span><span>${esc(e.summary||"")}</span></div>`).join("")||"<p>暂无文章</p>";
+    <span>${esc(e.date)} · ${e.type==="news"?"新闻":"问题"}</span><span>${esc(e.summary||"")}</span></div>`).join("")||"<p>暂无文章</p>";
 }
 function showTerm(name){
-  const t=BOARD.terms.find(t=>t.name===name);
+  const t=index.termMap.get(name);
   if(!t){openPanel(`<h2>${esc(name)}</h2><p class="stat">该名词尚未建档。</p>`);return;}
-  const arts=BOARD.entries.filter(e=>(t.entry_ids||[]).includes(e.id)||(e.terms||[]).includes(name)||
-    String(e.detail_md||"").includes("[["+name+"]]")).sort((a,b)=>b.date<a.date?-1:1);
+  const arts=index.termEntries.get(name)||[];
   openPanel(`<h2>${esc(t.name)}</h2>
     <p class="stat">领域：${esc(t.domain||"")}<br>关注次数：${t.attention_count} · 最近关注：${esc(String(t.last_attention_at||"").slice(0,10))}</p>
     <p style="line-height:1.7">${esc(t.explanation||"")}</p>
@@ -328,10 +561,17 @@ function showTerm(name){
     <h3 style="margin:16px 0 4px">相关文章（${arts.length}）</h3>${articleList(arts)}`);
 }
 function showDomain(name){
-  const terms=BOARD.terms.filter(t=>(t.domain||"").split("/").includes(name));
-  const ids=new Set();terms.forEach(t=>(t.entry_ids||[]).forEach(id=>ids.add(id)));
-  const arts=BOARD.entries.filter(e=>ids.has(e.id)).sort((a,b)=>b.date<a.date?-1:1);
-  openPanel(`<h2>${esc(name)}</h2><p class="stat">${terms.length} 个名词 · 总关注 ${terms.reduce((a,t)=>a+t.attention_count,0)}</p>
+  const terms=index.domainTerms.get(name)||[];
+  const ids=new Set();
+  let totalAtt=0;
+  for(const t of terms){
+    totalAtt+=t.attention_count;
+    for(const id of t.entry_ids||[])ids.add(id);
+  }
+  const arts=[];
+  for(const id of ids){const e=index.entryMap.get(id);if(e)arts.push(e);}
+  arts.sort(cmpDateDesc);
+  openPanel(`<h2>${esc(name)}</h2><p class="stat">${terms.length} 个名词 · 总关注 ${totalAtt}</p>
     ${terms.map(t=>`<span class="tag" data-term="${esc(t.name)}">${esc(t.name)} ×${t.attention_count}</span>`).join("")}
     <h3 style="margin:16px 0 4px">相关文章（${arts.length}）</h3>${articleList(arts)}`);
 }
@@ -341,7 +581,7 @@ function showRank(){
     top.map((t,i)=>`<div class="art" data-term="${esc(t.name)}"><b>${i+1}. ${esc(t.name)} ×${t.attention_count}</b><span>${esc(t.domain||"")}</span></div>`).join(""));
 }
 function openEntry(id){
-  expandedId=id;render();
+  setExpanded(id);
   const c=layout.cards.get(id);if(!c)return;
   view.k=isMobile()?.6:.85;
   view.x=innerWidth/2-(c.x+c.w/2)*view.k;view.y=90-c.y*view.k;applyView();
@@ -362,12 +602,12 @@ viewport.addEventListener("pointermove",e=>{
     const d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
     const k=Math.max(.12,Math.min(2.4,pinch.k*d/pinch.d));
     view.x=pinch.cx-(pinch.cx-pinch.vx)*(k/pinch.k);
-    view.y=pinch.cy-(pinch.cy-pinch.vy)*(k/pinch.k);view.k=k;applyView();moved=true;return;}
+    view.y=pinch.cy-(pinch.cy-pinch.vy)*(k/pinch.k);view.k=k;scheduleView();moved=true;return;}
   if(!drag)return;
   const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
   if(!moved&&Math.hypot(dx,dy)<6)return;
   moved=true;viewport.classList.add("dragging");
-  view.x=drag.vx+dx;view.y=drag.vy+dy;applyView();
+  view.x=drag.vx+dx;view.y=drag.vy+dy;scheduleView();
 });
 function endPointer(e){
   pointers.delete(e.pointerId);
@@ -379,28 +619,36 @@ function endPointer(e){
 viewport.addEventListener("pointerup",endPointer);
 viewport.addEventListener("pointercancel",endPointer);
 viewport.addEventListener("wheel",e=>{
+  if(!e.ctrlKey&&!e.metaKey){
+    const scroller=e.target.closest(".card .body, .summary.expanded");
+    if(scroller&&scroller.scrollHeight>scroller.clientHeight+1)return;
+  }
   e.preventDefault();
   const k=Math.max(.12,Math.min(2.4,view.k*Math.exp(-e.deltaY*.0012)));
   view.x=e.clientX-(e.clientX-view.x)*(k/view.k);
-  view.y=e.clientY-(e.clientY-view.y)*(k/view.k);view.k=k;applyView();
+  view.y=e.clientY-(e.clientY-view.y)*(k/view.k);view.k=k;scheduleView();
 },{passive:false});
 function handleTap(target){
   const term=target.closest("[data-term]");if(term){showTerm(term.dataset.term);return;}
   const dom=target.closest(".domain");if(dom&&dom.dataset.domain!=="我的知识网络"){showDomain(dom.dataset.domain);return;}
   const tog=target.closest("[data-toggle]");
-  if(tog){const id=+tog.dataset.toggle;expandedId=expandedId===id?null:id;render();return;}
+  if(tog){const id=+tog.dataset.toggle;setExpanded(expandedId===id?null:id);return;}
   const open=target.closest("[data-open]");if(open){openEntry(+open.dataset.open);return;}
 }
 document.addEventListener("click",e=>{
   const nav=e.target.closest("[data-nav]");
-  if(nav){navTo(nav.dataset.nav);$("#ballmenu").classList.remove("open");return;}
+  if(nav){navTo(nav.dataset.nav);ballMenu.classList.remove("open");return;}
   if(e.target.closest("#panel")){
     const term=e.target.closest("[data-term]");if(term){showTerm(term.dataset.term);return;}
     const open=e.target.closest("[data-open]");if(open){openEntry(+open.dataset.open);}
   }
 });
-$("#ball").addEventListener("click",()=>$("#ballmenu").classList.toggle("open"));
-addEventListener("resize",()=>render());
+$("#ball").addEventListener("click",()=>ballMenu.classList.toggle("open"));
+let resizeTimer=0;
+addEventListener("resize",()=>{
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(()=>{if(isMobile()!==lastMobile)buildTimeline();},120);
+});
 loadBoard();
 </script>
 </body>
