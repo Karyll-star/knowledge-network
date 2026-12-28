@@ -7,7 +7,7 @@
 // /data/board.json), reseed D1 fully from data/board.json, upload Worker.
 // ADMIN_TOKEN is NOT in the repo: existing secret bindings on the live
 // Worker are preserved via metadata.keep_bindings, never overwritten.
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -93,19 +93,38 @@ function seedStatements() {
   return out;
 }
 
+function loadFontAssets() {
+  const dir = join(ROOT, "public/fonts");
+  const assets = {};
+  if (!existsSync(dir)) return assets;
+  for (const name of readdirSync(dir)) {
+    if (!name.endsWith(".woff2")) continue;
+    assets[`/fonts/${name}`] = readFileSync(join(dir, name)).toString("base64");
+  }
+  return assets;
+}
+
 function buildWorker() {
   const html = readFileSync(join(ROOT, "public/index.html"), "utf8");
+  const fonts = loadFontAssets();
   let lib = readFileSync(join(ROOT, "functions/api/_lib.js"), "utf8");
   lib = lib.replace(/^export (?=(const|function|async function) )/gm, "");
   const worker = lib + `
 const INDEX_HTML = __INDEX_HTML__;
+const FONT_ASSETS = __FONT_ASSETS__;
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
     try {
       if (path === "/" || path === "/index.html")
         return new Response(INDEX_HTML, { headers: { "content-type": "text/html; charset=utf-8" } });
+      if ((request.method === "GET" || request.method === "HEAD") && Object.prototype.hasOwnProperty.call(FONT_ASSETS, path)) {
+        const headers = { "content-type": "font/woff2", "cache-control": "public, max-age=31536000, immutable" };
+        if (request.method === "HEAD") return new Response(null, { headers });
+        const bytes = Uint8Array.from(atob(FONT_ASSETS[path]), c => c.charCodeAt(0));
+        return new Response(bytes, { headers });
+      }
       if (path === "/api/board" && request.method === "GET")
         return json(await getBoard(env.DB));
       if (path === "/api/terms" && request.method === "GET")
@@ -117,7 +136,7 @@ export default {
         if (denied) return denied;
         let body; try { body = await request.json(); }
         catch { return json({ error: "invalid JSON" }, 400); }
-        return addEntry(env.DB, body);
+        return addEntry(env.DB, body, { env, waitUntil: ctx.waitUntil.bind(ctx) });
       }
       return json({ error: "not found" }, 404);
     } catch (e) {
@@ -126,7 +145,9 @@ export default {
   }
 };
 `;
-  return worker.replace("__INDEX_HTML__", JSON.stringify(html));
+  return worker
+    .replace("__INDEX_HTML__", () => JSON.stringify(html))
+    .replace("__FONT_ASSETS__", () => JSON.stringify(fonts));
 }
 
 async function main() {

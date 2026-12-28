@@ -1,0 +1,701 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T12:06:00Z",
+  "title": "Design System: Knowledge Network Whiteboard",
+  "extensions": {
+    "colorMeta": {
+      "cobalt-accent": {
+        "role": "primary",
+        "displayName": "Cobalt Accent",
+        "canonical": "#2347C5",
+        "tonalRamp": [
+          "#0D1840",
+          "#14276B",
+          "#1A37A1",
+          "#2347C5",
+          "#4D6EDB",
+          "#8099EA",
+          "#BDD0F6",
+          "#EDF2FD"
+        ]
+      },
+      "cobalt-deep": {
+        "role": "primary",
+        "displayName": "Cobalt Deep",
+        "canonical": "#1A37A1",
+        "tonalRamp": [
+          "#0B1538",
+          "#122461",
+          "#1A37A1",
+          "#2B4DC0",
+          "#5574DA",
+          "#89A1EA",
+          "#C2D3F7",
+          "#EEF3FD"
+        ]
+      },
+      "cobalt-wash": {
+        "role": "primary",
+        "displayName": "Cobalt Wash",
+        "canonical": "#E7EEFC",
+        "tonalRamp": [
+          "#131C30",
+          "#223254",
+          "#385082",
+          "#5975AD",
+          "#86A0D1",
+          "#B7C9EA",
+          "#E7EEFC",
+          "#F5F8FE"
+        ]
+      },
+      "cobalt-hairline": {
+        "role": "primary",
+        "displayName": "Cobalt Hairline",
+        "canonical": "#BDD0F6",
+        "tonalRamp": [
+          "#111A2E",
+          "#1F3054",
+          "#344E82",
+          "#5472AD",
+          "#819ED3",
+          "#BDD0F6",
+          "#DCE7FB",
+          "#F4F7FE"
+        ]
+      },
+      "slate-indigo": {
+        "role": "primary",
+        "displayName": "Slate Indigo",
+        "canonical": "#162032",
+        "tonalRamp": [
+          "#0C121D",
+          "#162032",
+          "#22314A",
+          "#354969",
+          "#546A8C",
+          "#8397B5",
+          "#BDC9DB",
+          "#ECEFF5"
+        ]
+      },
+      "slate-indigo-hover": {
+        "role": "primary",
+        "displayName": "Slate Indigo Hover",
+        "canonical": "#22314A",
+        "tonalRamp": [
+          "#0E1522",
+          "#172235",
+          "#22314A",
+          "#364B6D",
+          "#566C90",
+          "#8599B8",
+          "#C0CCE0",
+          "#EEF1F6"
+        ]
+      },
+      "terracotta-signal": {
+        "role": "secondary",
+        "displayName": "Terracotta Signal",
+        "canonical": "#B84222",
+        "tonalRamp": [
+          "#3D1409",
+          "#692210",
+          "#963218",
+          "#B84222",
+          "#D46A4C",
+          "#E69B84",
+          "#F2CBC0",
+          "#FCF0EC"
+        ]
+      },
+      "terracotta-wash": {
+        "role": "secondary",
+        "displayName": "Terracotta Wash",
+        "canonical": "#FAECE7",
+        "tonalRamp": [
+          "#331912",
+          "#572B1F",
+          "#824534",
+          "#AC6B58",
+          "#CF9A8A",
+          "#E8C2B4",
+          "#FAECE7",
+          "#FDF7F5"
+        ]
+      },
+      "terracotta-hairline": {
+        "role": "secondary",
+        "displayName": "Terracotta Hairline",
+        "canonical": "#E8C2B4",
+        "tonalRamp": [
+          "#301911",
+          "#542C1F",
+          "#7D4433",
+          "#A66754",
+          "#CB9483",
+          "#E8C2B4",
+          "#F5DFD7",
+          "#FCF5F2"
+        ]
+      },
+      "malachite-teal": {
+        "role": "tertiary",
+        "displayName": "Malachite Teal",
+        "canonical": "#1F665E",
+        "tonalRamp": [
+          "#0B2623",
+          "#14423D",
+          "#1F665E",
+          "#318279",
+          "#55A198",
+          "#88C4BD",
+          "#C1E3DF",
+          "#EEF8F7"
+        ]
+      },
+      "amethyst-slate": {
+        "role": "tertiary",
+        "displayName": "Amethyst Slate",
+        "canonical": "#68498E",
+        "tonalRamp": [
+          "#221730",
+          "#3B2854",
+          "#513870",
+          "#68498E",
+          "#886BA9",
+          "#AE96C8",
+          "#D4C6E5",
+          "#F3EFF8"
+        ]
+      },
+      "ochre-bronze": {
+        "role": "tertiary",
+        "displayName": "Ochre Bronze",
+        "canonical": "#8F6118",
+        "tonalRamp": [
+          "#2E1F08",
+          "#52370D",
+          "#734E13",
+          "#8F6118",
+          "#B38439",
+          "#CFA96B",
+          "#E6CFA7",
+          "#FAF4E8"
+        ]
+      },
+      "garnet-rose": {
+        "role": "tertiary",
+        "displayName": "Garnet Rose",
+        "canonical": "#9B445A",
+        "tonalRamp": [
+          "#33151D",
+          "#592533",
+          "#7A3346",
+          "#9B445A",
+          "#BA687D",
+          "#D495A5",
+          "#E9C5CE",
+          "#F9EFF2"
+        ]
+      },
+      "cerulean-slate": {
+        "role": "tertiary",
+        "displayName": "Cerulean Slate",
+        "canonical": "#2E5F73",
+        "tonalRamp": [
+          "#10222A",
+          "#1C3B48",
+          "#2E5F73",
+          "#447C92",
+          "#6A9DB1",
+          "#9BC1D0",
+          "#CCE0E8",
+          "#EFF5F8"
+        ]
+      },
+      "moss-viridian": {
+        "role": "tertiary",
+        "displayName": "Moss Viridian",
+        "canonical": "#486B43",
+        "tonalRamp": [
+          "#172416",
+          "#2A4027",
+          "#3A5736",
+          "#486B43",
+          "#698C64",
+          "#94B390",
+          "#C4D9C1",
+          "#EFF6EE"
+        ]
+      },
+      "verdigris-wash": {
+        "role": "tertiary",
+        "displayName": "Verdigris Wash",
+        "canonical": "#E8F4EF",
+        "tonalRamp": [
+          "#10241D",
+          "#1E4235",
+          "#326654",
+          "#508C77",
+          "#7DB3A0",
+          "#B6DCCD",
+          "#E8F4EF",
+          "#F5FBF8"
+        ]
+      },
+      "verdigris-ink": {
+        "role": "tertiary",
+        "displayName": "Verdigris Ink",
+        "canonical": "#165445",
+        "tonalRamp": [
+          "#09221C",
+          "#103B31",
+          "#165445",
+          "#267360",
+          "#499683",
+          "#7EBCAE",
+          "#BCE0D7",
+          "#ECF7F4"
+        ]
+      },
+      "amber-wash": {
+        "role": "tertiary",
+        "displayName": "Amber Wash",
+        "canonical": "#FDF3E4",
+        "tonalRamp": [
+          "#2E2110",
+          "#523B1D",
+          "#7A5A30",
+          "#A6804D",
+          "#CCA978",
+          "#E8CCA0",
+          "#FDF3E4",
+          "#FEF9F2"
+        ]
+      },
+      "amber-ink": {
+        "role": "tertiary",
+        "displayName": "Amber Ink",
+        "canonical": "#7D4B10",
+        "tonalRamp": [
+          "#2B1905",
+          "#4D2E09",
+          "#7D4B10",
+          "#9E641E",
+          "#BF8743",
+          "#D9AF79",
+          "#EED6B6",
+          "#FBF4EA"
+        ]
+      },
+      "drafting-slate": {
+        "role": "neutral",
+        "displayName": "Drafting Slate",
+        "canonical": "#E6E9EF",
+        "tonalRamp": [
+          "#181C24",
+          "#2C3340",
+          "#465063",
+          "#68748A",
+          "#939EB2",
+          "#C0C8D6",
+          "#E6E9EF",
+          "#F5F7FA"
+        ]
+      },
+      "paper-white": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#1C2026",
+          "#353C47",
+          "#555F6E",
+          "#7C8696",
+          "#A6AEBC",
+          "#CFD5DF",
+          "#ECEFF4",
+          "#FFFFFF"
+        ]
+      },
+      "archival-vellum": {
+        "role": "neutral",
+        "displayName": "Archival Vellum",
+        "canonical": "#F8F9FB",
+        "tonalRamp": [
+          "#191E26",
+          "#313947",
+          "#505B6E",
+          "#758296",
+          "#9FAAC0",
+          "#CBD2DF",
+          "#EBEEF4",
+          "#F8F9FB"
+        ]
+      },
+      "cool-fog": {
+        "role": "neutral",
+        "displayName": "Cool Fog",
+        "canonical": "#EEF1F6",
+        "tonalRamp": [
+          "#181D26",
+          "#2E3645",
+          "#4B566B",
+          "#6F7C94",
+          "#9BA6BA",
+          "#C7CFDC",
+          "#EEF1F6",
+          "#F7F9FB"
+        ]
+      },
+      "obsidian-ink": {
+        "role": "neutral",
+        "displayName": "Obsidian Ink",
+        "canonical": "#0F172A",
+        "tonalRamp": [
+          "#090E1A",
+          "#0F172A",
+          "#1E293B",
+          "#334155",
+          "#54647B",
+          "#8494AB",
+          "#BDC7D6",
+          "#ECEFF5"
+        ]
+      },
+      "graphite-body": {
+        "role": "neutral",
+        "displayName": "Graphite Body",
+        "canonical": "#263244",
+        "tonalRamp": [
+          "#111720",
+          "#1B2432",
+          "#263244",
+          "#3C4C63",
+          "#5F7088",
+          "#8D9DB2",
+          "#C2CCD9",
+          "#EEF1F6"
+        ]
+      },
+      "slate-muted": {
+        "role": "neutral",
+        "displayName": "Slate Muted",
+        "canonical": "#526073",
+        "tonalRamp": [
+          "#171D26",
+          "#293340",
+          "#3E4B5C",
+          "#526073",
+          "#738296",
+          "#9DAAB9",
+          "#CBD3DD",
+          "#EFF2F6"
+        ]
+      },
+      "chrome-ink": {
+        "role": "neutral",
+        "displayName": "Chrome Ink",
+        "canonical": "#F5F7FA",
+        "tonalRamp": [
+          "#171C24",
+          "#2E3644",
+          "#4B5669",
+          "#717E93",
+          "#9DA8BA",
+          "#C9D0DC",
+          "#E9EDF3",
+          "#F5F7FA"
+        ]
+      },
+      "chrome-text": {
+        "role": "neutral",
+        "displayName": "Chrome Text",
+        "canonical": "#D6DFEC",
+        "tonalRamp": [
+          "#161C26",
+          "#2A3547",
+          "#44546E",
+          "#657896",
+          "#91A3BD",
+          "#BAC7DA",
+          "#D6DFEC",
+          "#F1F4F9"
+        ]
+      },
+      "chrome-muted": {
+        "role": "neutral",
+        "displayName": "Chrome Muted",
+        "canonical": "#A6B5CA",
+        "tonalRamp": [
+          "#161D26",
+          "#293545",
+          "#43536B",
+          "#637794",
+          "#869BB5",
+          "#A6B5CA",
+          "#D0DAE6",
+          "#F0F3F8"
+        ]
+      },
+      "focus-ice": {
+        "role": "neutral",
+        "displayName": "Focus Ice",
+        "canonical": "#93B4FF",
+        "tonalRamp": [
+          "#101A33",
+          "#1D3261",
+          "#315199",
+          "#4C74CC",
+          "#6E95ED",
+          "#93B4FF",
+          "#C6D8FF",
+          "#EDF3FF"
+        ]
+      },
+      "rule-line": {
+        "role": "neutral",
+        "displayName": "Rule Line",
+        "canonical": "#CDD4DF",
+        "tonalRamp": [
+          "#1A1F26",
+          "#303845",
+          "#4C5769",
+          "#6F7C91",
+          "#98A4B7",
+          "#CDD4DF",
+          "#E5E9F0",
+          "#F5F7FA"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Rule Strong",
+        "canonical": "#AEB8C7",
+        "tonalRamp": [
+          "#181E26",
+          "#2D3644",
+          "#485466",
+          "#6B798E",
+          "#8E9CB0",
+          "#AEB8C7",
+          "#D5DCE6",
+          "#F1F4F8"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Expanded article sheet headlines (21px, Bricolage Grotesque + CJK sans fallback)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Collapsed article card titles (2-line clamp), expanded Markdown H2, and inspector drawer headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Archival summary slip titles, drawer item titles, and command bar brand lockup."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Long-form Obsidian Markdown reading copy constrained to a 72ch measure with 1.8 line-height."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Command bar navigation buttons, entry-type pills, summary excerpts, and mineral domain tag chips."
+      },
+      "mono-date": {
+        "displayName": "Mono Date",
+        "purpose": "Timeline spine YYYY-MM-DD date stamps locked to tabular JetBrains Mono numerals."
+      },
+      "mono-readout": {
+        "displayName": "Mono Readout",
+        "purpose": "Toolbar telemetry stats, zoom percentage, card header dates, rank indices, attention badges, and inline code."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-rest",
+        "value": "0 4px 16px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05)",
+        "purpose": "Resting elevation for article cards, archival summary slips, and floating status banners on the drafting-slate canvas."
+      },
+      {
+        "name": "summary-selected",
+        "value": "0 12px 30px rgba(35, 71, 197, 0.16), 0 2px 6px rgba(22, 32, 50, 0.06)",
+        "purpose": "Cobalt-tinted elevation linking the active summary slip to its expanded right-side reading sheet."
+      },
+      {
+        "name": "card-expanded",
+        "value": "0 20px 44px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(15, 23, 42, 0.08)",
+        "purpose": "Elevated reading plane for the currently expanded article card (z-index 4)."
+      },
+      {
+        "name": "command-shell",
+        "value": "0 14px 36px rgba(15, 23, 42, 0.26), 0 2px 8px rgba(15, 23, 42, 0.14)",
+        "purpose": "Floating dark-chrome lift for the desktop command bar, mobile command trigger, and mobile menu popover."
+      },
+      {
+        "name": "inspector-drawer",
+        "value": "-14px 0 40px rgba(15, 23, 42, 0.18)",
+        "purpose": "Directional left-edge shadow separating the slide-out inspector drawer from the underlying canvas."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-camera",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Exponential ease-out curve for infinite canvas camera flights, inspector drawer slide, and toolbar recentering."
+      },
+      {
+        "name": "duration-camera",
+        "value": "240ms",
+        "purpose": "Camera pan/zoom animations, inspector drawer reveal, and desktop toolbar recenter transition."
+      },
+      {
+        "name": "duration-card",
+        "value": "180ms",
+        "purpose": "Article card border/shadow expansion and header chevron rotation."
+      },
+      {
+        "name": "duration-surface",
+        "value": "160ms",
+        "purpose": "Summary slip hover transitions, card header polarity switches, and puzzle hover highlights."
+      },
+      {
+        "name": "duration-micro",
+        "value": "140ms",
+        "purpose": "Button, tag chip, wikilink, and drawer row hover feedback."
+      },
+      {
+        "name": "duration-shimmer",
+        "value": "1400ms",
+        "purpose": "Linear skeleton placeholder shimmer sweep during board data fetch (disabled under prefers-reduced-motion)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "768px"
+      },
+      {
+        "name": "desktop",
+        "value": "769px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Floating Slate-Indigo Command Bar",
+      "kind": "nav",
+      "refersTo": "command-bar",
+      "description": "Centered dark-chrome workspace navigation bar with hairline ghost buttons, a single cobalt solid active pill, tabular dataset telemetry, and zoom controls.",
+      "html": "<nav class=\"ds-toolbar\" aria-label=\"主导航\"><span class=\"ds-brand\"><span class=\"ds-brand-mark\" aria-hidden=\"true\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"5\" cy=\"5\" r=\"2.2\"/><circle cx=\"11.5\" cy=\"4.5\" r=\"1.8\"/><circle cx=\"10.5\" cy=\"11.5\" r=\"2.2\"/><path d=\"M6.9 6.2L9.8 5.2M6.4 6.7L9.1 9.8M11.2 6.3L10.8 9.3\"/></svg></span>知识网络白板</span><button class=\"ds-nav-btn\" type=\"button\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><circle cx=\"8\" cy=\"8\" r=\"6.2\"/><circle cx=\"6.2\" cy=\"7\" r=\"2.1\"/><circle cx=\"10.5\" cy=\"9.5\" r=\"1.6\"/></svg>知识拼图</button><button class=\"ds-nav-btn ds-active\" type=\"button\" aria-current=\"true\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"><path d=\"M8 2v12\"/><circle cx=\"8\" cy=\"4.5\" r=\"1.5\" fill=\"currentColor\"/><circle cx=\"8\" cy=\"11.5\" r=\"1.5\" fill=\"currentColor\"/><path d=\"M2.5 4.5h3M10.5 4.5h3M2.5 11.5h3M10.5 11.5h3\"/></svg>时间轴</button><button class=\"ds-nav-btn\" type=\"button\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 13V8.5M8 13V3.5M13 13V6\"/></svg>关注榜</button><span class=\"ds-sep\" aria-hidden=\"true\"></span><span class=\"ds-stats\">17 篇 · 67 词</span><span class=\"ds-zoom-grp\"><button class=\"ds-icon-btn\" type=\"button\" aria-label=\"缩小画布\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><path d=\"M3.5 8h9\"/></svg></button><button class=\"ds-zoom-val\" type=\"button\">80%</button><button class=\"ds-icon-btn\" type=\"button\" aria-label=\"放大画布\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><path d=\"M8 3.5v9M3.5 8h9\"/></svg></button></span></nav>",
+      "css": ".ds-toolbar{display:inline-flex;align-items:center;gap:4px;background:var(--shell,#162032);color:var(--shell-ink,#F5F7FA);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:6px 8px 6px 14px;box-shadow:0 14px 36px rgba(15,23,42,.26),0 2px 8px rgba(15,23,42,.14);font-family:\"PingFang SC\",\"Noto Sans SC\",sans-serif;user-select:none}.ds-brand{display:inline-flex;align-items:center;gap:9px;font-family:\"Bricolage Grotesque\",\"PingFang SC\",sans-serif;font-weight:700;font-size:14.5px;letter-spacing:.01em;padding-right:12px;margin-right:4px;border-right:1px solid rgba(255,255,255,.14);white-space:nowrap}.ds-brand-mark{width:20px;height:20px;border-radius:5px;background:rgba(35,71,197,.26);border:1px solid rgba(147,180,255,.35);display:inline-flex;align-items:center;justify-content:center;color:#93B4FF}.ds-nav-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.12);background:transparent;padding:6px 12px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;color:#D6DFEC;white-space:nowrap;transition:background-color .14s ease,border-color .14s ease,color .14s ease}.ds-nav-btn:hover{background:#22314A;color:#FFFFFF;border-color:rgba(255,255,255,.22)}.ds-nav-btn:active{transform:translateY(1px)}.ds-nav-btn.ds-active{background:var(--accent,#2347C5);border-color:#4468E0;color:#FFFFFF;font-weight:600}.ds-nav-btn:focus-visible,.ds-icon-btn:focus-visible,.ds-zoom-val:focus-visible{outline:2px solid #93B4FF;outline-offset:2px}.ds-sep{width:1px;height:22px;background:rgba(255,255,255,.14);margin:0 4px}.ds-stats{font-family:\"JetBrains Mono\",monospace;font-variant-numeric:tabular-nums;font-size:11.5px;color:#A6B5CA;padding:0 6px;white-space:nowrap}.ds-zoom-grp{display:inline-flex;align-items:center;gap:2px;margin-left:2px}.ds-icon-btn{width:28px;height:28px;border-radius:6px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#D6DFEC;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background-color .14s ease,color .14s ease}.ds-icon-btn:hover{background:#22314A;color:#FFFFFF}.ds-icon-btn:active{background:#1A37A1}.ds-zoom-val{min-width:44px;text-align:center;border:0;background:transparent;color:#E2E8F0;font-family:\"JetBrains Mono\",monospace;font-variant-numeric:tabular-nums;font-size:11.5px;font-weight:600;cursor:pointer;padding:4px;border-radius:5px}.ds-zoom-val:hover{background:rgba(255,255,255,.08)}"
+    },
+    {
+      "name": "High-Contrast Type-Coded Article Cards",
+      "kind": "card",
+      "refersTo": "article-card",
+      "description": "Pure-white reading sheets right of the timeline axis with cobalt (news), terracotta (question), or dark slate-indigo (expanded) header strips and flush right-aligned tabular metadata.",
+      "html": "<div class=\"ds-card-stack\"><article class=\"ds-card ds-type-news\"><div class=\"ds-card-head\" tabindex=\"0\"><span class=\"ds-head-left\"><span class=\"ds-type-pill\"><span class=\"ds-type-dot\"></span>新闻</span></span><span class=\"ds-head-right\"><span class=\"ds-meta-date\">2026-12-28</span><a class=\"ds-src-link\" href=\"#\">来源 <svg width=\"11\" height=\"11\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6.5 3.5H3.5v9h9v-3M9.5 3.5h3v3M12.5 3.5L7 9\"/></svg></a><span class=\"ds-chev\" aria-hidden=\"true\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6l4 4 4-4\"/></svg></span></span></div><div class=\"ds-card-main\"><h2 class=\"ds-card-title\">2026 AI 晚报：世界模型与具身智能推理范式跃迁</h2></div></article><article class=\"ds-card ds-type-question ds-expanded\"><div class=\"ds-card-head\" tabindex=\"0\"><span class=\"ds-head-left\"><span class=\"ds-type-pill\"><span class=\"ds-type-dot\"></span>问题</span></span><span class=\"ds-head-right\"><span class=\"ds-meta-date\">2026-12-28</span><span class=\"ds-chev\" aria-hidden=\"true\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6l4 4 4-4\"/></svg></span></span></div><div class=\"ds-card-main\"><h2 class=\"ds-card-title\">为什么 JEPA 在视频预测中避免像素级重构？</h2><p class=\"ds-card-body\">在表征空间预测抽象状态可过滤不可预测的纹理噪声，详见 <a class=\"ds-wikilink\" href=\"#\">JEPA</a> 与 <a class=\"ds-wikilink\" href=\"#\">世界模型</a>。</p></div></article></div>",
+      "css": ".ds-card-stack{display:flex;flex-direction:column;gap:14px;max-width:560px;font-family:\"PingFang SC\",\"Noto Sans SC\",sans-serif}.ds-card{background:var(--surface,#FFFFFF);border:1px solid #C5CDD9;border-radius:10px;box-shadow:0 4px 16px rgba(15,23,42,.08),0 1px 3px rgba(15,23,42,.05);overflow:hidden;transition:border-color .18s ease,box-shadow .18s ease}.ds-card:hover{border-color:#98A5B8}.ds-card.ds-expanded{border-color:var(--accent,#2347C5);box-shadow:0 20px 44px rgba(15,23,42,.16),0 4px 12px rgba(15,23,42,.08)}.ds-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 18px;border-bottom:1px solid #CDD4DF;cursor:pointer;transition:background-color .16s ease,color .16s ease}.ds-card-head:focus-visible{outline:2px solid #2347C5;outline-offset:-2px}.ds-type-news .ds-card-head{background:#E7EEFC;border-bottom-color:#BDD0F6;color:#1B3FA8}.ds-type-question .ds-card-head{background:#FAECE7;border-bottom-color:#E8C2B4;color:#963218}.ds-expanded .ds-card-head{background:#162032;border-bottom-color:#263652;color:#F5F7FA}.ds-expanded .ds-card-head:focus-visible{outline-color:#93B4FF}.ds-type-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.01em}.ds-type-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}.ds-type-news .ds-type-dot{background:#2347C5}.ds-type-question .ds-type-dot{background:#B84222}.ds-expanded.ds-type-question .ds-type-dot{background:#F08A6C}.ds-head-right{display:inline-flex;align-items:center;gap:10px;font-family:\"JetBrains Mono\",monospace;font-variant-numeric:tabular-nums;font-size:11.5px}.ds-src-link{display:inline-flex;align-items:center;gap:3px;color:inherit;text-decoration:none;padding:2px 7px;border-radius:4px;border:1px solid rgba(27,63,168,.28);font-family:\"PingFang SC\",sans-serif;font-size:11.5px;font-weight:600}.ds-src-link:hover{background:rgba(27,63,168,.08)}.ds-chev{width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;opacity:.78;transition:transform .18s ease}.ds-expanded .ds-chev{transform:rotate(180deg);opacity:1}.ds-card-main{padding:12px 20px 14px;background:#FFFFFF}.ds-expanded .ds-card-main{padding:16px 22px 18px}.ds-card-title{margin:0;font-family:\"Bricolage Grotesque\",\"PingFang SC\",sans-serif;font-size:18.5px;font-weight:700;line-height:1.4;letter-spacing:-.012em;color:#0F172A;cursor:pointer;transition:color .14s ease}.ds-card-title:hover{color:#2347C5}.ds-expanded .ds-card-title{font-size:21px;padding-bottom:12px;border-bottom:1px solid #E5EAF1}.ds-card-body{margin:12px 0 0;font-size:15px;line-height:1.8;color:#263244;max-width:72ch}.ds-wikilink{color:#2347C5;text-decoration:none;font-weight:600;border-bottom:1.5px dashed #2347C5;padding-bottom:1px}.ds-wikilink:hover{background:#E7EEFC;border-radius:3px}"
+    },
+    {
+      "name": "Archival Summary Slip & Domain-Tinted Tags",
+      "kind": "card",
+      "refersTo": "summary-slip",
+      "description": "Compact left-of-axis summary card on Archival Vellum displaying type indicator, tabular term count, synopsis, and mineral domain-tinted tag chips.",
+      "html": "<div class=\"ds-summary\" tabindex=\"0\"><div class=\"ds-sum-top\"><span class=\"ds-sum-kind\"><span class=\"ds-kdot ds-kdot-question\"></span>问题</span><span class=\"ds-sum-cnt\">5 词</span></div><b class=\"ds-sum-title\">EMP 电磁脉冲防护与硬件屏蔽层设计</b><div class=\"ds-sum-desc\">对比法拉第笼、瞬态电压抑制二极管与多层 PCB 接地策略在强电磁干扰下的失效边界。</div><div class=\"ds-tags\"><span class=\"ds-tag ds-dom-cobalt\" tabindex=\"0\">硬件</span><span class=\"ds-tag ds-dom-malachite\" tabindex=\"0\">EMP</span><span class=\"ds-tag ds-dom-terracotta\" tabindex=\"0\">电子</span><span class=\"ds-tag ds-more\">+2</span></div></div>",
+      "css": ".ds-summary{width:330px;background:var(--surface-sum,#F8F9FB);border:1px solid var(--line,#CDD4DF);border-radius:10px;padding:10px 14px;box-shadow:0 4px 16px rgba(15,23,42,.08),0 1px 3px rgba(15,23,42,.05);cursor:pointer;display:flex;flex-direction:column;font-family:\"PingFang SC\",\"Noto Sans SC\",sans-serif;transition:border-color .16s ease,box-shadow .16s ease,background-color .16s ease}.ds-summary:hover{background:#FFFFFF;border-color:#AEB8C7}.ds-summary:active{border-color:#2347C5;box-shadow:0 12px 30px rgba(35,71,197,.16),0 2px 6px rgba(22,32,50,.06)}.ds-summary:focus-visible{outline:2px solid #2347C5;outline-offset:2px}.ds-sum-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}.ds-sum-kind{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#526073}.ds-kdot{width:7px;height:7px;border-radius:50%}.ds-kdot-question{background:#B84222}.ds-sum-cnt{font-family:\"JetBrains Mono\",monospace;font-variant-numeric:tabular-nums;font-size:11px;color:#526073}.ds-sum-title{font-size:14px;font-weight:700;color:#0F172A;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ds-sum-desc{font-size:12px;color:#526073;line-height:1.48;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ds-tags{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px}.ds-tag{display:inline-block;background:#EEF1F6;border:1px solid #D5DCE6;color:#253449;border-radius:4px;padding:2px 8px;font-size:11px;font-weight:500;cursor:pointer;transition:background-color .14s ease,border-color .14s ease,color .14s ease}.ds-tag:hover{background:#E7EEFC;border-color:#BDD0F6;color:#2347C5}.ds-tag:focus-visible{outline:2px solid #2347C5;outline-offset:1px}.ds-dom-cobalt{background:#E8EFFD;border-color:#C1D3F7;color:#1A379A}.ds-dom-malachite{background:#E4F2EF;border-color:#B5DDD5;color:#144E47}.ds-dom-terracotta{background:#FBECE7;border-color:#E9C3B6;color:#8E2F16}.ds-tag.ds-more{background:#DCE2EC;border-color:#C5CEDC;color:#39475B;font-weight:600;font-family:\"JetBrains Mono\",monospace}"
+    },
+    {
+      "name": "Hierarchical Circle-Packing Knowledge Puzzle",
+      "kind": "custom",
+      "refersTo": "puzzle-plate",
+      "description": "Circular SVG scientific atlas grouping attention-scaled concept nodes inside mineral-pigment domain rings connected by dashed co-occurrence and solid cobalt relation chords.",
+      "html": "<svg class=\"ds-puzzle\" width=\"280\" height=\"280\" viewBox=\"-140 -140 280 280\" role=\"img\" aria-label=\"知识拼图示例\"><circle cx=\"0\" cy=\"0\" r=\"134\" fill=\"#F8F9FB\" stroke=\"#BCC5D3\" stroke-width=\"2\"/><circle cx=\"0\" cy=\"0\" r=\"126\" fill=\"none\" stroke=\"#D5DCE7\" stroke-width=\"1\" stroke-dasharray=\"6 6\"/><circle class=\"ds-domain\" cx=\"-42\" cy=\"8\" r=\"62\" fill=\"#2347C5\" fill-opacity=\".08\" stroke=\"#2347C5\" stroke-opacity=\".55\" stroke-width=\"1.6\"/><circle class=\"ds-domain\" cx=\"56\" cy=\"-10\" r=\"52\" fill=\"#1F665E\" fill-opacity=\".08\" stroke=\"#1F665E\" stroke-opacity=\".55\" stroke-width=\"1.6\"/><circle class=\"ds-domain\" cx=\"34\" cy=\"68\" r=\"42\" fill=\"#B84222\" fill-opacity=\".08\" stroke=\"#B84222\" stroke-opacity=\".55\" stroke-width=\"1.6\"/><line class=\"ds-edge\" x1=\"-54\" y1=\"16\" x2=\"56\" y2=\"-4\" stroke=\"#64748B\" stroke-dasharray=\"5 5\" stroke-width=\"1.6\" opacity=\".28\"/><line class=\"ds-edge ds-edge-rel\" x1=\"-22\" y1=\"-12\" x2=\"34\" y2=\"70\" stroke=\"#2347C5\" stroke-width=\"1.6\" opacity=\".65\"/><text class=\"ds-domain-label\" x=\"0\" y=\"-106\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#162032\">我的知识网络</text><text class=\"ds-domain-label\" x=\"-42\" y=\"-38\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#2347C5\">世界模型</text><text class=\"ds-domain-label\" x=\"56\" y=\"-48\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#1F665E\">Agent</text><g class=\"ds-term\" tabindex=\"0\"><circle cx=\"-54\" cy=\"16\" r=\"28\" fill=\"#2347C5\" stroke=\"#F8F9FB\" stroke-width=\"2.2\"/><text x=\"-54\" y=\"20\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#FFFFFF\">JEPA</text></g><g class=\"ds-term\" tabindex=\"0\"><circle cx=\"-16\" cy=\"-8\" r=\"19\" fill=\"#2347C5\" stroke=\"#F8F9FB\" stroke-width=\"2.2\"/><text x=\"-16\" y=\"-4\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"600\" fill=\"#FFFFFF\">V-JEPA</text></g><g class=\"ds-term\" tabindex=\"0\"><circle cx=\"56\" cy=\"-4\" r=\"26\" fill=\"#1F665E\" stroke=\"#F8F9FB\" stroke-width=\"2.2\"/><text x=\"56\" y=\"0\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"#FFFFFF\">MCP</text></g><g class=\"ds-term\" tabindex=\"0\"><circle cx=\"34\" cy=\"70\" r=\"23\" fill=\"#B84222\" stroke=\"#F8F9FB\" stroke-width=\"2.2\"/><text x=\"34\" y=\"74\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"600\" fill=\"#FFFFFF\">EMP</text></g></svg>",
+      "css": ".ds-puzzle{display:block;overflow:visible;font-family:\"PingFang SC\",\"Noto Sans SC\",sans-serif}.ds-domain{cursor:pointer;transition:fill-opacity .16s ease}.ds-domain:hover{fill-opacity:.2}.ds-domain-label{pointer-events:none;paint-order:stroke;stroke:#F8F9FB;stroke-width:4px;stroke-linejoin:round}.ds-term{cursor:pointer;outline:none}.ds-term circle{transition:filter .16s ease,stroke-width .16s ease}.ds-term:hover circle,.ds-term:focus-visible circle{filter:brightness(1.09);stroke-width:3}.ds-term:active circle{filter:brightness(.94)}"
+    },
+    {
+      "name": "Slide-out Inspector Drawer",
+      "kind": "custom",
+      "refersTo": "inspector-drawer",
+      "description": "Right-aligned archival dossier with a deep slate-indigo header, Archival Vellum concept explanation, tabular count section headers, and clickable article/ranking rows.",
+      "html": "<aside class=\"ds-panel\" aria-label=\"详情抽屉\"><div class=\"ds-panel-head\"><div><h2 class=\"ds-panel-title\">JEPA</h2><div class=\"ds-panel-sub\">世界模型 · 关注 ×6 · 最近 2026-12-28</div></div><button class=\"ds-panel-close\" type=\"button\" aria-label=\"关闭详情抽屉\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><path d=\"M4 4l8 8M12 4l-8 8\"/></svg></button></div><div class=\"ds-panel-body\"><div class=\"ds-explain\">联合嵌入预测架构（Joint Embedding Predictive Architecture），在抽象表征空间而非像素空间预测目标状态。</div><div class=\"ds-sec-title\"><span>共现名词</span><span class=\"ds-sec-cnt\">2</span></div><div class=\"ds-art\" tabindex=\"0\"><div class=\"ds-art-row\"><b class=\"ds-art-title\"><span class=\"ds-rank-num\">01</span>世界模型</b><span class=\"ds-att-badge\">共现 4</span></div><span class=\"ds-art-meta\">世界模型 / 表征学习</span></div><div class=\"ds-art\" tabindex=\"0\"><div class=\"ds-art-row\"><b class=\"ds-art-title\"><span class=\"ds-rank-num\">02</span>具身智能</b><span class=\"ds-att-badge\">共现 3</span></div><span class=\"ds-art-meta\">具身智能 / 机器人</span></div></div></aside>",
+      "css": ".ds-panel{width:380px;max-width:100%;background:var(--surface,#FFFFFF);border:1px solid var(--line,#CDD4DF);border-radius:10px;overflow:hidden;box-shadow:-14px 0 40px rgba(15,23,42,.18);display:flex;flex-direction:column;font-family:\"PingFang SC\",\"Noto Sans SC\",sans-serif}.ds-panel-head{background:var(--shell,#162032);color:#F5F7FA;padding:16px 18px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid #263652}.ds-panel-title{margin:0;font-family:\"Bricolage Grotesque\",\"PingFang SC\",sans-serif;font-size:19px;font-weight:700;line-height:1.35;color:#FFFFFF}.ds-panel-sub{font-family:\"JetBrains Mono\",monospace;font-variant-numeric:tabular-nums;font-size:12px;color:#A6B5CA;margin-top:4px;line-height:1.5}.ds-panel-close{flex-shrink:0;width:32px;height:32px;border-radius:6px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#E2E8F0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background-color .14s ease,color .14s ease}.ds-panel-close:hover{background:rgba(255,255,255,.15);color:#FFFFFF}.ds-panel-close:active{background:rgba(255,255,255,.22)}.ds-panel-close:focus-visible{outline:2px solid #93B4FF;outline-offset:2px}.ds-panel-body{padding:18px 20px 22px}.ds-explain{font-size:14.5px;line-height:1.75;color:#263244;background:#F8F9FB;border:1px solid #DCE3EE;border-radius:8px;padding:12px 14px;margin-bottom:16px}.ds-sec-title{font-size:12.5px;font-weight:700;color:#526073;margin:16px 0 8px;display:flex;align-items:center;justify-content:space-between}.ds-sec-cnt{font-family:\"JetBrains Mono\",monospace;font-variant-numeric:tabular-nums;font-weight:600}.ds-art{padding:11px 12px;margin:0 -12px;border-top:1px solid #E4E9F1;cursor:pointer;border-radius:8px;transition:background-color .14s ease}.ds-art:hover{background:#F1F4F9}.ds-art:active{background:#E7EEFC}.ds-art:focus-visible{outline:2px solid #2347C5;outline-offset:-2px}.ds-art-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.ds-art-title{font-size:14.5px;font-weight:700;color:#0F172A;line-height:1.45}.ds-rank-num{font-family:\"JetBrains Mono\",monospace;font-variant-numeric:tabular-nums;font-size:12px;font-weight:700;color:#2347C5;margin-right:6px}.ds-att-badge{font-family:\"JetBrains Mono\",monospace;font-variant-numeric:tabular-nums;font-size:11.5px;font-weight:600;color:#1E3A8A;background:#E7EEFC;border:1px solid #BDD0F6;padding:1px 7px;border-radius:4px;flex-shrink:0}.ds-art-meta{font-family:\"JetBrains Mono\",monospace;font-variant-numeric:tabular-nums;font-size:11.5px;color:#526073;display:block;margin-top:3px}"
+    },
+    {
+      "name": "Mobile Floating Command Trigger & Menu",
+      "kind": "button",
+      "refersTo": "mobile-command-trigger",
+      "description": "Bottom-right 54x54px Slate Indigo rounded-square trigger (14px radius) and compact dark-chrome navigation popover for mobile viewports (<=768px).",
+      "html": "<div class=\"ds-mobile-dock\"><div class=\"ds-ballmenu\" role=\"menu\"><button class=\"ds-m-btn\" type=\"button\">知识拼图</button><button class=\"ds-m-btn ds-active\" type=\"button\">时间轴</button><button class=\"ds-m-btn\" type=\"button\">全览</button><button class=\"ds-m-btn\" type=\"button\">关注榜</button><div class=\"ds-m-zoom\"><button class=\"ds-m-btn ds-m-zbtn\" type=\"button\" aria-label=\"缩小\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><path d=\"M3.5 8h9\"/></svg></button><button class=\"ds-m-btn ds-m-zbtn\" type=\"button\" aria-label=\"重置\">68%</button><button class=\"ds-m-btn ds-m-zbtn\" type=\"button\" aria-label=\"放大\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><path d=\"M8 3.5v9M3.5 8h9\"/></svg></button></div></div><button class=\"ds-ball\" type=\"button\" aria-label=\"打开导航菜单\" aria-expanded=\"true\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M4 7h16M4 12h16M4 17h16\"/></svg></button></div>",
+      "css": ".ds-mobile-dock{display:inline-flex;flex-direction:column;align-items:flex-end;gap:10px;font-family:\"PingFang SC\",\"Noto Sans SC\",sans-serif}.ds-ballmenu{background:var(--shell,#162032);color:#F5F7FA;border:1px solid rgba(255,255,255,.12);border-radius:12px;box-shadow:0 14px 36px rgba(15,23,42,.26),0 2px 8px rgba(15,23,42,.14);padding:6px;display:flex;flex-direction:column;gap:2px;min-width:168px}.ds-m-btn{display:flex;align-items:center;gap:9px;border:0;background:transparent;color:#D6DFEC;text-align:left;padding:10px 12px;font-size:14px;font-weight:500;border-radius:8px;cursor:pointer;transition:background-color .14s ease,color .14s ease}.ds-m-btn:hover,.ds-m-btn.ds-active{background:var(--accent,#2347C5);color:#FFFFFF}.ds-m-btn:active{background:#1A37A1}.ds-m-btn:focus-visible,.ds-ball:focus-visible{outline:2px solid #93B4FF;outline-offset:2px}.ds-m-zoom{display:flex;gap:4px;padding-top:6px;margin-top:4px;border-top:1px solid rgba(255,255,255,.12)}.ds-m-zbtn{flex:1;justify-content:center;padding:8px;font-family:\"JetBrains Mono\",monospace;font-variant-numeric:tabular-nums;font-size:13px}.ds-ball{width:54px;height:54px;border-radius:14px;background:var(--shell,#162032);color:#FFFFFF;border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 36px rgba(15,23,42,.26),0 2px 8px rgba(15,23,42,.14);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .14s ease}.ds-ball:hover{background:#22314A}.ds-ball:active{background:#2347C5}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Mineral Scientific Monograph",
+    "overview": "Knowledge Network Whiteboard treats an infinite spatial canvas as a calibrated archival drafting board rather than a playful sticky-note wall. A cool architectural drafting-slate ground ruled on a 32px coordinate grid holds pure-white reading sheets, archival summary slips, an engraved vertical date spine, and a circular mineral-pigment knowledge atlas. Above this light workspace floats a single high-contrast deep slate-indigo command bar that anchors navigation and live zoom telemetry without competing against the reading cards below.\n\nThe visual language deliberately rejects pastel-gradient sticky-note cards, decorative frosted-glass panels, low-contrast pale cards that dissolve into the canvas ground, and rainbow saturation. Color is strictly informational: cobalt identifies daily news briefings, active navigation, and semantic links; terracotta signals technical inquiry notes and the newest date block; eight muted mineral pigments unify domain circles in the left atlas with domain-tinted term chips across the timeline.",
+    "keyCharacteristics": [
+      "Drafting-Slate Ground & Pure-White Sheets: A cool gridded drafting canvas (#E6E9EF with 32px rules) guarantees crisp figure-ground separation for #FFFFFF article sheets and #F8F9FB archival summary slips.",
+      "Committed Dark-Chrome Shell: Deep slate-indigo (#162032) unifies the floating command bar, expanded article headers, slide-out inspector header, code blocks, and mobile menu trigger.",
+      "Mineral Pigment Information Coding: Eight high-contrast mineral hues (cobalt, malachite, terracotta, amethyst, ochre, garnet, cerulean, moss) tie circle-packed atlas domains directly to summary tag chips.",
+      "Bilingual Editorial & Tabular Precision: Self-hosted Bricolage Grotesque and JetBrains Mono pair with crisp system CJK sans fallbacks, locking every date, article count, zoom percentage, and attention score to tabular numerals."
+    ],
+    "rules": [
+      {
+        "name": "The High-Contrast Reading Sheet Rule",
+        "body": "Every interactive card on the drafting-slate canvas (#E6E9EF) must sit on pure Paper White (#FFFFFF) or Archival Vellum (#F8F9FB) with a crisp 1px structural border (#C5CDD9 on article sheets, #CDD4DF on summary slips) and a distinctly tinted type-coded header strip (#E7EEFC for news, #FAECE7 for questions, #162032 when expanded); cards never blend into the canvas ground.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mineral Domain Unification Rule",
+        "body": "Every top-level knowledge domain deterministically hashes into the 8-pigment mineral palette (#2347C5, #1F665E, #B84222, #68498E, #8F6118, #9B445A, #2E5F73, #486B43), driving both the circle-packing atlas nodes/rings and the soft tinted .tag chips on summary slips so spatial color memory transfers instantaneously between the left atlas and the timeline.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dark-Chrome / Light-Ground Polarity Rule",
+        "body": "Reserve deep Slate Indigo (#162032) exclusively for workspace control chrome, active focus headers (expanded article bar and slide-out inspector header), and code blocks; keep all reading surfaces light so long-form bilingual Markdown stays effortless under daytime ambient light.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Measurement Rule",
+        "body": "Every numeric counter, date stamp, zoom percentage, rank number, and attention count across the whiteboard must render in JetBrains Mono with font-variant-numeric: tabular-nums so numbers align cleanly down vertical columns and never jitter during interactive zoom.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ink-Tinted Lift Rule",
+        "body": "Every drop shadow is compounded from two ink-tinted layers (rgba(15, 23, 42, …) — a soft ambient spread plus a tight contact shadow) and increases in vertical offset and blur strictly in proportion to interaction hierarchy: resting card → selected slip → expanded sheet → floating chrome.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Circle-Means-Data Rule",
+        "body": "Keep all text cards, toolbars, buttons, and chips strictly rectilinear (4px–14px radii) with full 1px borders — never one-sided accent bars or pill-shaped cards — so circular geometry (50%) immediately signals semantic data (timeline nodes, type indicators, and circle-packed knowledge domains).",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do keep article sheets on pure Paper White (#FFFFFF) and summary slips on Archival Vellum (#F8F9FB) with 1px structural borders so every card maintains clear figure-ground contrast against the #E6E9EF drafting-slate canvas.",
+      "Do differentiate entry types using the tinted full-width .card-head strip (#E7EEFC for news, #FAECE7 for question, #162032 when expanded) paired with the 7px circular type dot.",
+      "Do route every top-level knowledge domain through the 8-color mineral pigment palette (#2347C5, #1F665E, #B84222, #68498E, #8F6118, #9B445A, #2E5F73, #486B43) so puzzle circles and summary .tag chips remain visually synchronized.",
+      "Do render all dates, zoom percentages, counts, rank numbers, and attention badges in JetBrains Mono with font-variant-numeric: tabular-nums.",
+      "Do constrain expanded Markdown reading copy to max-width: 72ch at 15px / 1.8 line-height and honor @media (prefers-reduced-motion: reduce) on camera, drawer, and shimmer transitions.",
+      "Do author all UI icons as crisp inline SVGs in consistent 1.6–2.0 stroke weights rather than shipping emoji or Unicode glyph stand-ins."
+    ],
+    "donts": [
+      "Don't place pastel-gradient backgrounds, decorative glassmorphism (backdrop-filter), or gradient text fills on cards, drawers, or navigation chrome.",
+      "Don't use one-sided colored accent bars (border-left / border-top stripes) on rounded cards or callouts; encode entry type and callout semantics via full tinted headers or complete 1px borders instead.",
+      "Don't apply hard offset shadows (4px 4px 0) or zero-offset colored neon glows; stay within the ink-tinted multi-layer ambient shadow vocabulary (rgba(15, 23, 42, …)).",
+      "Don't introduce eyebrow kickers above card titles or drawer headings; keep metadata in the dedicated .card-head strip, .sum-top row, or .panel-sub subtitle.",
+      "Don't use low-contrast gray text (<4.5:1) on #FFFFFF or #F8F9FB reading surfaces, or switch the workspace ground to dark mode for reading sheets.",
+      "Don't use circular pill shapes for text cards or action buttons; reserve 50% circles exclusively for timeline date rings, 7px status dots, and the knowledge atlas."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "f6f470d8aafce35affaac28b76a6d50a96da848f585656be921435b63abc0cd6"
+  }
+}

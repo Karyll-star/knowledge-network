@@ -8,3 +8,5 @@ seed.sql
 .admin-token
 .sync-state.json
 __pycache__/
+.impeccable/review/
+.impeccable/hook.cache.json
