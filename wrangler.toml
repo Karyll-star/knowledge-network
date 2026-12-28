@@ -8,12 +8,6 @@ name = "knowledge-network"
 compatibility_date = "2026-12-28"
 pages_build_output_dir = "public"
 
-[vars]
-OBSIDIAN_GITHUB_REPO = "Karyll-star/obsidian-my"
-
-# Optional secret for real-time Obsidian sync via GitHub repository_dispatch:
-# npx wrangler secret put OBSIDIAN_GITHUB_TOKEN
-
 [[d1_databases]]
 binding = "DB"
 database_name = "knowledge-network"
