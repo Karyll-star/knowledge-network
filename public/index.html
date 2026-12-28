@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>知识网络白板</title>
+<style>
+:root{--bg:#eef1f6;--card:#fff;--ink:#1c2430;--muted:#6b7686;--line:#d8dee8;--accent:#3b6fd4}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:linear-gradient(160deg,#dfe8f5,#f3e9e2 55%,#e4efe6)}
+#viewport{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab}
+#viewport.dragging{cursor:grabbing}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.axis{position:absolute;width:3px;background:linear-gradient(#9db6d8,#c9a68a);border-radius:2px}
+.axis::after{content:"▼";position:absolute;bottom:-26px;left:-7px;color:#c9a68a;font-size:16px}
+.date-dot{position:absolute;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--accent);transform:translate(-6px,0)}
+.date-label{position:absolute;font-weight:700;font-size:20px;color:#33415c;white-space:nowrap}
+.summary{position:absolute;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7);border-radius:18px;padding:16px;box-shadow:0 8px 28px rgba(50,70,110,.14)}
+.summary h3{font-size:15px;margin-bottom:10px;color:#33415c}
+.summary .item{padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+.summary .item:hover{background:rgba(59,111,212,.06)}
+.summary .item b{font-size:13.5px;display:block;line-height:1.45}
+.summary .item span{font-size:12.5px;color:var(--muted);line-height:1.5;display:block;margin-top:2px}
+.tag{display:inline-block;background:#e8eef9;color:#35507e;border-radius:999px;padding:1px 8px;font-size:11px;margin:3px 3px 0 0;cursor:pointer}
+.card{position:absolute;background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgba(50,70,110,.16);padding:18px 20px;overflow:hidden}
+.card .meta{font-size:12px;color:var(--muted);margin-bottom:6px}
+.card h2{font-size:19px;line-height:1.4;cursor:pointer}
+.card .expand-btn{margin-top:10px;border:1px solid var(--line);background:#f4f7fc;border-radius:999px;padding:5px 14px;font-size:13px;cursor:pointer}
+.card .body{margin-top:14px;overflow-y:auto;line-height:1.75;font-size:15px;padding-right:6px}
+.card .body h2{font-size:19px;margin:18px 0 8px;cursor:default}
+.card .body h3{font-size:16.5px;margin:14px 0 6px}
+.card .body p{margin:8px 0}
+.card .body ul,.card .body ol{margin:8px 0 8px 22px}
+.card .body table{border-collapse:collapse;margin:10px 0;font-size:13.5px}
+.card .body td,.card .body th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.card .body code{background:#eef1f6;border-radius:5px;padding:1px 5px;font-size:13px}
+.card .body pre{background:#1c2430;color:#e6edf7;border-radius:12px;padding:14px;overflow-x:auto;margin:10px 0}
+.card .body pre code{background:none;color:inherit;padding:0}
+.card .body mark{background:#ffe58a;border-radius:3px;padding:0 2px}
+.card .body blockquote{border-left:4px solid #b9c9e4;padding:6px 12px;margin:10px 0;background:#f4f7fc;border-radius:0 10px 10px 0}
+.callout{border-radius:12px;padding:12px 14px;margin:12px 0;background:#eef4ff;border:1px solid #c9dcfb}
+.callout.warn{background:#fff4e5;border-color:#f2d5a7}.callout.tip{background:#eaf7ee;border-color:#bfe6cc}
+.callout b.t{display:block;margin-bottom:4px}
+.props{width:100%;font-size:13px}.props td:first-child{color:var(--muted);width:90px}
+.wikilink{color:var(--accent);cursor:pointer;text-decoration:none;border-bottom:1px dashed var(--accent)}
+.wikilink.missing{color:#a0a8b5;border-bottom-style:dotted}
+.hashtag{color:#7a5fb0;cursor:pointer}
+#puzzle{position:absolute}
+#toolbar{position:fixed;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;background:rgba(255,255,255,.75);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8);border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(50,70,110,.18);z-index:20}
+#toolbar button{border:0;background:transparent;padding:7px 15px;border-radius:999px;font-size:14px;cursor:pointer;color:var(--ink)}
+#toolbar button:hover{background:rgba(59,111,212,.12)}
+#toolbar .title{font-weight:700;padding:7px 10px}
+#panel{position:fixed;top:0;right:0;height:100%;width:min(400px,92vw);background:rgba(255,255,255,.92);backdrop-filter:blur(16px);box-shadow:-12px 0 36px rgba(50,70,110,.2);z-index:30;padding:22px;overflow-y:auto;transform:translateX(105%);transition:transform .28s}
+#panel.open{transform:none}
+#panel h2{font-size:22px;margin-bottom:6px}
+#panel .close{position:absolute;top:14px;right:16px;border:0;background:#eef1f6;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer}
+#panel .stat{color:var(--muted);font-size:13px;margin:6px 0 14px;line-height:1.7}
+#panel .art{padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+#panel .art b{font-size:15px;line-height:1.45;display:block}
+#panel .art span{font-size:12.5px;color:var(--muted);line-height:1.55;display:block;margin-top:3px}
+#ball{display:none}
+@media(max-width:768px){
+ #toolbar{display:none}
+ #ball{display:flex;position:fixed;right:18px;bottom:26px;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.8);backdrop-filter:blur(12px);box-shadow:0 10px 26px rgba(50,70,110,.28);z-index:25;align-items:center;justify-content:center;font-size:22px;cursor:pointer;touch-action:none}
+ #ballmenu{position:fixed;right:18px;bottom:94px;z-index:25;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-radius:18px;box-shadow:0 12px 32px rgba(50,70,110,.25);padding:8px;display:none;flex-direction:column;min-width:150px}
+ #ballmenu.open{display:flex}
+ #ballmenu button{border:0;background:transparent;text-align:left;padding:11px 14px;font-size:15px;border-radius:12px;cursor:pointer}
+}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="world"></div></div>
+<nav id="toolbar"><span class="title">知识网络白板</span>
+<button data-nav="puzzle">知识拼图</button><button data-nav="timeline">时间轴</button>
+<button data-nav="all">全览</button><button data-nav="rank">关注榜</button></nav>
+<div id="ball">☰</div>
+<div id="ballmenu">
+<button data-nav="puzzle">知识拼图</button><button data-nav="timeline">时间轴</button>
+<button data-nav="all">全览</button><button data-nav="rank">关注榜</button></div>
+<aside id="panel"><button class="close" id="panelClose">✕</button><div id="panelBody"></div></aside>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let BOARD={entries:[],terms:[]};
+let view={x:0,y:0,k:1};
+let expandedId=null;
+const world=$("#world"),viewport=$("#viewport");
+const isMobile=()=>innerWidth<=768;
+const CARD_W=()=>isMobile()?680:560, PER_ROW=()=>isMobile()?2:4;
+const TITLE_H=118, EXPAND_H=760, GAP=28, AXIS_X=-170, SUM_X=-560, SUM_W=330;
+let layout={cards:new Map(),dates:[],puzzle:{x:0,y:0,r:0},bounds:null};
+
+/* ---------- data ---------- */
+async function loadBoard(){
+  try{const r=await fetch("/api/board");if(!r.ok)throw 0;BOARD=await r.json();}
+  catch(e){const r=await fetch("data/board.json");BOARD=await r.json();}
+  BOARD.entries.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.id-b.id);
+  render();navTo("timeline",true);
+}
+
+/* ---------- markdown (Obsidian subset) ---------- */
+function inline(s){
+  s=esc(s);
+  s=s.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,(m,name,alias)=>{
+    const t=BOARD.terms.find(t=>t.name===name.trim());
+    return `<a class="wikilink${t?"":" missing"}" data-term="${esc(name.trim())}">${esc(alias||name)}</a>`;});
+  s=s.replace(/`([^`]+)`/g,"<code>$1</code>");
+  s=s.replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>");
+  s=s.replace(/==([^=]+)==/g,"<mark>$1</mark>");
+  s=s.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+  s=s.replace(/(^|\s)#([\w\u4e00-\u9fa5/-]+)/g,'$1<span class="hashtag">#$2</span>');
+  return s;
+}
+function renderMd(md){
+  md=String(md||"");let props="";
+  const fm=md.match(/^---\n([\s\S]*?)\n---\n?/);
+  if(fm){md=md.slice(fm[0].length);
+    const rows=fm[1].split("\n").filter(l=>l.includes(":")).map(l=>{
+      const i=l.indexOf(":");return `<tr><td>${esc(l.slice(0,i).trim())}</td><td>${inline(l.slice(i+1).trim())}</td></tr>`;}).join("");
+    if(rows)props=`<table class="props">${rows}</table>`;}
+  const lines=md.split("\n");let html=props,i=0;
+  while(i<lines.length){
+    const l=lines[i];
+    if(/^```/.test(l)){let code=[];i++;while(i<lines.length&&!/^```/.test(lines[i]))code.push(lines[i++]);i++;
+      html+=`<pre><code>${esc(code.join("\n"))}</code></pre>`;continue;}
+    if(/^>\s*\[!(\w+)\]\s*(.*)/.test(l)){const m=l.match(/^>\s*\[!(\w+)\]\s*(.*)/);let body=[];i++;
+      while(i<lines.length&&/^>/.test(lines[i]))body.push(lines[i++].replace(/^>\s?/,""));
+      const cls=m[1]==="warning"?"warn":(m[1]==="tip"?"tip":"");
+      html+=`<div class="callout ${cls}"><b class="t">${inline(m[2]||m[1])}</b>${body.map(x=>`<p>${inline(x)}</p>`).join("")}</div>`;continue;}
+    if(/^>/.test(l)){let body=[];while(i<lines.length&&/^>/.test(lines[i]))body.push(lines[i++].replace(/^>\s?/,""));
+      html+=`<blockquote>${body.map(x=>inline(x)).join("<br>")}</blockquote>`;continue;}
+    if(/^\|.*\|$/.test(l)&&/^\|[\s:|-]+\|$/.test(lines[i+1]||"")){
+      const head=l.split("|").slice(1,-1);i+=2;let rows=[];
+      while(i<lines.length&&/^\|.*\|$/.test(lines[i]))rows.push(lines[i++].split("|").slice(1,-1));
+      html+=`<table><tr>${head.map(c=>`<th>${inline(c.trim())}</th>`).join("")}</tr>`+
+        rows.map(r=>`<tr>${r.map(c=>`<td>${inline(c.trim())}</td>`).join("")}</tr>`).join("")+"</table>";continue;}
+    if(/^#{1,4}\s/.test(l)){const n=l.match(/^#+/)[0].length;
+      html+=`<h${Math.min(n+1,4)}>${inline(l.replace(/^#+\s/,""))}</h${Math.min(n+1,4)}>`;i++;continue;}
+    if(/^\s*[-*]\s+\[[ x]\]/.test(l)){let items=[];
+      while(i<lines.length&&/^\s*[-*]\s+\[[ x]\]/.test(lines[i])){const m=lines[i++].match(/\[(.)\]\s*(.*)/);
+        items.push(`<li style="list-style:none;margin-left:-18px"><input type="checkbox" disabled ${m[1]==="x"?"checked":""}> ${inline(m[2])}</li>`);}
+      html+=`<ul>${items.join("")}</ul>`;continue;}
+    if(/^\s*[-*]\s/.test(l)){let items=[];
+      while(i<lines.length&&/^\s*[-*]\s/.test(lines[i]))items.push(`<li>${inline(lines[i++].replace(/^\s*[-*]\s/,""))}</li>`);
+      html+=`<ul>${items.join("")}</ul>`;continue;}
+    if(/^\s*\d+\.\s/.test(l)){let items=[];
+      while(i<lines.length&&/^\s*\d+\.\s/.test(lines[i]))items.push(`<li>${inline(lines[i++].replace(/^\s*\d+\.\s/,""))}</li>`);
+      html+=`<ol>${items.join("")}</ol>`;continue;}
+    if(!l.trim()){i++;continue;}
+    html+=`<p>${inline(l)}</p>`;i++;
+  }
+  return html;
+}
+
+/* ---------- puzzle: hierarchical circle packing ---------- */
+const PALETTE=["#7d9cc4","#c98a6b","#9a8fc0","#8fae94","#c9b06b","#c48a9a","#7fb0b5","#a8a29a"];
+function termRadius(t){return 26+Math.sqrt(Math.max(1,t.attention_count))*17;}
+function buildTree(){
+  const root={name:"我的知识网络",children:new Map(),terms:[]};
+  for(const t of BOARD.terms){
+    const parts=(t.domain||"未分类").split("/").filter(Boolean);
+    let node=root;
+    for(const p of parts){if(!node.children.has(p))node.children.set(p,{name:p,children:new Map(),terms:[]});node=node.children.get(p);}
+    node.terms.push(t);
+  }
+  return root;
+}
+function packNode(node){
+  const kids=[...node.children.values()].map(packNode);
+  const leaves=node.terms.map(t=>({term:t,r:termRadius(t)}));
+  const items=[...kids.map(k=>({node:k,r:k.r})),...leaves].sort((a,b)=>b.r-a.r);
+  if(!items.length)return{name:node.name,r:40,items:[]};
+  // simple front-chain packing
+  const placed=[];
+  for(const it of items){
+    if(!placed.length){it.x=0;it.y=0;placed.push(it);continue;}
+    let best=null;
+    for(let a=0;a<Math.PI*2;a+=Math.PI/60){
+      for(const p of placed){
+        const d=p.r+it.r+4,x=p.x+Math.cos(a)*d,y=p.y+Math.sin(a)*d;
+        if(placed.every(q=>Math.hypot(q.x-x,q.y-y)>=q.r+it.r+3)){
+          const score=Math.hypot(x,y)+it.r;
+          if(!best||score<best.score)best={x,y,score};
+        }
+      }
+    }
+    it.x=best?best.x:0;it.y=best?best.y:0;placed.push(it);
+  }
+  let R=0;for(const p of placed)R=Math.max(R,Math.hypot(p.x,p.y)+p.r);
+  return{name:node.name,r:R+34,items:placed};
+}
+function drawPuzzle(cx,cy){
+  const root=packNode(buildTree());
+  const R=root.r, size=R*2;
+  const topDomains=[...buildTree().children.keys()];
+  const colorOf=name=>PALETTE[Math.abs([...name].reduce((a,c)=>a+c.charCodeAt(0),0))%PALETTE.length];
+  let svg=`<svg id="puzzle" width="${size}" height="${size}" style="left:${cx-R}px;top:${cy-R}px" viewBox="${-R} ${-R} ${size} ${size}">`;
+  const rels=[],coocs=[];
+  const termPos=new Map();
+  (function collect(node,x,y,depth,top){
+    for(const it of node.items){
+      if(it.term)termPos.set(it.term.name,{x:x+it.x,y:y+it.y,r:it.r});
+      else collect(it.node,x+it.x,y+it.y,depth+1,top||it.node.name);
+    }
+  })(root,0,0,0,null);
+  for(const t of BOARD.terms){
+    for(const r of t.relations||[]){if(r.from===t.name&&termPos.has(r.from)&&termPos.has(r.to))rels.push(r);}
+    for(const c of t.cooccurrences||[]){if(t.name<c.name&&termPos.has(t.name)&&termPos.has(c.name))coocs.push({a:t.name,b:c.name,count:c.count});}
+  }
+  for(const c of coocs){const A=termPos.get(c.a),B=termPos.get(c.b);
+    svg+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#8a97a8" stroke-dasharray="5 5" stroke-width="${1+c.count}" opacity="${Math.min(.25+c.count*.18,.8)}"/>`;}
+  for(const r of rels){const A=termPos.get(r.from),B=termPos.get(r.to);
+    svg+=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#5b7299" stroke-width="1.6" opacity=".75"/>`;}
+  (function draw(node,x,y,depth,top){
+    const isRoot=depth===0;
+    const fill=isRoot?"rgba(255,255,255,.55)":colorOf(top||node.name);
+    svg+=`<circle class="domain" data-domain="${esc(node.name)}" cx="${x}" cy="${y}" r="${node.r}" fill="${fill}" fill-opacity="${isRoot?1:.16}" stroke="${isRoot?"#b9c6da":fill}" stroke-width="${isRoot?2:1.4}"/>`;
+    svg+=`<text x="${x}" y="${y-node.r+24}" text-anchor="middle" font-size="${isRoot?26:19}" font-weight="700" fill="#33415c">${esc(node.name)}</text>`;
+    for(const it of node.items){
+      if(it.term){const t=it.term,c=colorOf(top||"");
+        svg+=`<g class="term" data-term="${esc(t.name)}" style="cursor:pointer">
+          <circle cx="${x+it.x}" cy="${y+it.y}" r="${it.r}" fill="${c}" stroke="#fff" stroke-width="2"/>
+          <text x="${x+it.x}" y="${y+it.y+5}" text-anchor="middle" font-size="${Math.max(12,Math.min(19,it.r*.42))}" fill="#fff" font-weight="600">${esc(t.name)}</text></g>`;
+      }else draw(it.node,x+it.x,y+it.y,depth+1,top||it.node.name);
+    }
+  })(root,0,0,0,null);
+  svg+="</svg>";
+  return{svg,R};
+}
+
+/* ---------- board layout ---------- */
+function render(){
+  const byDate=new Map();
+  for(const e of BOARD.entries){if(!byDate.has(e.date))byDate.set(e.date,[]);byDate.get(e.date).push(e);}
+  const dates=[...byDate.keys()].sort();
+  layout={cards:new Map(),dates:[],puzzle:{x:0,y:0,r:0}};
+  let y=0,html="";
+  const blocks=[];
+  for(const date of dates){
+    const list=byDate.get(date),per=PER_ROW(),w=CARD_W();
+    const rows=[];for(let i=0;i<list.length;i+=per)rows.push(list.slice(i,i+per));
+    let blockH=64;
+    const rowHs=rows.map(r=>r.some(e=>e.id===expandedId)?EXPAND_H:TITLE_H);
+    blockH+=rowHs.reduce((a,b)=>a+b+GAP,0);
+    blocks.push({date,list,rows,rowHs,y,h:blockH});
+    y+=blockH+70;
+  }
+  const totalH=y;
+  html+=`<div class="axis" style="left:${AXIS_X}px;top:0;height:${totalH}px"></div>`;
+  for(const b of blocks){
+    html+=`<div class="date-dot" style="left:${AXIS_X}px;top:${b.y+8}px"></div>
+      <div class="date-label" style="left:${AXIS_X+26}px;top:${b.y}px">${b.date}</div>`;
+    html+=`<div class="summary" style="left:${SUM_X}px;top:${b.y+40}px;width:${SUM_W}px;min-height:${b.h-40}px">
+      <h3>${b.date} 概要</h3>${b.list.map(e=>`<div class="item" data-open="${e.id}"><b>${esc(e.title)}</b>
+      <span>${esc(e.summary||"")}</span>${(e.terms||[]).map(t=>`<span class="tag" data-term="${esc(t)}">${esc(t)}</span>`).join("")}</div>`).join("")}</div>`;
+    let ry=b.y+64;
+    b.rows.forEach((row,ri)=>{
+      row.forEach((e,ci)=>{
+        const x=ci*(CARD_W()+GAP),h=e.id===expandedId?EXPAND_H:TITLE_H;
+        layout.cards.set(e.id,{x,y:ry,w:CARD_W(),h});
+        html+=`<article class="card" data-card="${e.id}" style="left:${x}px;top:${ry}px;width:${CARD_W()}px;height:${h}px">
+          <div class="meta">${e.date} · ${e.type==="news"?"新闻":"问题"}${e.source_url?` · <a href="${esc(e.source_url)}" target="_blank" rel="noopener">来源</a>`:""}</div>
+          <h2 data-toggle="${e.id}">${esc(e.title)}</h2>
+          ${e.id===expandedId?`<div class="body" style="height:${EXPAND_H-130}px">${renderMd(e.detail_md)}</div>
+            <button class="expand-btn" data-toggle="${e.id}">收起</button>`
+          :`<button class="expand-btn" data-toggle="${e.id}">展开阅读</button>`}
+        </article>`;
+      });
+      ry+=b.rowHs[ri]+GAP;
+    });
+    layout.dates.push({date:b.date,y:b.y,h:b.h});
+  }
+  const pz=drawPuzzle(0,0);
+  const pcx=SUM_X-pz.R-160,pcy=pz.R+10;
+  layout.puzzle={x:pcx,y:pcy,r:pz.R};
+  const pz2=drawPuzzle(pcx,pcy);
+  world.innerHTML=pz2.svg+html;
+  layout.bounds={x1:pcx-pz.R-40,y1:-40,x2:PER_ROW()*(CARD_W()+GAP),y2:totalH+80};
+  applyView();
+}
+function applyView(){world.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.k})`;}
+function fitTo(x1,y1,x2,y2,pad=30){
+  const k=Math.min((innerWidth-pad*2)/(x2-x1),(innerHeight-pad*2)/(y2-y1),1.15);
+  view.k=k;view.x=(innerWidth-(x2-x1)*k)/2-x1*k;view.y=(innerHeight-(y2-y1)*k)/2-y1*k;applyView();
+}
+function navTo(where,instant){
+  if(where==="puzzle"){const p=layout.puzzle;fitTo(p.x-p.r,p.y-p.r,p.x+p.r,p.y+p.r);}
+  else if(where==="all"&&layout.bounds){const b=layout.bounds;fitTo(b.x1,b.y1,b.x2,b.y2);}
+  else if(where==="rank"){showRank();}
+  else{const last=layout.dates[layout.dates.length-1];if(!last)return;
+    view.k=isMobile()?.55:.8;view.x=innerWidth*.32-AXIS_X*view.k;view.y=90-last.y*view.k;applyView();}
+}
+
+/* ---------- panel ---------- */
+function openPanel(html){$("#panelBody").innerHTML=html;$("#panel").classList.add("open");}
+$("#panelClose").onclick=()=>$("#panel").classList.remove("open");
+function articleList(list){
+  return list.map(e=>`<div class="art" data-open="${e.id}"><b>${esc(e.title)}</b>
+    <span>${e.date} · ${e.type==="news"?"新闻":"问题"}</span><span>${esc(e.summary||"")}</span></div>`).join("")||"<p>暂无文章</p>";
+}
+function showTerm(name){
+  const t=BOARD.terms.find(t=>t.name===name);
+  if(!t){openPanel(`<h2>${esc(name)}</h2><p class="stat">该名词尚未建档。</p>`);return;}
+  const arts=BOARD.entries.filter(e=>(t.entry_ids||[]).includes(e.id)||(e.terms||[]).includes(name)||
+    String(e.detail_md||"").includes("[["+name+"]]")).sort((a,b)=>b.date<a.date?-1:1);
+  openPanel(`<h2>${esc(t.name)}</h2>
+    <p class="stat">领域：${esc(t.domain||"")}<br>关注次数：${t.attention_count} · 最近关注：${esc(String(t.last_attention_at||"").slice(0,10))}</p>
+    <p style="line-height:1.7">${esc(t.explanation||"")}</p>
+    ${(t.relations||[]).length?`<h3 style="margin:16px 0 4px">语义关系</h3>`+t.relations.map(r=>
+      `<div class="art" data-term="${esc(r.from===name?r.to:r.from)}"><b>${esc(r.from)} → ${esc(r.to)}</b><span>${esc(r.label||"")}</span></div>`).join(""):""}
+    ${(t.cooccurrences||[]).length?`<h3 style="margin:16px 0 4px">共现名词</h3>`+
+      [...t.cooccurrences].sort((a,b)=>b.count-a.count).slice(0,12).map(c=>
+      `<div class="art" data-term="${esc(c.name)}"><b>${esc(c.name)}</b><span>共现 ${c.count} 次</span></div>`).join(""):""}
+    <h3 style="margin:16px 0 4px">相关文章（${arts.length}）</h3>${articleList(arts)}`);
+}
+function showDomain(name){
+  const terms=BOARD.terms.filter(t=>(t.domain||"").split("/").includes(name));
+  const ids=new Set();terms.forEach(t=>(t.entry_ids||[]).forEach(id=>ids.add(id)));
+  const arts=BOARD.entries.filter(e=>ids.has(e.id)).sort((a,b)=>b.date<a.date?-1:1);
+  openPanel(`<h2>${esc(name)}</h2><p class="stat">${terms.length} 个名词 · 总关注 ${terms.reduce((a,t)=>a+t.attention_count,0)}</p>
+    ${terms.map(t=>`<span class="tag" data-term="${esc(t.name)}">${esc(t.name)} ×${t.attention_count}</span>`).join("")}
+    <h3 style="margin:16px 0 4px">相关文章（${arts.length}）</h3>${articleList(arts)}`);
+}
+function showRank(){
+  const top=[...BOARD.terms].sort((a,b)=>b.attention_count-a.attention_count).slice(0,30);
+  openPanel(`<h2>关注榜</h2><p class="stat">按关注次数排序</p>`+
+    top.map((t,i)=>`<div class="art" data-term="${esc(t.name)}"><b>${i+1}. ${esc(t.name)} ×${t.attention_count}</b><span>${esc(t.domain||"")}</span></div>`).join(""));
+}
+function openEntry(id){
+  expandedId=id;render();
+  const c=layout.cards.get(id);if(!c)return;
+  view.k=isMobile()?.6:.85;
+  view.x=innerWidth/2-(c.x+c.w/2)*view.k;view.y=90-c.y*view.k;applyView();
+}
+
+/* ---------- gestures: tap vs drag arbitration ---------- */
+let pointers=new Map(),drag=null,pinch=null,moved=false;
+viewport.addEventListener("pointerdown",e=>{
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pointers.size===2){const p=[...pointers.values()];
+    pinch={d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),k:view.k,cx:(p[0].x+p[1].x)/2,cy:(p[0].y+p[1].y)/2,vx:view.x,vy:view.y};drag=null;}
+  else{drag={sx:e.clientX,sy:e.clientY,vx:view.x,vy:view.y,target:e.target};moved=false;}
+});
+viewport.addEventListener("pointermove",e=>{
+  if(!pointers.has(e.pointerId))return;
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinch&&pointers.size===2){const p=[...pointers.values()];
+    const d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
+    const k=Math.max(.12,Math.min(2.4,pinch.k*d/pinch.d));
+    view.x=pinch.cx-(pinch.cx-pinch.vx)*(k/pinch.k);
+    view.y=pinch.cy-(pinch.cy-pinch.vy)*(k/pinch.k);view.k=k;applyView();moved=true;return;}
+  if(!drag)return;
+  const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
+  if(!moved&&Math.hypot(dx,dy)<6)return;
+  moved=true;viewport.classList.add("dragging");
+  view.x=drag.vx+dx;view.y=drag.vy+dy;applyView();
+});
+function endPointer(e){
+  pointers.delete(e.pointerId);
+  if(pointers.size<2)pinch=null;
+  viewport.classList.remove("dragging");
+  if(drag&&!moved)handleTap(drag.target);
+  drag=null;
+}
+viewport.addEventListener("pointerup",endPointer);
+viewport.addEventListener("pointercancel",endPointer);
+viewport.addEventListener("wheel",e=>{
+  e.preventDefault();
+  const k=Math.max(.12,Math.min(2.4,view.k*Math.exp(-e.deltaY*.0012)));
+  view.x=e.clientX-(e.clientX-view.x)*(k/view.k);
+  view.y=e.clientY-(e.clientY-view.y)*(k/view.k);view.k=k;applyView();
+},{passive:false});
+function handleTap(target){
+  const term=target.closest("[data-term]");if(term){showTerm(term.dataset.term);return;}
+  const dom=target.closest(".domain");if(dom&&dom.dataset.domain!=="我的知识网络"){showDomain(dom.dataset.domain);return;}
+  const tog=target.closest("[data-toggle]");
+  if(tog){const id=+tog.dataset.toggle;expandedId=expandedId===id?null:id;render();return;}
+  const open=target.closest("[data-open]");if(open){openEntry(+open.dataset.open);return;}
+}
+document.addEventListener("click",e=>{
+  const nav=e.target.closest("[data-nav]");
+  if(nav){navTo(nav.dataset.nav);$("#ballmenu").classList.remove("open");return;}
+  if(e.target.closest("#panel")){
+    const term=e.target.closest("[data-term]");if(term){showTerm(term.dataset.term);return;}
+    const open=e.target.closest("[data-open]");if(open){openEntry(+open.dataset.open);}
+  }
+});
+$("#ball").addEventListener("click",()=>$("#ballmenu").classList.toggle("open"));
+addEventListener("resize",()=>render());
+loadBoard();
+</script>
+</body>
+</html>
