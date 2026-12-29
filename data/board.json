@@ -1,6 +1,29 @@
 {
  "entries": [
   {
+   "created_at": "2026-12-29T12:01:43.907Z",
+   "date": "2026-12-29",
+   "detail_md": "---\ndate: 2026-12-29\ntype: news\ntags: [晚报, 增量落地]\n---\n\n# 增量落地晚报 2026-12-29\n\n## Vela：Rust 轻量 Agent（L站今日新帖）\n\n[[Vela]] 是 2026-12-29 在 LINUX DO 发布的开源 [[AI Agent]]，完全用 [[Rust]] 开发，作者称常规内存占用约 25MB，MIT 协议。安装走 npm：`npm install -g @vela-ai-agent/vela`，支持 Windows、macOS、Linux。\n\n避坑：目前只有 [[TUI]]，GUI 待开发；Windows 当前版本只支持 PowerShell 7；最好用现代终端，256 色终端显示效果打折；暂不支持 Codex 等账号登录，只能用 API Key 接入（作者在帖内回复下个版本补齐账号登录），帖内已有用户用 DeepSeek API 试用反馈不错。\n\n来源：https://linux.do/t/topic/3448534\n\n## agent-wechat：开源微信客户端今日走红\n\n[[agent-wechat]]（thisnick/agent-wechat）今日 GitHub 新增约 841 星。它是 Rust 写的开源微信客户端替代：桌面端、`wx` [[CLI]]、HTTP/WebSocket [[API]] 与 OpenClaw 插件共用同一后端，不装官方微信即可让 [[AI Agent]] 搜索历史、收发消息、管理联系人，MIT 协议，最新版 v4.18.0（12月26日）。\n\n避坑：它是非官方客户端，腾讯未背书，项目 README 明说使用非官方客户端可能被微信限制账号。与现有 iLink 桥相比是另一条路线，真要试只应使用小号，不要拿主号冒险。\n\n来源：https://github.com/thisnick/agent-wechat\n\n## Lusor：让 Agent 操作真手机\n\n[[Lusor]]（lusor-ai/lusor）今日新增约 920 星，MIT 开源。它让 Claude、Codex、Cursor 等编程 Agent 操作真实 iPhone/Android 应用（非模拟器）：本地 `npx lusor-ai` 无需账号，Android 经 USB/Wi-Fi [[adb]] 连接、无需 Mac；iPhone 需要 Mac + Xcode 启动 WebDriverAgent。已知流程可写成确定性 `phone.*` 脚本，界面变化时由 Agent 接管；`--record` 本地保存视频与步骤日志。\n\n避坑：托管云手机 $40/月/台；项目宣称的 AndroidWorld 116/116（Mobilerun 评分口径）是其 11 月 9 日生产版成绩，开源 CLI 与本地 runner 本身未做基准测试，不要把生产版分数当开源版实测。\n\n来源：https://github.com/lusor-ai/lusor\n\n## MAGI-2：482B 音视频生成模型开源，门槛 8 张 240GB 卡\n\nSand.ai（三呆科技）12 月 28 日开源 [[MAGI-2]] 推理代码，权重同步上 [[Hugging Face]]（sand-ai/MAGI-2 与视频解码器 sand-ai/MAGI-2-TurboVAED）。总参数 482B、每 token 激活约 27B；一次前向同步生成画面与声音，支持文生视频、首帧图生视频与参考生视频（图/视频/音频作参考）；16 步去噪、无需 [[CFG]]，直出 540p/720p、25 或 12.5 fps，纯 PyTorch + FlashAttention。\n\n避坑：官方要求 8 张约 240GB 显存 GPU，每卡 bf16 权重约 146GB、峰值约 195GB，长 720p 片段可达约 233GB，80GB/141GB 卡无法装载；MAGI 社区许可下个人与学术免费，营利机构商用（含内部评估）须另行书面授权，且禁止用其训练或蒸馏其他模型。SGLang 已放适配（4×B300 比官方 bf16 快 2.34 倍）。定位是研究基座，不是个人本地部署选项。\n\n来源：https://github.com/SandAI-org/MAGI-2 ；https://aifki.com/2026/12/29/oss-projects/\n\n## pirouter.ai 限免：GPT-6.2 Sol 免费到 12 月 31 日\n\npirouter.ai 官方博客 12 月 28 日宣布：12 月 29–31 日开放 GPT-6.2 Sol 免费调用，登录后账户余额 $0 也可直接用、无需预充值。免费模型 ID 为 `openai/gpt-6.2-sol-free`（别名 `gpt-6.2-sol:free`），接入地址 `https://api.pirouter.ai/v1`，兼容 OpenAI SDK；Tier 2+ 工作区另有 GPT-6.3 Astra 免费（累计付费满 $50 解锁 Tier 2 与 50 RPM）。同期 GPT-6 文本 30% OFF、DeepSeek V4/V4.1 40–50% OFF、Gemini Flash 50% OFF。\n\n避坑：Sol 免费道的调用次数、速率、并发上限官方均未公布，按随时可能收紧或提前结束的心态用；这是中转站，不要喂敏感代码，不要写进生产环境。\n\n来源：https://blog.8ooc.cn/posts/pirouter-gpt62-sol-free/\n\n## 深读：6 个开源 Agent 框架同仓实测，规则文件互通性\n\nIconik 12 月 29 日发布实测：在同一台 Linux 机、空 home 目录下安装 Codex CLI 0.180.0、OpenCode 2.6.7、Pi 1.12.0、Gemini CLI 0.74.1、Goose 1.64.0、Cline CLI 3.0.77，用本地假模型记录每个 [[Agent 框架]]（harness）实际发给模型的内容，信任/不信任各跑多轮共 42 次、结果可复现。\n\n关键发现：5/6 加载 [[AGENTS.md]]（Gemini CLI 只读 GEMINI.md），6/6 都能找到 `.agents/skills`；但没有一个读取 Claude Code 的 `.mcp.json`，且跳过文件时都不警告——Codex 与 Gemini CLI 打开 Claude Code 仓库会以零规则、零技能启动。首请求开销差异大：Pi 约 1,400 token、Cline 约 2,900、Goose 约 4,400、OpenCode 约 6,300、Gemini CLI 约 10,900、Codex 约 11,900（空项目口径）。信任陌生仓库方面，只有 Gemini CLI 与 Cline CLI 拒绝未信任启动，OpenCode 与 Goose 直接加载规则与技能不询问——规则文件是模型会照做的话，跑别人仓库前先读。\n\n落地法：规则只维护一份 AGENTS.md（CLAUDE.md 里写 `@AGENTS.md` 导入），技能放 `.agents/skills` 并给 Claude Code 留 `.claude/skills` 副本，Gemini CLI 在 settings 里把 context fileName 加上 AGENTS.md，[[MCP]] 服务逐个框架单独配置（无共享文件）。注意该测试只测「发了什么」，没测写代码质量。\n\n来源：https://www.iconikai.com/blog/open-source-agent-harness\n\n## JEPA 与具身智能：AlphaBrain 2.0 与 Coding-WAM\n\n### 智平方 AlphaBrain 2.0（今日发布）\n\n智平方（AI² Robotics）12 月 29 日发布类脑架构 [[具身大模型]] AlphaBrain 2.0 技术报告并宣布开源。据 PChome 报道参数约 4.8B、80 维统一动作空间适配 20+ 种机器人本体，训练数据来自真机遥操作、手持 UMI、第一视角与仿真经 AlphaData 对齐。核心是 [[SynapMem]] 长程记忆：固定 850 万个数值（34MB）[[快权重]] 存任务历史，单步开销 O(1)，约 2.4 小时历史对照中多帧历史不到 1 分钟超实时预算、Token 记忆约 14 分钟超预算，SynapMem 连续运行数小时延迟与显存不增长。端侧脉冲控制模块延迟约 20ms、功耗 0.4W；风险预警九个设置平均检出率 0.69、真机双臂 0.94。榜单（截至 12 月 23 日）RoboCasa 64.7、RoboTwin 2.0 93.22%、RoboDojo 50.87 均为 XLab 内部测、对手取官方榜快照。\n\n避坑：「已开源」口径不一：36氪写已发布并开源，PChome 称论文已公开但 GitHub 与 Hugging Face 仍标注即将上线，且未找到智平方官方公告。想部署先等仓库与许可证落地。\n\n来源：https://www.openai-hub.com/news/3423/\n\n### Coding-WAM：先在数字孪生里预演，再让真机执行（arXiv:2612.42338）\n\n[[世界动作模型]]（WAM）靠预测任务视频再行动，预测动作出错会传导到真机。Coding-WAM（Code2World2Action，12 月 29 日上 arXiv）换一条路：编码 Agent 先从单张 RGB-D 图像建场景的物理 [[数字孪生]]，把指令翻成程序、在孪生里反复修改直到仿真机器人完成任务，再把成功轨迹从机器人视角渲染成「孪生视频」，WAM 用实时观测闭环跟随。等于把测试时推理与物理验证前置到孪生预演。\n\n结果：7 个未见 RoboTwin 2.0 任务上，同一 WAM 用孪生视频平均成功率 61.6%，用人类示范视频 54.6%（同一批机器人数据微调）；真机把未见过的罐子放到指定位置， novel 布局下 24/30 成功。对毕设的启示：孪生预演验证 + 预测误差驱动的主动感知这条创新线，有了可引用的同类实证。\n\n来源：https://aigcnews.cn/papers/633ee158ec8ba62793ddf27cc2ebf6f6/read\n\n### INTACT-Zero 跟踪\n\n浙大 [[INTACT-Zero]]：今日复核，论文、训练代码、权重、成功率统计、第三方复现五项仍无实质新进展，不凑旧闻。\n",
+   "id": 26,
+   "source_url": null,
+   "summary": "Vela、agent-wechat、Lusor、MAGI-2、pirouter 限免、Agent 框架实测；JEPA 板块 AlphaBrain 2.0 与 Coding-WAM 孪生预演。",
+   "terms": [
+    "Vela",
+    "agent-wechat",
+    "Lusor",
+    "MAGI-2",
+    "AGENTS.md",
+    "AlphaBrain 2.0",
+    "SynapMem",
+    "Coding-WAM",
+    "数字孪生",
+    "INTACT-Zero"
+   ],
+   "title": "增量落地晚报 2026-12-29",
+   "type": "news",
+   "updated_at": "2026-12-29T12:01:43.907Z"
+  },
+  {
    "created_at": "2026-12-29T03:55:25.069Z",
    "date": "2026-12-29",
    "detail_md": "---\ndate: 2026-12-29\ntype: question\ntags: [具身智能, 数字孪生, 机器人]\n---\n\n## 时间线（从热失控触发起算）\n\n| 时间 | 发生什么 | 机器人角色 |\n|---|---|---|\n| 0-5 分钟 | 电芯[[热失控]]，报警，乘员逃生。旧国标 GB 38031-2020 要求起火前 5 分钟报警；2026-07-01 起新国标 GB 38031-2025 要求热失控后不起火不爆炸、5 分钟内报警、烟气不入乘员舱 | 无，靠车端设计 |\n| 5-15 分钟 | 报警、调度、消防车行驶到场（城市辖区通常数分钟到十余分钟） | 随车到场、展开 |\n| 15-60 分钟 | 明火阶段，电池包温度可达 1000℃ 以上；侦察确认无人/被困，灭火降温，[[破拆机器人]] 开辟通道、隔离电池包 | **主战场** |\n| 1-7 小时 | 电池火灾处置长尾：特斯拉称冷却一辆车需 1.1-3 万升水；得州一辆 Model S 八名消防员打了 7 小时、10.6 万升水 | 持续监测、防复燃、残骸处置 |\n\n## 场景真实性证据\n\n- 韩国消防已部署 14 台电池穿刺灭火装置（Lee Mobility）：钻入车底刺穿电池包注液，2024-11 实火测试 30 分钟内压制 1300℃ 热失控、无复燃；CES 2027 展出自走机器人版，计划驻点停车场与充电站。\n- Rosenbauer 的同类系统 2021 年起交付。\n- 国内子母式救险车（侦察+灭火子机器人）已进消防支队，地下车库电动车火灾实战案例公开报道。\n- 结论：**编队处置新能源汽车火灾是真实存在且正在装备化的场景**，不是臆想。\n\n## 评估结论\n\n1. 「机器人入场救出乘员」不成立：逃生窗口在机器人到场前关闭。\n2. 「机器人编队处置热失控车辆」成立且真实：时间尺度是十分钟到数小时，破拆任务（通道开辟、电池包隔离、残骸处置）全部落在这个窗口。\n3. 毕设叙事锚点：**乘员已逃出、火势持续、电池包需隔离**——[[数字孪生]] 预演切割避开高压与电池包，价值在安全与效率，不在抢时间救人。\n4. 新国标后整车热失控起火概率下降，但存量老车、碰撞起火、充电起火仍在，场景不消失，只是从「常见」变「低频高危」——答辩时主动提这一点反而显专业。\n\n相关：[[破拆机器人]] [[热失控]] [[数字孪生]] [[具身智能]]",
@@ -570,6 +593,164 @@
    "cooccurrences": [
     {
      "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "agent-wechat"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AGENTS.md"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Coding-WAM"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lusor"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MAGI-2"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "SynapMem"
+    }
+   ],
+   "domain": "AI工具/Agent框架",
+   "entry_ids": [
+    26
+   ],
+   "explanation": "Rust 写的轻量开源 AI Agent，约25MB内存，TUI 界面",
+   "id": 99,
+   "last_attention_at": "2026-12-29T04:00:00.000Z",
+   "name": "Vela",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "agent-wechat"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Coding-WAM"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lusor"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MAGI-2"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Vela"
+    }
+   ],
+   "domain": "AI工具/Agent框架",
+   "entry_ids": [
+    26
+   ],
+   "explanation": "跨 Agent 框架通用的项目规则文件，5/6 主流开源框架会加载",
+   "id": 103,
+   "last_attention_at": "2026-12-29T04:00:00.000Z",
+   "name": "AGENTS.md",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "端到端加密"
     },
@@ -670,12 +851,27 @@
    "relations": []
   },
   {
-   "attention_count": 4,
+   "attention_count": 5,
    "cooccurrences": [
     {
-     "count": 3,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "count": 4,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
      "name": "INTACT-Zero"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Rust"
     },
     {
      "count": 1,
@@ -730,17 +926,17 @@
     {
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "世界动作模型"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "世界模型"
     },
     {
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "视频监督"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "数字孪生"
     },
     {
      "count": 1,
@@ -754,8 +950,28 @@
     },
     {
      "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "agent-wechat"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-27T04:00:00.000Z",
      "name": "Agent安全"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AGENTS.md"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Coding-WAM"
     },
     {
      "count": 1,
@@ -795,17 +1011,22 @@
     {
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Hugging Face"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "itsy"
     },
     {
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "KV缓存"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lusor"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MAGI-2"
     },
     {
      "count": 1,
@@ -840,17 +1061,17 @@
     {
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Rust"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "SFTP"
     },
     {
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "SSH Tool"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "SynapMem"
     },
     {
      "count": 1,
@@ -864,6 +1085,11 @@
     },
     {
      "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Vela"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "VLA"
     }
@@ -873,12 +1099,171 @@
     3,
     4,
     8,
-    18
+    18,
+    26
    ],
    "explanation": "Model Context Protocol，Agent连接外部工具与数据源的协议",
    "id": 19,
-   "last_attention_at": "2026-12-28T04:00:00.000Z",
+   "last_attention_at": "2026-12-29T04:00:00.000Z",
    "name": "MCP",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AGENTS.md"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Coding-WAM"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lusor"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MAGI-2"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Vela"
+    }
+   ],
+   "domain": "AI工具/微信客户端",
+   "entry_ids": [
+    26
+   ],
+   "explanation": "Rust 开源非官方微信客户端，提供 CLI/API 供 Agent 收发",
+   "id": 100,
+   "last_attention_at": "2026-12-29T04:00:00.000Z",
+   "name": "agent-wechat",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "agent-wechat"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AGENTS.md"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Coding-WAM"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MAGI-2"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Vela"
+    }
+   ],
+   "domain": "AI工具/手机操控",
+   "entry_ids": [
+    26
+   ],
+   "explanation": "开源工具，让编程 Agent 操作真实 iPhone/Android",
+   "id": 101,
+   "last_attention_at": "2026-12-29T04:00:00.000Z",
+   "name": "Lusor",
    "relations": []
   },
   {
@@ -2480,17 +2865,22 @@
    "relations": []
   },
   {
-   "attention_count": 5,
+   "attention_count": 6,
    "cooccurrences": [
+    {
+     "count": 4,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MCP"
+    },
     {
      "count": 3,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "具身智能"
     },
     {
-     "count": 3,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "MCP"
+     "count": 2,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "世界动作模型"
     },
     {
      "count": 2,
@@ -2499,8 +2889,18 @@
     },
     {
      "count": 2,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 2,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "JEPA"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Rust"
     },
     {
      "count": 2,
@@ -2560,12 +2960,12 @@
     {
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "世界动作模型"
+     "name": "视频监督"
     },
     {
      "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "视频监督"
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "数字孪生"
     },
     {
      "count": 1,
@@ -2581,6 +2981,26 @@
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "Agent-Reach"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "agent-wechat"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AGENTS.md"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Coding-WAM"
     },
     {
      "count": 1,
@@ -2620,17 +3040,22 @@
     {
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Hugging Face"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "itsy"
     },
     {
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "KV缓存"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lusor"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MAGI-2"
     },
     {
      "count": 1,
@@ -2665,17 +3090,17 @@
     {
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Rust"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "SFTP"
     },
     {
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "SSH Tool"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "SynapMem"
     },
     {
      "count": 1,
@@ -2691,6 +3116,11 @@
      "count": 1,
      "last_seen_at": "2026-12-27T04:00:00.000Z",
      "name": "V-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Vela"
     }
    ],
    "domain": "具身智能/JEPA",
@@ -2699,11 +3129,12 @@
     4,
     6,
     8,
-    18
+    18,
+    26
    ],
-   "explanation": "浙大RoboParty的约18M参数纯仿真训练机器人策略，论文代码权重仍未公开",
+   "explanation": "浙大约18M参数纯仿真训练直上真机的JEPA路线策略，代码权重未放",
    "id": 12,
-   "last_attention_at": "2026-12-28T04:00:00.000Z",
+   "last_attention_at": "2026-12-29T04:00:00.000Z",
    "name": "INTACT-Zero",
    "relations": [
     {
@@ -2815,6 +3246,85 @@
    "id": 83,
    "last_attention_at": "2026-12-28T04:00:00.000Z",
    "name": "Roll-JEPA",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "agent-wechat"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AGENTS.md"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lusor"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MAGI-2"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Vela"
+    }
+   ],
+   "domain": "具身智能/世界动作模型",
+   "entry_ids": [
+    26
+   ],
+   "explanation": "先在数字孪生里用代码预演验证，再渲染孪生视频引导WAM真机执行",
+   "id": 106,
+   "last_attention_at": "2026-12-29T04:00:00.000Z",
+   "name": "Coding-WAM",
    "relations": []
   },
   {
@@ -3019,8 +3529,23 @@
    ]
   },
   {
-   "attention_count": 1,
+   "attention_count": 2,
    "cooccurrences": [
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MCP"
+    },
     {
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
@@ -3058,6 +3583,31 @@
     },
     {
      "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "agent-wechat"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AGENTS.md"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Coding-WAM"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "Computer Use"
     },
@@ -3074,22 +3624,17 @@
     {
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Hugging Face"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "INTACT-Zero"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "KV缓存"
     },
     {
      "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "MCP"
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lusor"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MAGI-2"
     },
     {
      "count": 1,
@@ -3108,22 +3653,38 @@
     },
     {
      "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Vela"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "VLA"
     }
    ],
    "domain": "具身智能/世界模型",
    "entry_ids": [
-    8
+    8,
+    26
    ],
    "explanation": "WAM，训练时预测未来帧以学世界动态的动作模型",
    "id": 38,
-   "last_attention_at": "2026-12-28T04:00:00.000Z",
+   "last_attention_at": "2026-12-29T04:00:00.000Z",
    "name": "世界动作模型",
    "relations": []
   },
   {
-   "attention_count": 7,
+   "attention_count": 8,
    "cooccurrences": [
     {
      "count": 6,
@@ -3178,6 +3739,11 @@
     {
      "count": 1,
      "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
      "name": "事件驱动"
     },
     {
@@ -3198,7 +3764,22 @@
     {
      "count": 1,
      "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "agent-wechat"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
      "name": "Agent框架"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AGENTS.md"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
     },
     {
      "count": 1,
@@ -3213,7 +3794,17 @@
     {
      "count": 1,
      "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Coding-WAM"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
      "name": "Dex5-S"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hugging Face"
     },
     {
      "count": 1,
@@ -3223,12 +3814,47 @@
     {
      "count": 1,
      "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
      "name": "Lean"
     },
     {
      "count": 1,
      "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lusor"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MAGI-2"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
      "name": "push protection"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Vela"
     },
     {
      "count": 1,
@@ -3246,15 +3872,95 @@
     19,
     20,
     22,
+    26,
     21,
     23,
     24,
     25
    ],
-   "explanation": "物理系统的虚拟镜像，用于预演与验证",
+   "explanation": "真实场景的物理仿真副本，可用于预演与验证机器人动作",
    "id": 84,
    "last_attention_at": "2026-12-29T04:00:00.000Z",
    "name": "数字孪生",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "agent-wechat"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AGENTS.md"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Coding-WAM"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lusor"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MAGI-2"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Vela"
+    }
+   ],
+   "domain": "具身智能/具身大模型",
+   "entry_ids": [
+    26
+   ],
+   "explanation": "智平方类脑架构具身大模型，SynapMem 固定34MB快权重做小时级记忆",
+   "id": 104,
+   "last_attention_at": "2026-12-29T04:00:00.000Z",
+   "name": "AlphaBrain 2.0",
    "relations": []
   },
   {
@@ -3910,6 +4616,85 @@
    "id": 37,
    "last_attention_at": "2026-12-28T04:00:00.000Z",
    "name": "可验证奖励强化学习",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "agent-wechat"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AGENTS.md"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Coding-WAM"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lusor"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MAGI-2"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Vela"
+    }
+   ],
+   "domain": "具身智能/长程记忆",
+   "entry_ids": [
+    26
+   ],
+   "explanation": "固定大小快权重记忆，单步开销O(1)，延迟不随历史增长",
+   "id": 105,
+   "last_attention_at": "2026-12-29T04:00:00.000Z",
+   "name": "SynapMem",
    "relations": []
   },
   {
@@ -5788,8 +6573,23 @@
    "relations": []
   },
   {
-   "attention_count": 1,
+   "attention_count": 2,
    "cooccurrences": [
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MCP"
+    },
     {
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
@@ -5823,12 +6623,32 @@
     {
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "世界动作模型"
+     "name": "视频监督"
     },
     {
      "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "视频监督"
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "agent-wechat"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AGENTS.md"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Coding-WAM"
     },
     {
      "count": 1,
@@ -5848,17 +6668,17 @@
     {
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "INTACT-Zero"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "KV缓存"
     },
     {
      "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "MCP"
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lusor"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MAGI-2"
     },
     {
      "count": 1,
@@ -5877,17 +6697,33 @@
     },
     {
      "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Vela"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "VLA"
     }
    ],
    "domain": "工具/开源",
    "entry_ids": [
-    8
+    8,
+    26
    ],
    "explanation": "模型权重与数据集托管平台",
    "id": 29,
-   "last_attention_at": "2026-12-28T04:00:00.000Z",
+   "last_attention_at": "2026-12-29T04:00:00.000Z",
    "name": "Hugging Face",
    "relations": []
   },
@@ -7180,6 +8016,85 @@
    "cooccurrences": [
     {
      "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "agent-wechat"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AGENTS.md"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Coding-WAM"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lusor"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Vela"
+    }
+   ],
+   "domain": "生成模型/音视频",
+   "entry_ids": [
+    26
+   ],
+   "explanation": "Sand.ai 482B 音视频一体生成模型，权重开源但需8张240GB卡",
+   "id": 102,
+   "last_attention_at": "2026-12-29T04:00:00.000Z",
+   "name": "MAGI-2",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "模电"
     },
@@ -7583,8 +8498,18 @@
    "relations": []
   },
   {
-   "attention_count": 1,
+   "attention_count": 2,
    "cooccurrences": [
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MCP"
+    },
     {
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
@@ -7597,13 +8522,43 @@
     },
     {
      "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "世界模型"
     },
     {
      "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "Agent-Reach"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "agent-wechat"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AGENTS.md"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Coding-WAM"
     },
     {
      "count": 1,
@@ -7627,8 +8582,8 @@
     },
     {
      "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "INTACT-Zero"
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hugging Face"
     },
     {
      "count": 1,
@@ -7637,8 +8592,13 @@
     },
     {
      "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "MCP"
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lusor"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MAGI-2"
     },
     {
      "count": 1,
@@ -7667,6 +8627,11 @@
     },
     {
      "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "Token"
     },
@@ -7674,15 +8639,21 @@
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "UIA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Vela"
     }
    ],
    "domain": "编程语言",
    "entry_ids": [
-    18
+    18,
+    26
    ],
    "explanation": "强调内存安全与性能的系统编程语言",
    "id": 74,
-   "last_attention_at": "2026-12-28T04:00:00.000Z",
+   "last_attention_at": "2026-12-29T04:00:00.000Z",
    "name": "Rust",
    "relations": []
   },
