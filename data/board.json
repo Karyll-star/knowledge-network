@@ -1,6 +1,32 @@
 {
  "entries": [
   {
+   "created_at": "2026-12-29T01:01:23.261Z",
+   "date": "2026-12-29",
+   "detail_md": "---\ndate: 2026-12-29\ntype: news\ntags: [AI早报]\n---\n\n# AI 全面版早报 2026-12-29\n\n## 1. Kimi K3.2 Flash 官方 API 上线\n月之暗面12月22日发布模型，12月28日正式挂上 Kimi 开放平台 API，此前只有 OpenRouter 等第三方路由。模型 ID `kimi-k3.2-flash`，[[上下文窗口]]1M token，文本/图/视频输入，OpenAI 兼容接口。价格每百万 token：输入¥2、[[缓存命中]]¥0.04（输入价2%）、输出¥8，缓存写入按 TTL 另计。[[推理强度]] reasoning_effort 五档 low/medium/high/xhigh/max，思考模式关不掉且默认 max 最烧钱，日常应调 low/medium/high。避坑：开源权重截至12月29日未在 Hugging Face 出现，想自部署还要等。\n来源：https://poixeai.github.io/blog/posts/zh/kimi-k3-2-flash-api/\n\n## 2. MiniMax Bunny 架构公开\n量子位12月28日报道 MiniMax Code 工程师公开 [[Bunny]] 设计：一条可持续数月的主对话统筹最多20项并行任务，取消新建对话按钮。[[事件驱动]]架构：用户消息、定时任务、外部通知统一进 Inbox 排序合并，调度器唤醒会话，同会话串行、跨会话并行。主对话只派单验收记账、后台会话执行，主/后台 token 约1∶9。验收两步：本地代码查文件完整性（零 token）+协调模型对照需求复核，不达标静默打回。上下文用到60%异步压缩，队列空时协调模型休眠零消耗。厂商模拟评测称3-5任务并行时注意力开销降20%–68%，未经独立验证。启示：常驻的是事件队列与状态账本，不是模型推理。\n来源：https://accesspath.com/ai-models/minimax-ai-bunny-20-my71ur2tdrdj\n\n## 3. OpenAI 宣称完整证明 BSD 猜想\nOpenAI 将8篇稿件（约2478页，稿件日期12月25日）于12月27日合入公开仓库 openai/math，宣称证明 [[BSD猜想]] 强形式：数域上任意阿贝尔簇的 L 函数在 s=1 处零点阶等于 Mordell-Weil 秩且首项系数为预测值，并附 [[Lean]] 形式化与11个 Comparator 挑战。六天前其只宣称有理数域椭圆曲线秩部分。避坑：未经同行评审，独立机器核查截至12月27-28日未完成，Clay 研究所仍列未解，奖金规则要求 refereed 发表+两年等待+学界接受。\n来源：https://www.datastudios.org/post/openai-full-birch-swinnerton-dyer-proof-claim-8-papers-lean\n\n## 4. 中国首部综合性 AI 法草案一审\n国务院草案12月28-31日全国人大常委会会期首次审议，新华社12月28日摘要称81条、含「重点 AI」专门规则，全文未公开。此前只有分散规章。预计三审+两轮征求意见、2027年底前后通过（NPC Observer 预测，非官方时间表）。做产品应盯一审后征求意见稿，不要按传闻提前改。\n来源：https://postcutoff.com/e/2026-12-24-china-first-national-ai-law-draft-goes-to-lawmakers/\n\n## 5. Claude Desktop 隐藏设备检查关停\n第三方 LiteLoaderCC 拆出 Claude Desktop 加密模块 umber-finch，离线测试153次系统查询、136字段报告，涉及硬件标识、安全状态、代理与端口、用户名等；研究者强调这显示模块能问什么，不等于实际发送了什么。Anthropic 员工 Addy Osmani 称是抓账号农场与转售的测试、未读聊天、已关停。研究者12月28日查官方20.3155.2版称模块已移除。避坑：更新到20.3155.2以上；覆盖账号范围、实际发送字段、保留时长仍未公开。\n来源：https://news.aistacksignal.com/claude-device-check\n\n## 6. GitHub 拦截 Anthropic OAuth 令牌推送\nGitHub 12月26日 changelog：[[密钥扫描]]新增 Anthropic OAuth access token、refresh token、client secret 检测，开启 [[push protection]] 时默认拦截含此类密钥的推送；公开仓免费，组织私有仓需 Secret Protection。注意：未开启 push protection 的仓库只有告警没有拦截，不要用真令牌测试。\n来源：https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/\n\n## 7. L站实测 NuboBot 免费云 Bot\nLINUX DO 12月28日帖：德国团队 Siteglade NuboBot 免费 Starter 档最多3台云电脑（各4核4GB、Debian 12、柏林），不绑卡、无积分机制，需自带模型（ChatGPT/Claude/Google/OpenCode 订阅或 API Key），支持 Webhook 派任务与 Telegram，楼主实测建满3个、Webhook 约10秒回复。坑：网页与 Windows 客户端没找到创建入口、Linux 桌面版可建，手机易卡人机验证，大陆直连有限制，云电脑会自动回收再分配。\n来源：https://linux.do/t/topic/3442198\n\n## 8. 羊毛：AMD Token Factory 与 AI Studio 子域名\nLINUX DO 12月29日凌晨实测：AMD 中国开发者计划 Token Factory 免费调 DeepSeek-V4.1-Flash、GLM-5.3-Flash、混元、Qwen 等，OpenAI+Anthropic 双兼容，每日免费5 pts、60 RPM，活动到2027-01-12，注册滑块需本人拖；实测9次请求约3.3万 token 用0.0094 pts。Google AI Studio 发布应用送 xxx.ai.studio 子域名，Starter 免绑卡免账单、最多10应用，好词基本被占。免费额度适合 demo，别当生产服务。\n来源：https://linux.do/t/topic/3446482\n\n## JEPA 与具身智能\n### 腾讯混元 Hypa\n12月28日发布 [[Hypa]]（Hunyuan Physical Agent）：直接复用 Claude Code/Codex 等编程 [[Agent框架]]，经五接口操控机器人，不给仿真特权信息。Hy4-Hypa 由 Hy4 Base 混30万通用 Agent 轨迹+10万机器人操作轨迹训练。RoboDojo 与 RoboTwin 2.0 C2R 双臂仿真平均成功率34.0%→64.7%，单场景 token 1403万→476万（降约66%），单任务成本$1.28→$0.52；未针对训练的 RoboCasa365 移动单臂厨房23%→46%。全为仿真自测，真机验证下一步，开源时间与许可未定。对毕设参考：[[数字孪生]]场景里用成熟 Agent 框架做规划编排层。\n来源：https://todayforai.com/en/items/art-3f04914f-e0d\n\n### 宇树 G1-D 进厂与 Dex5-S 开源\n人民日报12月28日探访：两台宇树 G1-D 轮式双臂在西班牙塞塞尼亚 Novares 汽配车间作业，一台抓取注塑件装箱、一台搬箱，连续自主60分钟；示范累计11分钟学会首个抓取，65分钟测试207件装206件（约99.5%），背后约4个月工程准备。[[Dex5-S]] 22自由度灵巧手转笔与单目视觉遥操12月28日宣布开源（BSD-3），转笔仿真基准1195/1280约93.4%。坑：真机转笔部署代码未放、遥操缺闭源硬件桥与标定文件，克隆主要跑仿真。\n来源：https://cyborgsnews.com/news/unitree-dex5-s-hand-skills-simulated-pen-spinning-teleoperation\n\n### INTACT-Zero 跟踪\n截至12月28日仓库仍主要是项目页与视频，论文、训练代码、权重、成功率统计、第三方复现五项仍无实质新进展。\n",
+   "id": 22,
+   "source_url": null,
+   "summary": "Kimi API上线、BSD宣称、AI法一审、Hypa与宇树落地",
+   "terms": [
+    "推理强度",
+    "缓存命中",
+    "Bunny",
+    "事件驱动",
+    "BSD猜想",
+    "Lean",
+    "密钥扫描",
+    "push protection",
+    "Hypa",
+    "Dex5-S",
+    "数字孪生",
+    "上下文窗口",
+    "Agent框架"
+   ],
+   "title": "AI 全面版早报 2026-12-29",
+   "type": "news",
+   "updated_at": "2026-12-29T01:01:23.261Z"
+  },
+  {
    "created_at": "2026-12-28T15:36:16.468Z",
    "date": "2026-12-28",
    "detail_md": "---\ndate: 2026-12-28\ntype: question\ntags: [具身智能]\n---\n\n## 先定义\n\n**具身智能（Embodied AI）**：智能体拥有身体（传感器 + 执行器），通过感知—行动—反馈的闭环与物理世界交互，在交互中学习和完成任务。智能不只来自算法，也来自身体的形态、传感方式与环境结构本身。\n\n## 和纯软件 AI 的区别\n\n| | 纯软件 AI（如聊天大模型） | 具身智能 |\n|---|---|---|\n| 输入 | 文本、图片等现成数据 | 自己主动采集的传感数据 |\n| 输出 | 文字、代码 | 物理动作（移动、抓取、切割） |\n| 试错代价 | 几乎为零，可无限重试 | 真实代价：碰撞、损坏、时间 |\n| 知识来源 | 互联网语料 | 交互经验 + 语料 |\n| 典型难题 | 幻觉、推理深度 | 感知噪声、控制延迟、sim-to-real 差距 |\n\n## 三个核心概念\n\n1. **感知—行动闭环**：看一眼、动一下、再看一眼，智能体自己决定看哪里、怎么动（主动感知），而不是被动接收数据。\n2. **世界模型**：在内部预测「这样动会发生什么」，先想象再行动，减少物理试错。[[JEPA]]、[[数字孪生]] 都是世界模型的实现路线。\n3. **身体即计算**：柔性手指的形状本身就在做抓取计算，腿的弹性本身就在做减震——形态分担了大脑的活，这叫形态计算。\n\n## 现在的主流路线\n\n- **VLA（视觉-语言-动作模型）**：大模型直接输出动作，见 [[VLA]]、[[π1]]。\n- **世界模型 + 规划**：先预测未来画面/状态再选动作，见 [[WAM]]。\n- **分层架构**：大模型做高层任务规划，传统控制（阻抗控制、轨迹规划）做底层执行，工程上最稳。\n\n## 和毕设的关系\n\n破拆机器人就是典型的具身智能体：传感器感知变形车体，[[数字孪生]] 当世界模型预演切割，力反馈实时修正动作，试错代价是真实的（穿刺电池包会热失控），所以预演与主动感知不是装饰，是刚需。",
@@ -2330,6 +2356,80 @@
    "relations": []
   },
   {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "缓存命中"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "密钥扫描"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "上下文窗口"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "事件驱动"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "推理强度"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Agent框架"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "BSD猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Bunny"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Dex5-S"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "push protection"
+    }
+   ],
+   "domain": "具身智能/Agent框架",
+   "entry_ids": [
+    22
+   ],
+   "explanation": "腾讯复用编程Agent框架操控机器人的物理智能体",
+   "id": 95,
+   "last_attention_at": "2026-12-29T04:00:00.000Z",
+   "name": "Hypa",
+   "relations": []
+  },
+  {
    "attention_count": 5,
    "cooccurrences": [
     {
@@ -2967,7 +3067,7 @@
    "relations": []
   },
   {
-   "attention_count": 3,
+   "attention_count": 4,
    "cooccurrences": [
     {
      "count": 3,
@@ -2991,6 +3091,16 @@
     },
     {
      "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "缓存命中"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "密钥扫描"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "模电"
     },
@@ -2998,6 +3108,21 @@
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "破拆机器人"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "上下文窗口"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "事件驱动"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "推理强度"
     },
     {
      "count": 1,
@@ -3011,6 +3136,41 @@
     },
     {
      "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Agent框架"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "BSD猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Bunny"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Dex5-S"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hypa"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "push protection"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "WAM"
     },
@@ -3020,15 +3180,16 @@
      "name": "π1"
     }
    ],
-   "domain": "具身智能/世界模型",
+   "domain": "具身智能/仿真",
    "entry_ids": [
     19,
     20,
+    22,
     21
    ],
-   "explanation": "物理实体的实时虚拟镜像，传感器同步状态，可仿真预测验证后再作用于实体",
+   "explanation": "物理系统的虚拟镜像，用于预演与验证",
    "id": 84,
-   "last_attention_at": "2026-12-28T04:00:00.000Z",
+   "last_attention_at": "2026-12-29T04:00:00.000Z",
    "name": "数字孪生",
    "relations": []
   },
@@ -3506,6 +3667,80 @@
    "cooccurrences": [
     {
      "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "缓存命中"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "密钥扫描"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "上下文窗口"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "事件驱动"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "推理强度"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Agent框架"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "BSD猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Bunny"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hypa"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "push protection"
+    }
+   ],
+   "domain": "具身智能/灵巧手",
+   "entry_ids": [
+    22
+   ],
+   "explanation": "宇树22自由度灵巧手",
+   "id": 96,
+   "last_attention_at": "2026-12-29T04:00:00.000Z",
+   "name": "Dex5-S",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "多Agent"
     },
@@ -3603,6 +3838,154 @@
    "id": 37,
    "last_attention_at": "2026-12-28T04:00:00.000Z",
    "name": "可验证奖励强化学习",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "缓存命中"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "密钥扫描"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "上下文窗口"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "事件驱动"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Agent框架"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "BSD猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Bunny"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Dex5-S"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hypa"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "push protection"
+    }
+   ],
+   "domain": "大模型/API",
+   "entry_ids": [
+    22
+   ],
+   "explanation": "reasoning_effort 控制思考 token 多少，默认 max 最贵",
+   "id": 87,
+   "last_attention_at": "2026-12-29T04:00:00.000Z",
+   "name": "推理强度",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "密钥扫描"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "上下文窗口"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "事件驱动"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "推理强度"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Agent框架"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "BSD猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Bunny"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Dex5-S"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hypa"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "push protection"
+    }
+   ],
+   "domain": "大模型/API",
+   "entry_ids": [
+    22
+   ],
+   "explanation": "重复输入命中缓存时按低价计费",
+   "id": 88,
+   "last_attention_at": "2026-12-29T04:00:00.000Z",
+   "name": "缓存命中",
    "relations": []
   },
   {
@@ -3853,6 +4236,171 @@
    "relations": []
   },
   {
+   "attention_count": 2,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "多Agent"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "后量子密码"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "缓存命中"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "具身智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "可验证奖励强化学习"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "密码分析"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "密钥扫描"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "事件驱动"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "视频监督"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "推理强度"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Agent框架"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "BSD猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Bunny"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Computer Use"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Dex5-S"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Engram"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Harness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hypa"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "KV缓存"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "MoE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "NVMe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "push protection"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RAG"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "VLA"
+    }
+   ],
+   "domain": "大模型/基础",
+   "entry_ids": [
+    8,
+    22
+   ],
+   "explanation": "模型一次能处理的 token 上限",
+   "id": 27,
+   "last_attention_at": "2026-12-29T04:00:00.000Z",
+   "name": "上下文窗口",
+   "relations": []
+  },
+  {
    "attention_count": 1,
    "cooccurrences": [
     {
@@ -3996,110 +4544,6 @@
    "id": 16,
    "last_attention_at": "2026-12-27T04:00:00.000Z",
    "name": "开源大模型",
-   "relations": []
-  },
-  {
-   "attention_count": 1,
-   "cooccurrences": [
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "多Agent"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "后量子密码"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "具身智能"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "可验证奖励强化学习"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "密码分析"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "世界动作模型"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "视频监督"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Computer Use"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Engram"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Harness"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Hugging Face"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "INTACT-Zero"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "KV缓存"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "MCP"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "MoE"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "NVMe"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "RAG"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "VLA"
-    }
-   ],
-   "domain": "大模型/推理",
-   "entry_ids": [
-    8
-   ],
-   "explanation": "模型单次能处理的最大 token 数",
-   "id": 27,
-   "last_attention_at": "2026-12-28T04:00:00.000Z",
-   "name": "上下文窗口",
    "relations": []
   },
   {
@@ -5380,6 +5824,154 @@
    "cooccurrences": [
     {
      "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "缓存命中"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "上下文窗口"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "事件驱动"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "推理强度"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Agent框架"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "BSD猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Bunny"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Dex5-S"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hypa"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "push protection"
+    }
+   ],
+   "domain": "工程/安全",
+   "entry_ids": [
+    22
+   ],
+   "explanation": "扫描仓库中泄漏的令牌与密钥",
+   "id": 93,
+   "last_attention_at": "2026-12-29T04:00:00.000Z",
+   "name": "密钥扫描",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "缓存命中"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "密钥扫描"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "上下文窗口"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "事件驱动"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "推理强度"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Agent框架"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "BSD猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Bunny"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Dex5-S"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hypa"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lean"
+    }
+   ],
+   "domain": "工程/安全",
+   "entry_ids": [
+    22
+   ],
+   "explanation": "推送含密钥时在服务端拦截",
+   "id": 94,
+   "last_attention_at": "2026-12-29T04:00:00.000Z",
+   "name": "push protection",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "端到端加密"
     },
@@ -6195,6 +6787,80 @@
    ]
   },
   {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "缓存命中"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "密钥扫描"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "上下文窗口"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "事件驱动"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "推理强度"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Agent框架"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "BSD猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Dex5-S"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hypa"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "push protection"
+    }
+   ],
+   "domain": "智能体/多Agent调度",
+   "entry_ids": [
+    22
+   ],
+   "explanation": "MiniMax 一条主对话统筹20项并行任务的管家",
+   "id": 89,
+   "last_attention_at": "2026-12-29T04:00:00.000Z",
+   "name": "Bunny",
+   "relations": []
+  },
+  {
    "attention_count": 2,
    "cooccurrences": [
     {
@@ -6227,6 +6893,154 @@
    "id": 17,
    "last_attention_at": "2026-12-27T04:00:00.000Z",
    "name": "Agent安全",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "缓存命中"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "密钥扫描"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "上下文窗口"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "推理强度"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Agent框架"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "BSD猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Bunny"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Dex5-S"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hypa"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "push protection"
+    }
+   ],
+   "domain": "智能体/架构",
+   "entry_ids": [
+    22
+   ],
+   "explanation": "消息与通知进队列由调度器唤醒会话",
+   "id": 90,
+   "last_attention_at": "2026-12-29T04:00:00.000Z",
+   "name": "事件驱动",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "缓存命中"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "密钥扫描"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "上下文窗口"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "事件驱动"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "推理强度"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "BSD猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Bunny"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Dex5-S"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hypa"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "push protection"
+    }
+   ],
+   "domain": "智能体/架构",
+   "entry_ids": [
+    22
+   ],
+   "explanation": "规划、工具调用与长程执行的运行框架",
+   "id": 97,
+   "last_attention_at": "2026-12-29T04:00:00.000Z",
+   "name": "Agent框架",
    "relations": []
   },
   {
@@ -6406,6 +7220,154 @@
    "id": 66,
    "last_attention_at": "2026-12-28T04:00:00.000Z",
    "name": "ADC",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "缓存命中"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "密钥扫描"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "上下文窗口"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "事件驱动"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "推理强度"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Agent框架"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "BSD猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Bunny"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Dex5-S"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hypa"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "push protection"
+    }
+   ],
+   "domain": "研究/形式化证明",
+   "entry_ids": [
+    22
+   ],
+   "explanation": "定理证明器，可机器核查证明",
+   "id": 92,
+   "last_attention_at": "2026-12-29T04:00:00.000Z",
+   "name": "Lean",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "缓存命中"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "密钥扫描"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "上下文窗口"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "事件驱动"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "推理强度"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Agent框架"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Bunny"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Dex5-S"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hypa"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "push protection"
+    }
+   ],
+   "domain": "研究/数学",
+   "entry_ids": [
+    22
+   ],
+   "explanation": "千禧年难题，L函数零点阶与秩的关系",
+   "id": 91,
+   "last_attention_at": "2026-12-29T04:00:00.000Z",
+   "name": "BSD猜想",
    "relations": []
   },
   {
