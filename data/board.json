@@ -1,6 +1,37 @@
 {
  "entries": [
   {
+   "created_at": "2026-12-30T01:00:29.263Z",
+   "date": "2026-12-30",
+   "detail_md": "---\ndate: 2026-12-30\ntype: news\ntags: [AI早报, 全面版]\n---\n\n# AI 全面版早报 2026-12-30\n\n## 1. 全双工一天双开源：MiniCPM-o 5.5 与 LLaDA3.0-Live\n\n发生了什么：2026-12-29，OpenBMB 开源 [[MiniCPM-o 5.5]]，蚂蚁 inclusionAI 开源 [[LLaDA3.0-Live]]，[[全双工]]交互同日出现两个可下载的开源实现。\n\n关键数据：MiniCPM-o 5.5 为 35B-A3B [[MoE]]，Apache-2.0，边看实时视频边听边说边调工具（OmniAgent-Flow 时分复用），BF16 约71.9GB、GPTQ/AWQ 量化约24GB，自报 Omni-StreamingEval 76.6、FDB v1.5 86.4、FDB v3 60.0。LLaDA3.0-Live 为中英双语全双工语音模型，Thinker 7.9B 总参、每 token 激活约1.3B，400ms 音频块流式处理，自报 Conversational Dynamics 94.3、Full-Duplex-Bench v3 任务委派首次成功率53.0%，权重在 Hugging Face 与 ModelScope，技术报告 arXiv:2612.44721。\n\n为什么有用：实时语音/视频 Agent 不再只能用闭源 API，可自托管做前台交互、后台委派长任务。\n\n避坑点：分数全部厂商自报、无独立复现；MiniCPM-o 5.5 的 Transformers 版默认半双工，需手动开启全双工模式；LLaDA3.0-Live 只支持中英、需24GB以上显存、加载含自定义代码须先审查。\n\n来源：https://github.com/OpenBMB/MiniCPM-o ；https://huggingface.co/inclusionAI/LLaDA3.0-Live\n\n## 2. Codex 两头扩张：AWS 托管 Agent 循环 + iOS 实时预览\n\n发生了什么：AWS 的 [[Amazon Bedrock Managed Agents]] 进入预览，把 [[Codex]] 的 [[Agent harness]]（循环、会话状态、上下文压缩、子 Agent 编排）托管在 Bedrock 上；OpenAI 的 Codex Cloud 新增 iPhone/iPad 应用实时预览。\n\n关键数据：BMA 中模型推理与会话状态在 Bedrock，命令与本地工具仍在客户自己的执行环境运行，经只出站的 codex exec-server 连接、无需开入站端口；用 IAM 签名而非 OpenAI API Key；预览期不另收费，仅4个区域（孟买、弗吉尼亚、俄亥俄、俄勒冈）。Codex Cloud 预览在浏览器中运行、支持 SwiftUI 子集，Plus/Pro/Business 可用。\n\n为什么有用：Agent 运行时正在变成云服务，本地只保留工具执行与权限边界；移动端预览降低了 iOS 原型迭代门槛。\n\n避坑点：BMA 无正式版日期与定价、无性能数据；Codex 预览不等于安装，真机构建、签名、安装仍需 Mac+Xcode。\n\n来源：https://aifrontierpost.com/articles/aws-bedrock-managed-agents-openai-codex-preview-dec28/ ；https://siliconangle.com/2026/12/28/openais-codex-cloud-adds-support-for-live-app-previews-on-iphones-and-ipads/\n\n## 3. Google 披露 Gemini 代码被盗\n\n发生了什么：Google 2026-12-29 披露，12月24–25日攻击者利用涉及员工凭据的漏洞，侵入托管 [[Gemini]] 模型的独立云测试环境，拷走 Gemini 4 Hydrogen 与 Gemini 4 Carbon 两个已发布模型版本的代码副本。\n\n关键数据：Google 称已阻断访问，无模型篡改、内鬼参与、客户/用户/训练数据被访问的迹象，也无证据显示未发布模型被触及；已与执法部门合作。官方未说明权重是否外泄，也未公布漏洞细节。\n\n为什么有用：前沿模型资产的窃取已成公开事件，测试环境与员工凭据是实际入口，印证最小权限与凭据隔离的必要性。\n\n避坑点：所有 reassurance 都是 Google 自评，无第三方确认；「代码」不等于「权重」，不要自行放大或缩小。\n\n来源：https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/\n\n## 4. 智元 NORA 与蚂蚁灵波60亿元A轮\n\n发生了什么：2026-12-29，智元发布超拟人机器人 [[NORA]] 概念版；蚂蚁旗下具身智能公司蚂蚁灵波（Robbyant）宣布完成60亿元A轮融资。\n\n关键数据：NORA 身高174cm、体重49kg、全身103个自由度、面部29自由度与40余组面部肌群、表情响应低于200ms，2027年推商用版、售价未公布，瞄准演出主持、品牌代言、门店导购。蚂蚁灵波本轮20余家机构参投、创上海具身智能单笔纪录，资金投基础模型与工厂上下料、线束整理、物流分拣落地。\n\n为什么有用：具身赛道一头是本体表现力竞赛，一头是资本向有落地场景的团队集中。\n\n避坑点：NORA 是概念展示件，无价格无订单；自由度数量不等于智能水平；融资额不等于收入。\n\n来源：https://m.itbear.com.cn/html/2026-12/1648434.html\n\n## 5. Telegram TinyASR 改 Apache-2.0 并登顶 HF 趋势\n\n发生了什么：[[TinyASR]] 于2026-12-29 将许可证改为 Apache-2.0（覆盖代码与模型文件），同日成为 Hugging Face 趋势模型第一。\n\n关键数据：75种语言离线语音识别，INT4 量化模型每语言包约30–38MiB，支持手机、桌面与浏览器 WebAssembly，含流式识别与全上下文二遍精修。\n\n为什么有用：端侧离线转写有了可商用、体积极小的开源选项，适合字幕、听写与隐私场景。\n\n避坑点：趋势第一是热度不是精度；其自家基准中英文词错误率仍落后 Apple Speech；不同页面速度/内存数字口径不一致。\n\n来源：https://github.com/dkaraush/tinyasr\n\n## 6. Marlin-4B：2.6GB 本地模型登 HN\n\n发生了什么：Simeron Technologies 发布 [[Marlin-4B]]，4-bit 量化文件2.6GB，2026-12-29 登上 Hacker News 首页。\n\n关键数据：基于 Qwen3.5-4B，Apache-2.0，作者称六项考试均分66.0%、M4 Max 约115 tok/s，可用 ollama 一条命令运行。\n\n为什么有用：小体积本地模型的速度/精度比仍在快速推进，值得拿自己的提示词实测。\n\n避坑点：全部数字自报、仓库创建仅数日、Hugging Face 下载量极低；赢的是单位精度速度，不是绝对分数。\n\n来源：https://poixeai.github.io/blog/posts/en/marlin-4b-local-model/\n\n## 7. L站 A6API 跨年 token 羊毛\n\n发生了什么：LINUX DO 福利帖（2026-12-29）称 A6API 跨年加码：新注册送1000万 token、回帖留 UID 再加1000万，老账号留言再领500万，每日打卡另送1000万。\n\n为什么有用：免费额度可用于低风险批量试验。\n\n避坑点：中转站额度，模型真伪、稳定性与数据去向自担；不要喂敏感代码，不要写进生产链路。\n\n来源：https://linux.do/t/topic/3451400\n\n## JEPA 与具身智能\n\n### 字节 SeedWorld 1.0 Preview\n\n发生了什么：字节 Seed 于2026-12-29晚发布 [[SeedWorld]]，定位 [[可编程世界模型]]：可设定场景规则、拖动物体轨迹、用键鼠与自然语言控制空间布局、相机视角与事件逻辑。\n\n关键数据：支持文本/图片/视频/草图/三维几何构建世界、多视角一致生成、物理规律模拟与长时推演；团队用 SeedWorld 做强化学习训练 [[VLA]] 策略，称真机成功率随训练算力（1×到64×）稳步提升。\n\n为什么有用：世界模型作为可交互模拟器训练机器人策略，与数字孪生预演验证路线直接相关。\n\n避坑点：仅受邀企业合作伙伴、无 API 无开源权重；真机成功率只有趋势图、无任务与次数确数；五项基准全厂商自报。\n\n来源：https://www.ithome.com/1/049/429.htm\n\n### AlphaBrain 2.0 权重实际上线（增量）\n\n发生了什么：昨晚报时 [[AlphaBrain 2.0]] 的 GitHub/HF 还标即将上线，现权重已上 Hugging Face，属实质增量。\n\n关键数据：Apache-2.0，两套18.83GB safetensors 预览权重（RoboTwin 与 lite），技术报告 arXiv:2612.45040，[[SynapMem]] 固定大小快权重记忆。\n\n避坑点：只有预览权重，无训练代码与推理脚本，无真机权重与部署文档；榜单数字自报、无独立复现。\n\n来源：https://www.jiazhuangai.com/articles/alphabrain-2-0-brain-inspired-embodied-open-weights-2026-en\n\n### CH-JEPA 71.9% 被核查拆解\n\n发生了什么：JEPA.fyi 于2026-12-29 核查社区项目 [[CH-JEPA]] 的 IntPhys 2 分数。\n\n关键数据：71.9% 来自24个合成场景、96次成对比较，且依赖手工特征与相机稳定化；纯学习版在同一拆分只有54.2%；不覆盖官方留出测试集。\n\n为什么有用：给「JEPA 已解决」类宣称提供可复用的核查模板：先看评测覆盖面与特征来源，再看标题数字。\n\n避坑点：核查未重跑模型；该项目与浙大孙俊涵的宣称无关。\n\n来源：https://jepa.fyi/pulse/ch-jepa/\n\n浙大 [[INTACT-Zero]]：今日复核，论文、训练代码、权重、成功率统计、第三方复现五项仍无实质新进展，不凑旧闻。\n",
+   "id": 27,
+   "source_url": null,
+   "summary": "全双工双开源、Codex云端扩张、Gemini代码被盗、NORA与蚂蚁灵波60亿、TinyASR与Marlin-4B、SeedWorld世界模型。",
+   "terms": [
+    "MiniCPM-o 5.5",
+    "LLaDA3.0-Live",
+    "全双工",
+    "MoE",
+    "Amazon Bedrock Managed Agents",
+    "Codex",
+    "Agent harness",
+    "Gemini",
+    "NORA",
+    "TinyASR",
+    "Marlin-4B",
+    "SeedWorld",
+    "可编程世界模型",
+    "VLA",
+    "AlphaBrain 2.0",
+    "SynapMem",
+    "CH-JEPA",
+    "INTACT-Zero"
+   ],
+   "title": "AI 全面版早报 2026-12-30",
+   "type": "news",
+   "updated_at": "2026-12-30T01:00:29.263Z"
+  },
+  {
    "created_at": "2026-12-29T12:01:43.907Z",
    "date": "2026-12-29",
    "detail_md": "---\ndate: 2026-12-29\ntype: news\ntags: [晚报, 增量落地]\n---\n\n# 增量落地晚报 2026-12-29\n\n## Vela：Rust 轻量 Agent（L站今日新帖）\n\n[[Vela]] 是 2026-12-29 在 LINUX DO 发布的开源 [[AI Agent]]，完全用 [[Rust]] 开发，作者称常规内存占用约 25MB，MIT 协议。安装走 npm：`npm install -g @vela-ai-agent/vela`，支持 Windows、macOS、Linux。\n\n避坑：目前只有 [[TUI]]，GUI 待开发；Windows 当前版本只支持 PowerShell 7；最好用现代终端，256 色终端显示效果打折；暂不支持 Codex 等账号登录，只能用 API Key 接入（作者在帖内回复下个版本补齐账号登录），帖内已有用户用 DeepSeek API 试用反馈不错。\n\n来源：https://linux.do/t/topic/3448534\n\n## agent-wechat：开源微信客户端今日走红\n\n[[agent-wechat]]（thisnick/agent-wechat）今日 GitHub 新增约 841 星。它是 Rust 写的开源微信客户端替代：桌面端、`wx` [[CLI]]、HTTP/WebSocket [[API]] 与 OpenClaw 插件共用同一后端，不装官方微信即可让 [[AI Agent]] 搜索历史、收发消息、管理联系人，MIT 协议，最新版 v4.18.0（12月26日）。\n\n避坑：它是非官方客户端，腾讯未背书，项目 README 明说使用非官方客户端可能被微信限制账号。与现有 iLink 桥相比是另一条路线，真要试只应使用小号，不要拿主号冒险。\n\n来源：https://github.com/thisnick/agent-wechat\n\n## Lusor：让 Agent 操作真手机\n\n[[Lusor]]（lusor-ai/lusor）今日新增约 920 星，MIT 开源。它让 Claude、Codex、Cursor 等编程 Agent 操作真实 iPhone/Android 应用（非模拟器）：本地 `npx lusor-ai` 无需账号，Android 经 USB/Wi-Fi [[adb]] 连接、无需 Mac；iPhone 需要 Mac + Xcode 启动 WebDriverAgent。已知流程可写成确定性 `phone.*` 脚本，界面变化时由 Agent 接管；`--record` 本地保存视频与步骤日志。\n\n避坑：托管云手机 $40/月/台；项目宣称的 AndroidWorld 116/116（Mobilerun 评分口径）是其 11 月 9 日生产版成绩，开源 CLI 与本地 runner 本身未做基准测试，不要把生产版分数当开源版实测。\n\n来源：https://github.com/lusor-ai/lusor\n\n## MAGI-2：482B 音视频生成模型开源，门槛 8 张 240GB 卡\n\nSand.ai（三呆科技）12 月 28 日开源 [[MAGI-2]] 推理代码，权重同步上 [[Hugging Face]]（sand-ai/MAGI-2 与视频解码器 sand-ai/MAGI-2-TurboVAED）。总参数 482B、每 token 激活约 27B；一次前向同步生成画面与声音，支持文生视频、首帧图生视频与参考生视频（图/视频/音频作参考）；16 步去噪、无需 [[CFG]]，直出 540p/720p、25 或 12.5 fps，纯 PyTorch + FlashAttention。\n\n避坑：官方要求 8 张约 240GB 显存 GPU，每卡 bf16 权重约 146GB、峰值约 195GB，长 720p 片段可达约 233GB，80GB/141GB 卡无法装载；MAGI 社区许可下个人与学术免费，营利机构商用（含内部评估）须另行书面授权，且禁止用其训练或蒸馏其他模型。SGLang 已放适配（4×B300 比官方 bf16 快 2.34 倍）。定位是研究基座，不是个人本地部署选项。\n\n来源：https://github.com/SandAI-org/MAGI-2 ；https://aifki.com/2026/12/29/oss-projects/\n\n## pirouter.ai 限免：GPT-6.2 Sol 免费到 12 月 31 日\n\npirouter.ai 官方博客 12 月 28 日宣布：12 月 29–31 日开放 GPT-6.2 Sol 免费调用，登录后账户余额 $0 也可直接用、无需预充值。免费模型 ID 为 `openai/gpt-6.2-sol-free`（别名 `gpt-6.2-sol:free`），接入地址 `https://api.pirouter.ai/v1`，兼容 OpenAI SDK；Tier 2+ 工作区另有 GPT-6.3 Astra 免费（累计付费满 $50 解锁 Tier 2 与 50 RPM）。同期 GPT-6 文本 30% OFF、DeepSeek V4/V4.1 40–50% OFF、Gemini Flash 50% OFF。\n\n避坑：Sol 免费道的调用次数、速率、并发上限官方均未公布，按随时可能收紧或提前结束的心态用；这是中转站，不要喂敏感代码，不要写进生产环境。\n\n来源：https://blog.8ooc.cn/posts/pirouter-gpt62-sol-free/\n\n## 深读：6 个开源 Agent 框架同仓实测，规则文件互通性\n\nIconik 12 月 29 日发布实测：在同一台 Linux 机、空 home 目录下安装 Codex CLI 0.180.0、OpenCode 2.6.7、Pi 1.12.0、Gemini CLI 0.74.1、Goose 1.64.0、Cline CLI 3.0.77，用本地假模型记录每个 [[Agent 框架]]（harness）实际发给模型的内容，信任/不信任各跑多轮共 42 次、结果可复现。\n\n关键发现：5/6 加载 [[AGENTS.md]]（Gemini CLI 只读 GEMINI.md），6/6 都能找到 `.agents/skills`；但没有一个读取 Claude Code 的 `.mcp.json`，且跳过文件时都不警告——Codex 与 Gemini CLI 打开 Claude Code 仓库会以零规则、零技能启动。首请求开销差异大：Pi 约 1,400 token、Cline 约 2,900、Goose 约 4,400、OpenCode 约 6,300、Gemini CLI 约 10,900、Codex 约 11,900（空项目口径）。信任陌生仓库方面，只有 Gemini CLI 与 Cline CLI 拒绝未信任启动，OpenCode 与 Goose 直接加载规则与技能不询问——规则文件是模型会照做的话，跑别人仓库前先读。\n\n落地法：规则只维护一份 AGENTS.md（CLAUDE.md 里写 `@AGENTS.md` 导入），技能放 `.agents/skills` 并给 Claude Code 留 `.claude/skills` 副本，Gemini CLI 在 settings 里把 context fileName 加上 AGENTS.md，[[MCP]] 服务逐个框架单独配置（无共享文件）。注意该测试只测「发了什么」，没测写代码质量。\n\n来源：https://www.iconikai.com/blog/open-source-agent-harness\n\n## JEPA 与具身智能：AlphaBrain 2.0 与 Coding-WAM\n\n### 智平方 AlphaBrain 2.0（今日发布）\n\n智平方（AI² Robotics）12 月 29 日发布类脑架构 [[具身大模型]] AlphaBrain 2.0 技术报告并宣布开源。据 PChome 报道参数约 4.8B、80 维统一动作空间适配 20+ 种机器人本体，训练数据来自真机遥操作、手持 UMI、第一视角与仿真经 AlphaData 对齐。核心是 [[SynapMem]] 长程记忆：固定 850 万个数值（34MB）[[快权重]] 存任务历史，单步开销 O(1)，约 2.4 小时历史对照中多帧历史不到 1 分钟超实时预算、Token 记忆约 14 分钟超预算，SynapMem 连续运行数小时延迟与显存不增长。端侧脉冲控制模块延迟约 20ms、功耗 0.4W；风险预警九个设置平均检出率 0.69、真机双臂 0.94。榜单（截至 12 月 23 日）RoboCasa 64.7、RoboTwin 2.0 93.22%、RoboDojo 50.87 均为 XLab 内部测、对手取官方榜快照。\n\n避坑：「已开源」口径不一：36氪写已发布并开源，PChome 称论文已公开但 GitHub 与 Hugging Face 仍标注即将上线，且未找到智平方官方公告。想部署先等仓库与许可证落地。\n\n来源：https://www.openai-hub.com/news/3423/\n\n### Coding-WAM：先在数字孪生里预演，再让真机执行（arXiv:2612.42338）\n\n[[世界动作模型]]（WAM）靠预测任务视频再行动，预测动作出错会传导到真机。Coding-WAM（Code2World2Action，12 月 29 日上 arXiv）换一条路：编码 Agent 先从单张 RGB-D 图像建场景的物理 [[数字孪生]]，把指令翻成程序、在孪生里反复修改直到仿真机器人完成任务，再把成功轨迹从机器人视角渲染成「孪生视频」，WAM 用实时观测闭环跟随。等于把测试时推理与物理验证前置到孪生预演。\n\n结果：7 个未见 RoboTwin 2.0 任务上，同一 WAM 用孪生视频平均成功率 61.6%，用人类示范视频 54.6%（同一批机器人数据微调）；真机把未见过的罐子放到指定位置， novel 布局下 24/30 成功。对毕设的启示：孪生预演验证 + 预测误差驱动的主动感知这条创新线，有了可引用的同类实证。\n\n来源：https://aigcnews.cn/papers/633ee158ec8ba62793ddf27cc2ebf6f6/read\n\n### INTACT-Zero 跟踪\n\n浙大 [[INTACT-Zero]]：今日复核，论文、训练代码、权重、成功率统计、第三方复现五项仍无实质新进展，不凑旧闻。\n",
@@ -1583,6 +1614,105 @@
    "cooccurrences": [
     {
      "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "可编程世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "全双工"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Agent harness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "CH-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Gemini"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "LLaDA3.0-Live"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Marlin-4B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MiniCPM-o 5.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MoE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "NORA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SeedWorld"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "TinyASR"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "VLA"
+    }
+   ],
+   "domain": "Agent/云服务",
+   "entry_ids": [
+    27
+   ],
+   "explanation": "AWS托管Codex Agent循环的预览服务",
+   "id": 110,
+   "last_attention_at": "2026-12-30T04:00:00.000Z",
+   "name": "Amazon Bedrock Managed Agents",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "多Agent"
     },
@@ -1791,6 +1921,105 @@
    "cooccurrences": [
     {
      "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "可编程世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "全双工"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Amazon Bedrock Managed Agents"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "CH-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Gemini"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "LLaDA3.0-Live"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Marlin-4B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MiniCPM-o 5.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MoE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "NORA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SeedWorld"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "TinyASR"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "VLA"
+    }
+   ],
+   "domain": "Agent/架构",
+   "entry_ids": [
+    27
+   ],
+   "explanation": "模型外的循环、会话、工具与权限运行时",
+   "id": 112,
+   "last_attention_at": "2026-12-30T04:00:00.000Z",
+   "name": "Agent harness",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "多Agent"
     },
@@ -1888,6 +2117,105 @@
    "id": 28,
    "last_attention_at": "2026-12-28T04:00:00.000Z",
    "name": "Computer Use",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "可编程世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "全双工"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Agent harness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Amazon Bedrock Managed Agents"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "CH-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Gemini"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "LLaDA3.0-Live"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Marlin-4B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MiniCPM-o 5.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MoE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "NORA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SeedWorld"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "TinyASR"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "VLA"
+    }
+   ],
+   "domain": "Agent/编程",
+   "entry_ids": [
+    27
+   ],
+   "explanation": "OpenAI的编程Agent产品线",
+   "id": 111,
+   "last_attention_at": "2026-12-30T04:00:00.000Z",
+   "name": "Codex",
    "relations": []
   },
   {
@@ -2865,286 +3193,6 @@
    "relations": []
   },
   {
-   "attention_count": 6,
-   "cooccurrences": [
-    {
-     "count": 4,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "MCP"
-    },
-    {
-     "count": 3,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "具身智能"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "世界动作模型"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "世界模型"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Hugging Face"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "JEPA"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Rust"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "VLA"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-27T04:00:00.000Z",
-     "name": "本地推理"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "端到端加密"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "多Agent"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "后量子密码"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-27T04:00:00.000Z",
-     "name": "机器人基础模型"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-27T04:00:00.000Z",
-     "name": "可编程感官"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "可验证奖励强化学习"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "码班"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "密码分析"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "上下文窗口"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "视频监督"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "数字孪生"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "知识网络白板"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-27T04:00:00.000Z",
-     "name": "主动感知"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Agent-Reach"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "agent-wechat"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "AGENTS.md"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "AlphaBrain 2.0"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Coding-WAM"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Computer Use"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Cookie"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Duo"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Engram"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Git worktree"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "GPUI"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Harness"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "itsy"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "KV缓存"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Lusor"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "MAGI-2"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "MoE"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "NVMe"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "pi"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "RAG"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "RelayRouter"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Roll-JEPA"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "SFTP"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "SSH Tool"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "SynapMem"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Token"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "UIA"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-27T04:00:00.000Z",
-     "name": "V-JEPA"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Vela"
-    }
-   ],
-   "domain": "具身智能/JEPA",
-   "entry_ids": [
-    2,
-    4,
-    6,
-    8,
-    18,
-    26
-   ],
-   "explanation": "浙大约18M参数纯仿真训练直上真机的JEPA路线策略，代码权重未放",
-   "id": 12,
-   "last_attention_at": "2026-12-29T04:00:00.000Z",
-   "name": "INTACT-Zero",
-   "relations": [
-    {
-     "from": "INTACT-Zero",
-     "label": "重点跟踪",
-     "to": "JEPA"
-    }
-   ]
-  },
-  {
    "attention_count": 1,
    "cooccurrences": [
     {
@@ -3529,6 +3577,352 @@
    ]
   },
   {
+   "attention_count": 7,
+   "cooccurrences": [
+    {
+     "count": 4,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 3,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "具身智能"
+    },
+    {
+     "count": 3,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "VLA"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "世界模型"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "JEPA"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MoE"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-27T04:00:00.000Z",
+     "name": "本地推理"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "端到端加密"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "多Agent"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "后量子密码"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-27T04:00:00.000Z",
+     "name": "机器人基础模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-27T04:00:00.000Z",
+     "name": "可编程感官"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "可编程世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "可验证奖励强化学习"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "码班"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "密码分析"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "全双工"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "上下文窗口"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "视频监督"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "知识网络白板"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-27T04:00:00.000Z",
+     "name": "主动感知"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Agent harness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Agent-Reach"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "agent-wechat"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AGENTS.md"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Amazon Bedrock Managed Agents"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "CH-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Coding-WAM"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Computer Use"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Cookie"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Duo"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Engram"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Gemini"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Git worktree"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "GPUI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Harness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "itsy"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "KV缓存"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "LLaDA3.0-Live"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lusor"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MAGI-2"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Marlin-4B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MiniCPM-o 5.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "NORA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "NVMe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "pi"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RAG"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RelayRouter"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Roll-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SeedWorld"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SFTP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SSH Tool"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "TinyASR"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Token"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "UIA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-27T04:00:00.000Z",
+     "name": "V-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Vela"
+    }
+   ],
+   "domain": "具身智能/世界模型",
+   "entry_ids": [
+    2,
+    4,
+    6,
+    8,
+    18,
+    26,
+    27
+   ],
+   "explanation": "浙大仿真训练零样本真机策略，证据待补齐",
+   "id": 12,
+   "last_attention_at": "2026-12-30T04:00:00.000Z",
+   "name": "INTACT-Zero",
+   "relations": [
+    {
+     "from": "INTACT-Zero",
+     "label": "重点跟踪",
+     "to": "JEPA"
+    }
+   ]
+  },
+  {
    "attention_count": 2,
    "cooccurrences": [
     {
@@ -3681,6 +4075,402 @@
    "id": 38,
    "last_attention_at": "2026-12-29T04:00:00.000Z",
    "name": "世界动作模型",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "可编程世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "全双工"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Agent harness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Amazon Bedrock Managed Agents"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "CH-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Gemini"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "LLaDA3.0-Live"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Marlin-4B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MiniCPM-o 5.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MoE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "NORA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "TinyASR"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "VLA"
+    }
+   ],
+   "domain": "具身智能/世界模型",
+   "entry_ids": [
+    27
+   ],
+   "explanation": "字节可编程世界模型",
+   "id": 117,
+   "last_attention_at": "2026-12-30T04:00:00.000Z",
+   "name": "SeedWorld",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "全双工"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Agent harness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Amazon Bedrock Managed Agents"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "CH-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Gemini"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "LLaDA3.0-Live"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Marlin-4B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MiniCPM-o 5.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MoE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "NORA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SeedWorld"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "TinyASR"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "VLA"
+    }
+   ],
+   "domain": "具身智能/世界模型",
+   "entry_ids": [
+    27
+   ],
+   "explanation": "规则、轨迹与视角可被精确控制的世界模拟",
+   "id": 118,
+   "last_attention_at": "2026-12-30T04:00:00.000Z",
+   "name": "可编程世界模型",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "可编程世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "全双工"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Agent harness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Amazon Bedrock Managed Agents"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Gemini"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "LLaDA3.0-Live"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Marlin-4B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MiniCPM-o 5.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MoE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "NORA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SeedWorld"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "TinyASR"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "VLA"
+    }
+   ],
+   "domain": "具身智能/世界模型",
+   "entry_ids": [
+    27
+   ],
+   "explanation": "社区JEPA世界模型项目",
+   "id": 119,
+   "last_attention_at": "2026-12-30T04:00:00.000Z",
+   "name": "CH-JEPA",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "可编程世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "全双工"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Agent harness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Amazon Bedrock Managed Agents"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "CH-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Gemini"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "LLaDA3.0-Live"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Marlin-4B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MiniCPM-o 5.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MoE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SeedWorld"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "TinyASR"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "VLA"
+    }
+   ],
+   "domain": "具身智能/人形机器人",
+   "entry_ids": [
+    27
+   ],
+   "explanation": "智元103自由度超拟人机器人概念版",
+   "id": 114,
+   "last_attention_at": "2026-12-30T04:00:00.000Z",
+   "name": "NORA",
    "relations": []
   },
   {
@@ -3883,286 +4673,6 @@
    "last_attention_at": "2026-12-29T04:00:00.000Z",
    "name": "数字孪生",
    "relations": []
-  },
-  {
-   "attention_count": 1,
-   "cooccurrences": [
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "世界动作模型"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "数字孪生"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "agent-wechat"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "AGENTS.md"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Coding-WAM"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Hugging Face"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "INTACT-Zero"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Lusor"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "MAGI-2"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "MCP"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Rust"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "SynapMem"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Vela"
-    }
-   ],
-   "domain": "具身智能/具身大模型",
-   "entry_ids": [
-    26
-   ],
-   "explanation": "智平方类脑架构具身大模型，SynapMem 固定34MB快权重做小时级记忆",
-   "id": 104,
-   "last_attention_at": "2026-12-29T04:00:00.000Z",
-   "name": "AlphaBrain 2.0",
-   "relations": []
-  },
-  {
-   "attention_count": 7,
-   "cooccurrences": [
-    {
-     "count": 5,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "JEPA"
-    },
-    {
-     "count": 4,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "具身智能"
-    },
-    {
-     "count": 4,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "世界模型"
-    },
-    {
-     "count": 3,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "主动感知"
-    },
-    {
-     "count": 3,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "WAM"
-    },
-    {
-     "count": 3,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "π1"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "视频监督"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "数字孪生"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "INTACT-Zero"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "动作原生预训练"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "多Agent"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "后量子密码"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-27T04:00:00.000Z",
-     "name": "机器人基础模型"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-27T04:00:00.000Z",
-     "name": "可编程感官"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "可验证奖励强化学习"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "扩散模型"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "流匹配"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "密码分析"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "模电"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "破拆机器人"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "上下文窗口"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "世界动作模型"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "形态计算"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Computer Use"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Engram"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Harness"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Hugging Face"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "KV缓存"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "MCP"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "MoE"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "NVMe"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "RAG"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "RUA"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-27T04:00:00.000Z",
-     "name": "V-JEPA"
-    }
-   ],
-   "domain": "具身智能/机器人基础模型",
-   "entry_ids": [
-    2,
-    7,
-    8,
-    12,
-    13,
-    19,
-    21
-   ],
-   "explanation": "视觉-语言-动作模型，把看到的和听到的指令直接映射成机器人动作。",
-   "id": 14,
-   "last_attention_at": "2026-12-28T04:00:00.000Z",
-   "name": "VLA",
-   "relations": [
-    {
-     "from": "VLA",
-     "label": "动作路线",
-     "to": "具身智能"
-    },
-    {
-     "from": "VLA",
-     "label": "一种形态",
-     "to": "机器人基础模型"
-    }
-   ]
   },
   {
    "attention_count": 1,
@@ -4515,6 +5025,438 @@
    "relations": []
   },
   {
+   "attention_count": 8,
+   "cooccurrences": [
+    {
+     "count": 5,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "JEPA"
+    },
+    {
+     "count": 4,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "具身智能"
+    },
+    {
+     "count": 4,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "世界模型"
+    },
+    {
+     "count": 3,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "主动感知"
+    },
+    {
+     "count": 3,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 3,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "WAM"
+    },
+    {
+     "count": 3,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "π1"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "视频监督"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MoE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "动作原生预训练"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "多Agent"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "后量子密码"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-27T04:00:00.000Z",
+     "name": "机器人基础模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-27T04:00:00.000Z",
+     "name": "可编程感官"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "可编程世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "可验证奖励强化学习"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "扩散模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "流匹配"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "密码分析"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "模电"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "破拆机器人"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "全双工"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "上下文窗口"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "形态计算"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Agent harness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Amazon Bedrock Managed Agents"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "CH-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Computer Use"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Engram"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Gemini"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Harness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "KV缓存"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "LLaDA3.0-Live"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Marlin-4B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MiniCPM-o 5.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "NORA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "NVMe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RAG"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RUA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SeedWorld"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "TinyASR"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-27T04:00:00.000Z",
+     "name": "V-JEPA"
+    }
+   ],
+   "domain": "具身智能/策略模型",
+   "entry_ids": [
+    2,
+    7,
+    8,
+    12,
+    13,
+    27,
+    19,
+    21
+   ],
+   "explanation": "视觉-语言-动作机器人策略模型",
+   "id": 14,
+   "last_attention_at": "2026-12-30T04:00:00.000Z",
+   "name": "VLA",
+   "relations": [
+    {
+     "from": "VLA",
+     "label": "动作路线",
+     "to": "具身智能"
+    },
+    {
+     "from": "VLA",
+     "label": "一种形态",
+     "to": "机器人基础模型"
+    }
+   ]
+  },
+  {
+   "attention_count": 2,
+   "cooccurrences": [
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "可编程世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "全双工"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Agent harness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "agent-wechat"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AGENTS.md"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Amazon Bedrock Managed Agents"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "CH-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Coding-WAM"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Gemini"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "LLaDA3.0-Live"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lusor"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MAGI-2"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Marlin-4B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MiniCPM-o 5.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MoE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "NORA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SeedWorld"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "TinyASR"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Vela"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "VLA"
+    }
+   ],
+   "domain": "具身智能/策略模型",
+   "entry_ids": [
+    26,
+    27
+   ],
+   "explanation": "智平方类脑具身基础模型",
+   "id": 104,
+   "last_attention_at": "2026-12-30T04:00:00.000Z",
+   "name": "AlphaBrain 2.0",
+   "relations": []
+  },
+  {
    "attention_count": 1,
    "cooccurrences": [
     {
@@ -4619,8 +5561,28 @@
    "relations": []
   },
   {
-   "attention_count": 1,
+   "attention_count": 2,
    "cooccurrences": [
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "可编程世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "全双工"
+    },
     {
      "count": 1,
      "last_seen_at": "2026-12-29T04:00:00.000Z",
@@ -4630,6 +5592,11 @@
      "count": 1,
      "last_seen_at": "2026-12-29T04:00:00.000Z",
      "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Agent harness"
     },
     {
      "count": 1,
@@ -4643,8 +5610,18 @@
     },
     {
      "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "AlphaBrain 2.0"
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Amazon Bedrock Managed Agents"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "CH-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Codex"
     },
     {
      "count": 1,
@@ -4653,13 +5630,18 @@
     },
     {
      "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Gemini"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-29T04:00:00.000Z",
      "name": "Hugging Face"
     },
     {
      "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "INTACT-Zero"
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "LLaDA3.0-Live"
     },
     {
      "count": 1,
@@ -4673,8 +5655,28 @@
     },
     {
      "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Marlin-4B"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-29T04:00:00.000Z",
      "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MiniCPM-o 5.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MoE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "NORA"
     },
     {
      "count": 1,
@@ -4683,17 +5685,33 @@
     },
     {
      "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SeedWorld"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "TinyASR"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-29T04:00:00.000Z",
      "name": "Vela"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "VLA"
     }
    ],
-   "domain": "具身智能/长程记忆",
+   "domain": "具身智能/记忆",
    "entry_ids": [
-    26
+    26,
+    27
    ],
-   "explanation": "固定大小快权重记忆，单步开销O(1)，延迟不随历史增长",
+   "explanation": "固定大小快权重情节记忆模块",
    "id": 105,
-   "last_attention_at": "2026-12-29T04:00:00.000Z",
+   "last_attention_at": "2026-12-30T04:00:00.000Z",
    "name": "SynapMem",
    "relations": []
   },
@@ -5093,6 +6111,105 @@
    "relations": []
   },
   {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "可编程世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Agent harness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Amazon Bedrock Managed Agents"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "CH-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Gemini"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "LLaDA3.0-Live"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Marlin-4B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MiniCPM-o 5.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MoE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "NORA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SeedWorld"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "TinyASR"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "VLA"
+    }
+   ],
+   "domain": "大模型/交互",
+   "entry_ids": [
+    27
+   ],
+   "explanation": "边听边说、可被打断的实时交互方式",
+   "id": 109,
+   "last_attention_at": "2026-12-30T04:00:00.000Z",
+   "name": "全双工",
+   "relations": []
+  },
+  {
    "attention_count": 2,
    "cooccurrences": [
     {
@@ -5401,6 +6518,303 @@
    "id": 16,
    "last_attention_at": "2026-12-27T04:00:00.000Z",
    "name": "开源大模型",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "可编程世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "全双工"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Agent harness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Amazon Bedrock Managed Agents"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "CH-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Gemini"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "LLaDA3.0-Live"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Marlin-4B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MoE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "NORA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SeedWorld"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "TinyASR"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "VLA"
+    }
+   ],
+   "domain": "大模型/开源",
+   "entry_ids": [
+    27
+   ],
+   "explanation": "OpenBMB开源的35B-A3B全双工全模态Agent模型",
+   "id": 107,
+   "last_attention_at": "2026-12-30T04:00:00.000Z",
+   "name": "MiniCPM-o 5.5",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "可编程世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "全双工"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Agent harness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Amazon Bedrock Managed Agents"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "CH-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Gemini"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Marlin-4B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MiniCPM-o 5.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MoE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "NORA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SeedWorld"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "TinyASR"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "VLA"
+    }
+   ],
+   "domain": "大模型/开源",
+   "entry_ids": [
+    27
+   ],
+   "explanation": "蚂蚁开源的中英全双工语音模型",
+   "id": 108,
+   "last_attention_at": "2026-12-30T04:00:00.000Z",
+   "name": "LLaDA3.0-Live",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "可编程世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "全双工"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Agent harness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Amazon Bedrock Managed Agents"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "CH-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Gemini"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "LLaDA3.0-Live"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MiniCPM-o 5.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MoE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "NORA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SeedWorld"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "TinyASR"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "VLA"
+    }
+   ],
+   "domain": "大模型/开源",
+   "entry_ids": [
+    27
+   ],
+   "explanation": "2.6GB量化本地小模型",
+   "id": 116,
+   "last_attention_at": "2026-12-30T04:00:00.000Z",
+   "name": "Marlin-4B",
    "relations": []
   },
   {
@@ -5840,6 +7254,212 @@
    "relations": []
   },
   {
+   "attention_count": 3,
+   "cooccurrences": [
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "VLA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "稠密模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "多Agent"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "后量子密码"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "激活参数"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "具身智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "可编程世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "可验证奖励强化学习"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "密码分析"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "全双工"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "上下文窗口"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "视频监督"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "总参数"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Agent harness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Amazon Bedrock Managed Agents"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "CH-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Computer Use"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Engram"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Gemini"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Harness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "KV cache"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "KV缓存"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "LLaDA3.0-Live"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Marlin-4B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MiniCPM-o 5.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "NORA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "NVMe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RAG"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SeedWorld"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "TinyASR"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "token"
+    }
+   ],
+   "domain": "大模型/架构",
+   "entry_ids": [
+    8,
+    9,
+    27
+   ],
+   "explanation": "混合专家架构，每token只激活部分参数",
+   "id": 25,
+   "last_attention_at": "2026-12-30T04:00:00.000Z",
+   "name": "MoE",
+   "relations": []
+  },
+  {
    "attention_count": 1,
    "cooccurrences": [
     {
@@ -5941,136 +7561,6 @@
    "id": 26,
    "last_attention_at": "2026-12-28T04:00:00.000Z",
    "name": "Engram",
-   "relations": []
-  },
-  {
-   "attention_count": 2,
-   "cooccurrences": [
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "稠密模型"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "多Agent"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "后量子密码"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "激活参数"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "具身智能"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "可验证奖励强化学习"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "密码分析"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "上下文窗口"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "世界动作模型"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "视频监督"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "总参数"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Computer Use"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Engram"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Harness"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Hugging Face"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "INTACT-Zero"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "KV cache"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "KV缓存"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "MCP"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "NVMe"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "RAG"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "token"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "VLA"
-    }
-   ],
-   "domain": "大模型/模型架构",
-   "entry_ids": [
-    8,
-    9
-   ],
-   "explanation": "混合专家架构：参数拆成多个专家，每个 token 只路由激活其中一部分。",
-   "id": 25,
-   "last_attention_at": "2026-12-28T04:00:00.000Z",
-   "name": "MoE",
    "relations": []
   },
   {
@@ -6362,6 +7852,105 @@
    "id": 82,
    "last_attention_at": "2026-12-28T04:00:00.000Z",
    "name": "Token",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "可编程世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "全双工"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Agent harness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Amazon Bedrock Managed Agents"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "CH-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "LLaDA3.0-Live"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Marlin-4B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MiniCPM-o 5.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MoE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "NORA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SeedWorld"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "TinyASR"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "VLA"
+    }
+   ],
+   "domain": "大模型/闭源",
+   "entry_ids": [
+    27
+   ],
+   "explanation": "Google的模型家族",
+   "id": 113,
+   "last_attention_at": "2026-12-30T04:00:00.000Z",
+   "name": "Gemini",
    "relations": []
   },
   {
@@ -9204,6 +10793,105 @@
      "to": "单像素成像"
     }
    ]
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "可编程世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "全双工"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Agent harness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Amazon Bedrock Managed Agents"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "CH-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Gemini"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "LLaDA3.0-Live"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Marlin-4B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MiniCPM-o 5.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MoE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "NORA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SeedWorld"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "VLA"
+    }
+   ],
+   "domain": "语音/开源",
+   "entry_ids": [
+    27
+   ],
+   "explanation": "Telegram的75语言离线语音识别小模型",
+   "id": 115,
+   "last_attention_at": "2026-12-30T04:00:00.000Z",
+   "name": "TinyASR",
+   "relations": []
   },
   {
    "attention_count": 1,
