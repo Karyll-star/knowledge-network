@@ -1,6 +1,27 @@
 {
  "entries": [
   {
+   "created_at": "2026-12-31T12:01:28.499Z",
+   "date": "2026-12-31",
+   "detail_md": "---\ndate: 2026-12-31\ntype: news\ntags: [AI晚报, 增量落地]\n---\n\n# 增量落地晚报 2026-12-31\n\n## 1. [[Bloodmotion]]：不用浏览器把 HTML 渲成视频\n今日登 Product Hunt 第一，Apache-2.0，自带 HTML/CSS 引擎，不用 Chrome/Puppeteer/GPU 就能把 HTML/CSS/SVG/WebGL/GSAP 动画渲成 MP4/WebM/GIF。作者称 8 核无显卡渲 60 秒 1080p60 只要 16.1 秒、改字只重绘变化帧。怎么用：装好 FFmpeg 后 `bloodmotion render film/ -o film.mp4`。避坑：12月26日才建仓、v0.5.0，速度是作者自测；它不是沙箱，只渲可信页面，冷门 CSS 先 `bloodmotion check`。\n来源：https://github.com/bikinmotion/bloodmotion\n\n## 2. [[wet-pixels]]：像素画 Agent 技能\n昨晚建仓、今日新增约2934星，MIT 的 [[Agent技能]]+Python 工具包，Claude Code 里 `/pixel`、Codex 里 `$pixel` 就能修像素画、导精灵表，Godot 4.8 里还能给 2D 精灵加实时 3D 光照/天气。避坑：v0.2.0-alpha.1，它不生成美术、只编辑已有或自带素材，光照部分是实验特性。\n来源：https://github.com/DeadInternetStudios/wet-pixels\n\n## 3. [[Cursor插件]]规范 cursor/plugins\n今日新增约2631星，Cursor 官方插件规范+官方插件仓，一个目录打包 rules/skills/agents/commands/hooks/[[MCP]]，编辑器里 `/add-plugin 插件名` 安装。避坑：hooks 和 MCP 是真在本机跑代码，装第三方插件前先看 manifest 和脚本，别把密钥写进仓库。\n来源：https://github.com/cursor/plugins\n\n## 4. 羊毛：商汤日日新免费额度\nL站12月30日帖：注册填用途/电话/邮箱申请邀请制 token plan，约等半天收邀请码，控制台建 API key 就能用，有 5 小时限额。避坑：楼里多人实测频繁 429、单号 TPM/RPM 卡得死，只适合轻量试用，别当主力。\n来源：https://linux.do/t/topic/3454202\n\n## 5. 深读：365 字节转笔策略\nOpenAI 翁家翌用 GPT-6.3 Astra 迭代出的 365 字节 Python 策略（含 176 个关节目标），仿真灵巧手接落笔转 60 秒，1024 次成功 913 次（89.2%），第三方复跑 128 次约 87%。避坑：这是 MuJoCo 仿真、只在落笔瞬间看一次之后闭眼循环，且和宇树「跟随人类示范动作」不是同一道题，89.2% 对 6.9% 不能横比；神经网络没消失，只是搬到了写代码的模型里。对毕设的点：仿真里用 Agent 搜小策略、再用反馈控制补扰动，是可借的研发流程。\n来源：https://recodex.ai/post/robotics/1139791.html\n\n## JEPA与具身智能\n### [[WoRV-0]]：纯仿真示范教出记忆与推理\narXiv:2612.47164，12月29日提交、权重代码数据已公开。9B [[VLM]] 不接动作头、直接用文本写记忆+推理+关键位姿指令，26K 条纯仿真示范、401 H200 GPU 小时训完，RoboMME 93.1%、LIBERO-PRO 71.5%。避坑：全是仿真基准、无真机结果，RoboMME 是它训练过的域、不是零样本；分数自报。对毕设的点：纯仿真示范教出记忆与推理，正是[[数字孪生]]预演路线的又一实证。\n来源：https://arxiv.org/abs/2612.47164v1\n",
+   "id": 30,
+   "source_url": null,
+   "summary": "Bloodmotion、wet-pixels、Cursor插件规范、商汤日日新羊毛、365字节转笔深读、WoRV-0具身增量；不重复今早早报。",
+   "terms": [
+    "Bloodmotion",
+    "wet-pixels",
+    "Agent技能",
+    "Cursor插件",
+    "MCP",
+    "WoRV-0",
+    "VLM",
+    "数字孪生"
+   ],
+   "title": "增量落地晚报 2026-12-31",
+   "type": "news",
+   "updated_at": "2026-12-31T12:01:28.499Z"
+  },
+  {
    "created_at": "2026-12-31T00:59:28.430Z",
    "date": "2026-12-31",
    "detail_md": "---\ndate: 2026-12-31\ntype: news\ntags: [AI早报]\n---\n\n# AI 全面版早报 2026-12-31\n\n## 阿里一天双发：Qwen-Audio-4 与 Qwen-Image-3.5\n2026-12-30 阿里发布 [[Qwen-Audio-4]] 三件套：Live 为原生[[全双工]]实时语音，0.18 元/分钟起；TTS 支持 138 种语言、24 种方言的合成与声音克隆，登顶 Artificial Analysis 英文合成与克隆双榜（第三方盲测）；ASR 识别 153 种语言。部分后训练在自研真武 810 芯片上完成。同日 [[Qwen-Image-3.5]] 生图编辑合一，称连续编辑 100+ 轮保持未改区域一致，Arena 编辑榜 1481 分，API 约 0.08 元/张。避坑：两者都只有 API、无开源权重；「100 轮不跑偏」与全双工评测为阿里自报。来源：https://lumofyi.com/daily/2026-12-31/\n\n## Anthropic 撤下隐藏设备扫描 Umber Finch\n[[Anthropic]] 承认 [[Claude Desktop]] 在 2026-12-15 至 27 日对不到 10% 的个人账号（Free/Pro/Max/Ultra）未告知地运行设备检查，采集机器 ID、硬件序列号、CPU/GPU、磁盘加密状态等，称目的是打击批量假账号与账号转卖，未读聊天、文档与输入内容。现已关停、删除数据，更新客户端即移除代码。避坑：Anthropic 自认代码比测试所需更宽、本可访问未采集的数据；装了桌面端的更新到最新版。来源：https://www.macrumors.com/2026/12/29/anthropic-removes-claude-spyware/\n\n## UI-TARS MCP 服务器 CVSS 10.0 漏洞被实际利用\n字节开源 [[UI-TARS]] 的 [[MCP]] 服务器存在 CVE-2026-81735，CVSS 满分 10.0，2026-12-28 披露已被实际利用：HTTP 模式默认监听全部网卡且无认证，端口可达者能以运行者权限执行任意命令、读写文件。修复只进了 GitHub 源码，npm 包仍是未修版，仓库 2026 年 11 月已归档。避坑：不要按 README 用 npx 起 HTTP 服务；起过的按已被攻陷处理，改 stdio 或卸载。来源：https://hivesecurity.gitlab.io/blog/ui-tars-cve-2026-81735-npm-patch-gap/\n\n## 元点 M1 达成 5000 台量产下线\n2026-12-29 乐享科技旗下元点机器人在苏州举行 M1 人形机器人 5000 台量产下线交付，称全球首款到此规模的消费级人形机器人，工厂日产能超 100 台，国内家庭版 10999 元，约半米高，主打家庭陪伴、康养、教育。避坑：5000 是累计下线口径，实际出货投入使用约 2000 台。来源：https://guijicankao.com/posts/zeroth-m1-5000-delivery-10999-2026-12-30\n\n## Sand.ai 开源 MAGI-2 视频模型\n2026-12-29 [[Sand.ai]] 开源 [[MAGI-2]] 权重与推理代码：482B 总参、每 token 激活约 27B 的稀疏 [[MoE]]，音画同出 540p/720p，16 步去噪无 CFG。避坑：权重约 1TB，需 8 张约 240GB 显存 GPU，80/141GB 卡装不下；协议为非商用社区协议；开源为基座版，无线上版 1080p 超分。来源：https://github.com/SandAI-org/MAGI-2\n\n## LastKV 开源：只保留最后一层 KV 缓存\n2026-12-30 作者放出 [[LastKV]] 代码与四个权重：旧 chunk 只保留最后一层 [[KV缓存]] 供全层共享。Qwen4-35B-A3B 改造版全局 KV 从每 token 20KiB 降到 2KiB（-90%），作者称保留 95.5% 质量、256K 上下文并发 6→32。避坑：「完全解决 KV cache」为作者口号，基准自报且 16 项全降分；现有模型需训练适配，不能开关启用。来源：https://zefancai.com/en/blog/lastkv/\n\n## L站 GPT 生图免费压测\nLINUX DO 2026-12-30 帖：GPT 生图站点放 CDK 免费领取，支持 API 调用，楼主称还有 1 万+额度、已跑 5000+张。避坑：压测性质随时停、名额在评论区抢；第三方站点勿喂私人照片与敏感提示词。来源：https://linux.do/t/topic/3453502\n\n## JEPA 与具身智能：小米 Xiaomi-Robotics-2\n2026-12-30 小米发布通用[[机器人基座模型]] Xiaomi-Robotics-2：一套权重零微调在未见环境完成 200+ 开放任务（自报成功率 54.2%），汽车工厂两台机器人连折 20 小时 3294 个料箱，RoboCasa365 非智能体组第一（69.2%）；雷军称近期全面开源。避坑：目前只有 README 与许可证，权重/API/论文未放出，数据全为厂商自报；工厂折箱经仿真微调，非零样本。来源：https://www.ithome.com/1/049/685.htm\n\n## JEPA 与具身智能：高德 ABot-Sim 0 仿真平台\n2026-12-30 高德发布具身仿真平台 [[ABot-Sim 0]]，[[Real2Sim2Real]] 闭环：约 1000 条纯仿真轨迹微调开源世界动作模型 [[OpenWAM-α]]（[[WAM]]），真机超市补货/拣货成功率均 91.67%，仿真示范 600→1000 条时补货成功率 71.67%→91.67%；3500+ 个 3D 资产开源到 Hugging Face/ModelScope。避坑：成功率为高德自报、无独立复现；资产协议 CC BY-NC-SA 非商用。来源：https://www.prnewswire.com/news-releases/alibabas-amap-unveils-abot-sim-0-embodied-simulation-platform-for-training-robots-to-tackle-real-world-tasks-302976359.html\n\n## INTACT-Zero 跟踪\n浙大 [[INTACT-Zero]]：2026-12-31 复核，论文、训练代码、权重、成功率统计、第三方复现五项仍无实质新进展。\n",
@@ -567,6 +588,416 @@
   }
  ],
  "terms": [
+  {
+   "attention_count": 8,
+   "cooccurrences": [
+    {
+     "count": 6,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 3,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 3,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "MoE"
+    },
+    {
+     "count": 3,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "世界模型"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "AI Agent"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "KV缓存"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "MAGI-2"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "VLA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-27T04:00:00.000Z",
+     "name": "本地推理"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "端到端加密"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "多Agent"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "后量子密码"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "机器人基座模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "具身智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-27T04:00:00.000Z",
+     "name": "开源大模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "可验证奖励强化学习"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "码班"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "密码分析"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "全双工"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "上下文窗口"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "视频监督"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "无头浏览器"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-27T04:00:00.000Z",
+     "name": "循环架构"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "ABot-Sim 0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Agent Harness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Agent-Reach"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "agent-wechat"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-27T04:00:00.000Z",
+     "name": "Agent安全"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Agent技能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AGENTS.md"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Bloodmotion"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Coding-WAM"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Computer Use"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Cookie"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Cursor插件"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Duo"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Engram"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Git worktree"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "GPUI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Harness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "itsy"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "LastKV"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lusor"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "NVMe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "pi"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Qwen-Audio-4"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Qwen-Image-3.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RAG"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Real2Sim2Real"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RelayRouter"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Roll-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SFTP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SSH Tool"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Swarm"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Token"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "UI-TARS"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "UIA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Vela"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "VLM"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "WAM"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "wet-pixels"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "WoRV-0"
+    }
+   ],
+   "domain": "AI Agent/协议",
+   "entry_ids": [
+    3,
+    4,
+    8,
+    18,
+    28,
+    29,
+    30,
+    26
+   ],
+   "explanation": "Model Context Protocol，Agent 接外部工具的协议",
+   "id": 19,
+   "last_attention_at": "2026-12-31T04:00:00.000Z",
+   "name": "MCP",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Bloodmotion"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Cursor插件"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "VLM"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "wet-pixels"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "WoRV-0"
+    }
+   ],
+   "domain": "AI Agent/技能",
+   "entry_ids": [
+    30
+   ],
+   "explanation": "给编码 Agent 的可复用技能文件与工具",
+   "id": 134,
+   "last_attention_at": "2026-12-31T04:00:00.000Z",
+   "name": "Agent技能",
+   "relations": []
+  },
   {
    "attention_count": 1,
    "cooccurrences": [
@@ -4008,6 +4439,55 @@
    "cooccurrences": [
     {
      "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Agent技能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Bloodmotion"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Cursor插件"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "VLM"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "wet-pixels"
+    }
+   ],
+   "domain": "具身智能/VLA",
+   "entry_ids": [
+    30
+   ],
+   "explanation": "9B VLM 纯仿真示范训练、文本写记忆推理与动作",
+   "id": 136,
+   "last_attention_at": "2026-12-31T04:00:00.000Z",
+   "name": "WoRV-0",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
      "last_seen_at": "2026-12-29T04:00:00.000Z",
      "name": "世界动作模型"
     },
@@ -5008,6 +5488,264 @@
    "relations": []
   },
   {
+   "attention_count": 10,
+   "cooccurrences": [
+    {
+     "count": 6,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "具身智能"
+    },
+    {
+     "count": 4,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "破拆机器人"
+    },
+    {
+     "count": 4,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "世界模型"
+    },
+    {
+     "count": 3,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "热失控"
+    },
+    {
+     "count": 3,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 3,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "VLA"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "AI Agent"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "JEPA"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "缓存命中"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "密钥扫描"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "模电"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "上下文窗口"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "事件驱动"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "推理强度"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "无头浏览器"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "形态计算"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "主动感知"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Agent Harness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "agent-wechat"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Agent技能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Agent框架"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AGENTS.md"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Bloodmotion"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "BSD猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Bunny"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Coding-WAM"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Cursor插件"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Dex5-S"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hypa"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lusor"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MAGI-2"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MoE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "push protection"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Swarm"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Vela"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "VLM"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "WAM"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "wet-pixels"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "WoRV-0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "π1"
+    }
+   ],
+   "domain": "具身智能/仿真",
+   "entry_ids": [
+    19,
+    20,
+    22,
+    26,
+    28,
+    30,
+    21,
+    23,
+    24,
+    25
+   ],
+   "explanation": "物理场景的虚拟镜像，用于预演与验证",
+   "id": 84,
+   "last_attention_at": "2026-12-31T04:00:00.000Z",
+   "name": "数字孪生",
+   "relations": []
+  },
+  {
    "attention_count": 1,
    "cooccurrences": [
     {
@@ -5260,230 +5998,52 @@
    "relations": []
   },
   {
-   "attention_count": 9,
+   "attention_count": 1,
    "cooccurrences": [
     {
-     "count": 6,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "具身智能"
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "数字孪生"
     },
     {
-     "count": 4,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "破拆机器人"
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Agent技能"
     },
     {
-     "count": 4,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "世界模型"
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Bloodmotion"
     },
     {
-     "count": 3,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "热失控"
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Cursor插件"
     },
     {
-     "count": 3,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "VLA"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "AI Agent"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "INTACT-Zero"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "JEPA"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
      "name": "MCP"
     },
     {
-     "count": 2,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "Rust"
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "wet-pixels"
     },
     {
      "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "缓存命中"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "密钥扫描"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "模电"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "上下文窗口"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "世界动作模型"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "事件驱动"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "推理强度"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "无头浏览器"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "形态计算"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "主动感知"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "Agent Harness"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "agent-wechat"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Agent框架"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "AGENTS.md"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "AlphaBrain 2.0"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "BSD猜想"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Bunny"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Coding-WAM"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Dex5-S"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Hugging Face"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Hypa"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Lean"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Lusor"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "MAGI-2"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "MoE"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "push protection"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "Swarm"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "SynapMem"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Vela"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "WAM"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "π1"
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "WoRV-0"
     }
    ],
-   "domain": "具身智能/数字孪生",
+   "domain": "具身智能/基础模型",
    "entry_ids": [
-    19,
-    20,
-    22,
-    26,
-    28,
-    21,
-    23,
-    24,
-    25
+    30
    ],
-   "explanation": "物理实体的虚拟镜像，用于仿真预演与验证",
-   "id": 84,
-   "last_attention_at": "2026-12-30T04:00:00.000Z",
-   "name": "数字孪生",
+   "explanation": "视觉语言模型",
+   "id": 137,
+   "last_attention_at": "2026-12-31T04:00:00.000Z",
+   "name": "VLM",
    "relations": []
   },
   {
@@ -9556,6 +10116,153 @@
    "cooccurrences": [
     {
      "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Agent技能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Cursor插件"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "VLM"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "wet-pixels"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "WoRV-0"
+    }
+   ],
+   "domain": "工具/开源",
+   "entry_ids": [
+    30
+   ],
+   "explanation": "不用浏览器把 HTML 动画渲成视频的开源引擎",
+   "id": 132,
+   "last_attention_at": "2026-12-31T04:00:00.000Z",
+   "name": "Bloodmotion",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Agent技能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Bloodmotion"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Cursor插件"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "VLM"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "WoRV-0"
+    }
+   ],
+   "domain": "工具/开源",
+   "entry_ids": [
+    30
+   ],
+   "explanation": "像素画 Agent 技能与 Python 工具包",
+   "id": 133,
+   "last_attention_at": "2026-12-31T04:00:00.000Z",
+   "name": "wet-pixels",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Agent技能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Bloodmotion"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "VLM"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "wet-pixels"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "WoRV-0"
+    }
+   ],
+   "domain": "工具/编码Agent",
+   "entry_ids": [
+    30
+   ],
+   "explanation": "Cursor 官方插件规范，打包 rules/skills/hooks/MCP",
+   "id": 135,
+   "last_attention_at": "2026-12-31T04:00:00.000Z",
+   "name": "Cursor插件",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
      "last_seen_at": "2026-12-29T04:00:00.000Z",
      "name": "缓存命中"
     },
@@ -10616,336 +11323,6 @@
    "id": 98,
    "last_attention_at": "2026-12-29T04:00:00.000Z",
    "name": "热失控",
-   "relations": []
-  },
-  {
-   "attention_count": 7,
-   "cooccurrences": [
-    {
-     "count": 6,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "INTACT-Zero"
-    },
-    {
-     "count": 3,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "MoE"
-    },
-    {
-     "count": 3,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "Rust"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "世界动作模型"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "世界模型"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "数字孪生"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "AI Agent"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Hugging Face"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "KV缓存"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "MAGI-2"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "VLA"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-27T04:00:00.000Z",
-     "name": "本地推理"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "端到端加密"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "多Agent"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "后量子密码"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "机器人基座模型"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "具身智能"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-27T04:00:00.000Z",
-     "name": "开源大模型"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "可验证奖励强化学习"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "码班"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "密码分析"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "全双工"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "上下文窗口"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "视频监督"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "无头浏览器"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-27T04:00:00.000Z",
-     "name": "循环架构"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "ABot-Sim 0"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "Agent Harness"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Agent-Reach"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "agent-wechat"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-27T04:00:00.000Z",
-     "name": "Agent安全"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "AGENTS.md"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "AlphaBrain 2.0"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "Anthropic"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Coding-WAM"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Computer Use"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Cookie"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Duo"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Engram"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Git worktree"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "GPUI"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Harness"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "itsy"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "LastKV"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Lusor"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "NVMe"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "pi"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "Qwen-Audio-4"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "Qwen-Image-3.5"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "RAG"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "Real2Sim2Real"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "RelayRouter"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Roll-JEPA"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "SFTP"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "SSH Tool"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "Swarm"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "SynapMem"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Token"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "UI-TARS"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "UIA"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Vela"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "WAM"
-    }
-   ],
-   "domain": "智能体/协议",
-   "entry_ids": [
-    3,
-    4,
-    8,
-    18,
-    28,
-    29,
-    26
-   ],
-   "explanation": "Model Context Protocol，智能体调用外部工具的协议",
-   "id": 19,
-   "last_attention_at": "2026-12-31T04:00:00.000Z",
-   "name": "MCP",
    "relations": []
   },
   {
