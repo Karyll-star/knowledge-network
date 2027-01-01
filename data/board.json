@@ -1,6 +1,27 @@
 {
  "entries": [
   {
+   "created_at": "2027-01-01T12:01:26.528Z",
+   "date": "2027-01-01",
+   "detail_md": "---\ntitle: 增量落地晚报 2027-01-01\ndate: 2027-01-01\ntags: [晚报, 增量落地]\n---\n\n> [!note] 推送状态\n> 微信推送失败（Remote end closed connection without response），按规矩不重试，本期贴主聊天。[[JEPA]] 与具身智能板块：早报后无实质增量（INTACT-Zero 论文/代码/权重/成功率/第三方复现均无新进展），整板块静默省略。\n\n## 1. Gale：C++ 本地 AI 网关（L站今日帖）\n\n- **发生了什么**：[[Gale]] v0.9.5，C++ 写的本地 [[AI 网关]]，OpenAI/Claude/Gemini/Responses 协议自动转换、请求失败自动切中转站、多模型映射成一个；原生桌面端不用 Electron，另有命令行版，Linux/Windows/macOS。作者实测无头 CLI 空载约 8.9MB、桌面托盘 PSS 45.4MiB、完整包 18.3MB。\n- **怎么用**：中转站多、每个工具都要重配时，把工具都指向它一处配。\n- **坑**：只管模型路由，不管账号池/skill/MCP（作者自述定位）；新项目，先在非主力机试，别把主力链路直接迁过去。\n- 来源：https://linux.do/t/topic/3465010\n\n## 2. MinerU 4.5.8 实测（深读）\n\n- **发生了什么**：[[MinerU]] 4.5.8 于 12月30日晚发布，今日 GitHub 趋势第 4。把 PDF/Office/扫描件转成 [[Markdown]]/JSON，保留标题、表、公式结构；4.5 起 Office 文档不用先转 PDF。质量分 Flash/Basic/Standard/Advanced 四档。\n- **实测数据**（今日第三方实测，7 种自制文档）：12 页文本 PDF 转 3.864 秒、表结构完整；Word/Excel/PPT/HTML/CSV/LaTeX 均成功。README 自报 Standard 在 OmniDocBench 1.6 得 95.71、Basic 93.07，未独立复现。\n- **坑**：Flash 档会把小标题和正文并成一段；Word 批注与作者、PPT 演讲者备注和隐藏页默认进导出，分享前要查；文档库命令默认只转前 10 页，全本加 `--pages all`；遥测默认开，本地跑先 `mineru telemetry disable`，别加 `--remote`；许可为 Apache 2.0 加附加条件，个人用负担小，对外服务要看条款；旧版 3.x 命令与配置不兼容。\n- **怎么用**：毕设文献 PDF 先 `mineru-kit parse 文件.pdf -o 文件.md --tier flash` 本地转再喂模型，复杂双栏论文升 Standard 并对照原稿；转换结果记下日期与版本。\n- 来源：https://blog.123qwe.co.kr/mineru-ai-document-parsing-markdown-deep-dive-2027-01/\n\n## 3. HY-MT1.5 翻译模型权重开源\n\n- **发生了什么**：[[HY-MT1.5]] 1.8B 与 7B 权重今日上 Hugging Face，另有 FP8/Int4 [[量化]]版；33 种语言互译，支持术语干预、上下文翻译、格式保留；1.8B 量化后可在端侧实时跑。用 transformers v4.56.0 加载，top_k 20、top_p 0.6。\n- **怎么用**：文献翻译先拿它做一版带术语表的初译对照，再人工定稿。\n- **坑**：原源未注明许可条款，商用前先核；「1.8B 接近 7B」是发布方说法，无独立实测。\n- 来源：https://www.aimple.io/ai-brief/2027-01-01-hy-mt1-5-1-8b-on-device-capable-33-language-translation-model-released-706\n\n## 4. WorkBuddy 国内版每日免费额度（羊毛限免）\n\n- **发生了什么**：12月31日–1月14日每日赠免费额度，覆盖 Hy4.1 flash、DeepSeek-V4.1-Flash、GLM-5.3-Flash 三款（L站今日帖）。\n- **坑**：额度数字全是楼友估算且口径不一（单号约 30M/天、DS 约 50M、104M 提示限额），以自己账号显示为准；反代会掉登录、查得更严，只在客户端里正常用、别反代接主力。\n- 来源：https://linux.do/t/topic/3464375\n\n## 5. Qwen Code 0.36.0：只读命令批准收紧\n\n- **发生了什么**：[[Qwen Code]] 0.36.0 今日发布：只读 shell 命令若用了不认识的选项、或读工作区外路径，要先批准；一次性运行默认进 Ask Permissions；托管会话加推理强度控制。\n- **坑**：发布说明称无已知破坏性变更，但默认批准变化最容易让无人值守自动化卡在等批准——脚本里调用要预设批准模式。\n- 来源：https://agentradar.cc/launch/qwen-code-0-36-0\n",
+   "id": 32,
+   "source_url": null,
+   "summary": "Gale 本地 AI 网关、MinerU 4.5.8 实测、HY-MT1.5 翻译模型、WorkBuddy 免费额度、Qwen Code 0.36.0 批准收紧。微信推送失败，本期贴主聊天。JEPA/INTACT-Zero 无实质增量，按规矩静默省略。",
+   "terms": [
+    "Gale",
+    "AI 网关",
+    "MinerU",
+    "Markdown",
+    "HY-MT1.5",
+    "量化",
+    "Qwen Code",
+    "JEPA"
+   ],
+   "title": "增量落地晚报 2027-01-01",
+   "type": "news",
+   "updated_at": "2027-01-01T12:01:26.528Z"
+  },
+  {
    "created_at": "2027-01-01T00:59:32.243Z",
    "date": "2027-01-01",
    "detail_md": "# AI全面版早报 2027-01-01\n\n## 1. Grok 5 开 beta（模型/产品）\nSpaceX Super Intelligence 2026-12-31 发布 [[Grok 5]] beta，主打编程/工程/知识工作，开放给 Ultra 订阅与受邀申请者，可在 Grok Build/Grok Bot 使用。厂商自报 [[CodeBench]] 4.1 得 67.5%（GPT-6.3 Astra 67.7%、Claude Opus 5.6 63.9%、Gemini 4 Neon 65.4%），Artificial Analysis 指数 60（Opus 5.6 为 65）。API 定价 $2/$6 每百万输入/输出 token，beta 期半价。架构为 1.8T 参数 looped transformer、100T token 训练。\n> [!warning] 避坑\n> 分数全是厂商自报，CodeBench 是自家（Cursor 系）基准；无公开上线日，独立实测未出。成本宣传有口径混用：67.5% 对应最长思考档，单任务成本高于宣传的 $4.27。\n链接：https://radixical.com/grok-5-beta-launch\n\n## 2. River-1-Base 开源权重（模型/开源）\nRiver AI 2026-12-31 发布 [[River-1-Base]]：2.66T 总参 [[MoE]]、每 token 激活 52.8B（50.4 倍稀疏，62 层每层 1536 专家激活 16 个），原生 1M 上下文，完整权重上 [[Hugging Face]]，许可要求衍生模型名带 River。15.42T token、2304 张 GB300、约 138 万 GPU 小时训练。\n> [!warning] 避坑\n> 纯 base 模型非聊天助手；权重 4.96TiB 需机架级集群；基准自报，部分对比对象为私有 checkpoint；自定义许可非 OSI 标准。\n链接：https://river.ai/river-1-base\n\n## 3. MiniCPM-o 5.5 全双工开源（模型/开源）\nOpenBMB 2026-12-29 开源 [[MiniCPM-o 5.5]] 权重（Apache-2.0）：35B-A3B [[全模态]] [[全双工]] 模型，[[OmniAgent-Flow]] 把实时音视频感知、语音输出、推理、工具调用交错在同一时间线，可中途打断改意图。2026-12-31 [[vLLM-Omni]] v0.36.0 增加其实验性全双工配置。\n> [!warning] 避坑\n> 分数官方自报无独立复现；BF16 约 72GB，端侧实时靠 LES 2.0 量化调度；流式工具调用绝对成功率仍有限，先只读工具原型、加权限确认。\n链接：https://www.themodelatlas.com/blog/minicpm-o-5-5-explained/\n\n## 4. Hugging Face ARD 1.0 + Banyan（工具/开源）\n[[Hugging Face]] 发布 [[Agentic Resource Discovery]] 1.0 与 [[Open Knowledge Format]]，[[Banyan]] 发现服务索引 12.5 万+公开变量（SEC、世界银行、Eurostat、美国人口普查等），Agent 运行时发现工具/技能/数据，MCP 端点免 key：https://huggingface-banyan-search.hf.space/mcp 。HF 自测 18 道多步公开数据题：平均耗时 -65%、token -56%。\n> [!warning] 避坑\n> Banyan 只给数据说明书，数字仍回源站取；覆盖仅公开统计一角；效果数字为 HF 自测。\n链接：https://fosswire.org/news/agentic-resource-discovery-10-and-banyan-give-ai-agents-a-st\n\n## 5. Anthropic 安全优先、预训练推迟（安全/产业）\n[[Anthropic]] CEO Amodei 2026-12-30 表示躲过与 Gemini 代码被窃同期的一次攻击有运气成分，2027 安全为头号优先；下一代前沿模型预训练从 2026-11 推迟到 2027-01（至少六周），100+人转岗安全/对齐，自查修复 1.8 万+问题，敏感模型改用高限制集群。\n> [!warning] 避坑\n> 厂商自述，攻击细节未公开；实际影响是新模型节奏可能变慢。\n链接：https://aiincontext.com/articles/anthropic-delays-frontier-model-pretraining-for-security\n\n## 6. 蚂蚁灵波 60 亿元 A 轮（产业/具身）\n蚂蚁灵波 2026-12-29 宣布完成 60 亿元 A 轮，20 余家产业与财务机构参投，资金投 [[具身智能]] 原生基础模型（[[LingBot]] 系列，跨构型复用的机器人通用大脑）与商业化。经济日报 2026-12-31 报道。\n> [!warning] 避坑\n> 投后估值、营收、交付量未披露，融资额不等于实力；CEO 自述范式未收敛、产业早期。\n链接：http://www.ce.cn/xwzx/gnsz/gdxw/202612/t20261231_3348873.shtml\n\n## 7. L站实测：三端终端（工具）\nLINUX DO 2026-12-31 帖：一款 Rust+GPUI 三端终端支持高清看图、LaTeX 原生排版、重复日志一键折叠、分屏/持久化/通知/命令补齐，楼里反馈内存占用低。\n> [!warning] 避坑\n> 作者自述介绍含 AI 生成内容，v2.7.3 快速迭代中，先非主力机试。\n链接：https://linux.do/t/topic/3462292\n\n## JEPA与具身智能：字节 SeedWorld 1.0 Preview\n字节 Seed 团队 [[SeedWorld]] 1.0 Preview 为 [[可编程世界模型]]：空间布局、物体运动、相机视角、事件逻辑分别显式可控，原生生成声音，支持键鼠+自然语言交互；被改作机器人交互仿真器，称仿真内 RL 训练的 [[VLA]] 策略真机成功率随训练算力 1×→64× 上升。现仅受邀企业伙伴+候补名单。\n> [!note] 对毕设的点\n> 显式状态控制+生成渲染的接口形态，可借作数字孪生预演校验的参照：先把场景状态与事件逻辑结构化，再让生成模型补视觉。\n> [!warning] 避坑\n> 基准与机器人成功率全是字节自报；无公开 API/权重，外部无法复现。\n链接：https://innovationessence.com/bytedance-seedworld-a-world-model-you-program-not-prompt/\n",
@@ -1579,6 +1600,202 @@
    "cooccurrences": [
     {
      "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "量化"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "AI 网关"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "Gale"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "HY-MT1.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "Markdown"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "Qwen Code"
+    }
+   ],
+   "domain": "AI工具/文档解析",
+   "entry_ids": [
+    32
+   ],
+   "explanation": "把 PDF/Office/扫描件转成 Markdown/JSON 的开源文档解析工具",
+   "id": 150,
+   "last_attention_at": "2027-01-01T04:00:00.000Z",
+   "name": "MinerU",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "量化"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "AI 网关"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "Gale"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "HY-MT1.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "MinerU"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "Qwen Code"
+    }
+   ],
+   "domain": "AI工具/文档解析",
+   "entry_ids": [
+    32
+   ],
+   "explanation": "轻量标记格式，常作喂给 AI 的文档中间格式",
+   "id": 151,
+   "last_attention_at": "2027-01-01T04:00:00.000Z",
+   "name": "Markdown",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "量化"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "AI 网关"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "HY-MT1.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "Markdown"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "MinerU"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "Qwen Code"
+    }
+   ],
+   "domain": "AI工具/本地网关",
+   "entry_ids": [
+    32
+   ],
+   "explanation": "C++ 本地 AI 网关，多协议转换与中转站故障自动切换",
+   "id": 148,
+   "last_attention_at": "2027-01-01T04:00:00.000Z",
+   "name": "Gale",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "量化"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "Gale"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "HY-MT1.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "Markdown"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "MinerU"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "Qwen Code"
+    }
+   ],
+   "domain": "AI工具/本地网关",
+   "entry_ids": [
+    32
+   ],
+   "explanation": "在本地统一转发、转换协议并路由多个模型供应商的中间层",
+   "id": 149,
+   "last_attention_at": "2027-01-01T04:00:00.000Z",
+   "name": "AI 网关",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "端到端加密"
     },
@@ -1884,6 +2101,55 @@
    "id": 81,
    "last_attention_at": "2026-12-28T04:00:00.000Z",
    "name": "itsy",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "量化"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "AI 网关"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "Gale"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "HY-MT1.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "Markdown"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "MinerU"
+    }
+   ],
+   "domain": "AI工具/编程Agent",
+   "entry_ids": [
+    32
+   ],
+   "explanation": "阿里开源终端编程 Agent，0.36.0 收紧只读命令批准",
+   "id": 153,
+   "last_attention_at": "2027-01-01T04:00:00.000Z",
+   "name": "Qwen Code",
    "relations": []
   },
   {
@@ -2931,167 +3197,6 @@
    "last_attention_at": "2026-12-28T04:00:00.000Z",
    "name": "视频监督",
    "relations": []
-  },
-  {
-   "attention_count": 6,
-   "cooccurrences": [
-    {
-     "count": 5,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "具身智能"
-    },
-    {
-     "count": 5,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "VLA"
-    },
-    {
-     "count": 4,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "世界模型"
-    },
-    {
-     "count": 4,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "主动感知"
-    },
-    {
-     "count": 3,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "π1"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "可编程感官"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "数字孪生"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "INTACT-Zero"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "WAM"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "超表面"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "单像素成像"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "动作原生预训练"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "硅基感官"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "鬼成像"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-27T04:00:00.000Z",
-     "name": "机器人基础模型"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "计算成像"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "模电"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "破拆机器人"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "视频监督"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "形态计算"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "压缩感知"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "知识网络白板"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "RUA"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-27T04:00:00.000Z",
-     "name": "V-JEPA"
-    }
-   ],
-   "domain": "世界模型/JEPA",
-   "entry_ids": [
-    2,
-    6,
-    7,
-    12,
-    1,
-    19,
-    21
-   ],
-   "explanation": "在表征空间里预测世界下一刻的样子，而不是逐像素生成画面。",
-   "id": 9,
-   "last_attention_at": "2026-12-28T04:00:00.000Z",
-   "name": "JEPA",
-   "relations": [
-    {
-     "from": "主动感知",
-     "label": "预测决定看哪里",
-     "to": "JEPA"
-    },
-    {
-     "from": "V-JEPA",
-     "label": "视频版",
-     "to": "JEPA"
-    },
-    {
-     "from": "JEPA",
-     "label": "一条路线",
-     "to": "世界模型"
-    },
-    {
-     "from": "INTACT-Zero",
-     "label": "重点跟踪",
-     "to": "JEPA"
-    }
-   ]
   },
   {
    "attention_count": 1,
@@ -4683,6 +4788,203 @@
    "last_attention_at": "2026-12-29T04:00:00.000Z",
    "name": "Coding-WAM",
    "relations": []
+  },
+  {
+   "attention_count": 7,
+   "cooccurrences": [
+    {
+     "count": 5,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "具身智能"
+    },
+    {
+     "count": 5,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "VLA"
+    },
+    {
+     "count": 4,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "世界模型"
+    },
+    {
+     "count": 4,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "主动感知"
+    },
+    {
+     "count": 3,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "π1"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "可编程感官"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "WAM"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "超表面"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "单像素成像"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "动作原生预训练"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "硅基感官"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "鬼成像"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-27T04:00:00.000Z",
+     "name": "机器人基础模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "计算成像"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "量化"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "模电"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "破拆机器人"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "视频监督"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "形态计算"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "压缩感知"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "知识网络白板"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "AI 网关"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "Gale"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "HY-MT1.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "Markdown"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "MinerU"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "Qwen Code"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RUA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-27T04:00:00.000Z",
+     "name": "V-JEPA"
+    }
+   ],
+   "domain": "具身智能/世界模型",
+   "entry_ids": [
+    2,
+    6,
+    7,
+    12,
+    32,
+    1,
+    19,
+    21
+   ],
+   "explanation": "联合嵌入预测架构，在潜空间预测未来表征",
+   "id": 9,
+   "last_attention_at": "2027-01-01T04:00:00.000Z",
+   "name": "JEPA",
+   "relations": [
+    {
+     "from": "主动感知",
+     "label": "预测决定看哪里",
+     "to": "JEPA"
+    },
+    {
+     "from": "V-JEPA",
+     "label": "视频版",
+     "to": "JEPA"
+    },
+    {
+     "from": "JEPA",
+     "label": "一条路线",
+     "to": "世界模型"
+    },
+    {
+     "from": "INTACT-Zero",
+     "label": "重点跟踪",
+     "to": "JEPA"
+    }
+   ]
   },
   {
    "attention_count": 8,
@@ -9692,45 +9994,6 @@
     {
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "BF16"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "FP16"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "FP8"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "INT4"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "INT8"
-    }
-   ],
-   "domain": "大模型/推理",
-   "entry_ids": [
-    10
-   ],
-   "explanation": "把模型参数从高精度（如FP16）压到低精度（如INT4）以省显存和带宽，代价是精度损失。",
-   "id": 45,
-   "last_attention_at": "2026-12-28T04:00:00.000Z",
-   "name": "量化",
-   "relations": []
-  },
-  {
-   "attention_count": 1,
-   "cooccurrences": [
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "量化"
     },
     {
@@ -10002,6 +10265,81 @@
    "id": 128,
    "last_attention_at": "2026-12-31T04:00:00.000Z",
    "name": "LastKV",
+   "relations": []
+  },
+  {
+   "attention_count": 2,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "AI 网关"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "BF16"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "FP16"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "FP8"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "Gale"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "HY-MT1.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "INT4"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "INT8"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "Markdown"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "MinerU"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "Qwen Code"
+    }
+   ],
+   "domain": "大模型/推理优化",
+   "entry_ids": [
+    10,
+    32
+   ],
+   "explanation": "降低权重数值精度以减小体积、加速推理，如 FP8/Int4",
+   "id": 45,
+   "last_attention_at": "2027-01-01T04:00:00.000Z",
+   "name": "量化",
    "relations": []
   },
   {
@@ -10696,6 +11034,55 @@
    "id": 58,
    "last_attention_at": "2026-12-28T04:00:00.000Z",
    "name": "扩散模型",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "量化"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "AI 网关"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "Gale"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "Markdown"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "MinerU"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "Qwen Code"
+    }
+   ],
+   "domain": "大模型/翻译模型",
+   "entry_ids": [
+    32
+   ],
+   "explanation": "1.8B/7B 开源权重翻译模型，33 语言、术语干预、格式保留",
+   "id": 152,
+   "last_attention_at": "2027-01-01T04:00:00.000Z",
+   "name": "HY-MT1.5",
    "relations": []
   },
   {
