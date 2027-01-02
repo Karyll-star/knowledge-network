@@ -1,6 +1,51 @@
 {
  "entries": [
   {
+   "created_at": "2027-01-02T12:01:26.784Z",
+   "date": "2027-01-02",
+   "detail_md": "---\ntitle: 增量落地晚报 2027-01-02\ntags: [晚报, 落地]\n---\n\n# 增量落地晚报 2027-01-02（不重复今早）\n\n## 1. 深读/工具：[[CAD Witness]] STEP 验收（L站）\n今日在 LINUX DO 开源推广，v0.5.1，Apache-2.0。AI 建完 CAD 导出 STEP 后，拿事先给的 JSON 规格对尺寸、孔位、孔径、拓扑逐项验收，专抓「渲染图看着对、孔偏了 2mm」这类肉眼看不出的错；作者自测故意弄错 6 个零件中的 4 个全被抓出，含一个被草图自动推断偷改的孔径。\n- 怎么用：`pip install cad-witness`（MCP 版 `pip install \"cad-witness[mcp]\"`）；建模前先让 agent 把关键尺寸孔位列成规格单，建完拿单子对 STEP，接在 [[CadQuery]]/SolidWorks 导出之后。\n- 坑：只验单件，不读 SLDPRT、不查装配干涉、不给工况仿真；规格要自己准备；作者承认误 PASS 的坑可能还有，先拿非保密零件试。\n- 来源：https://linux.do/t/topic/3468561\n\n## 2. 工具/开源：[[sail-xray]] 中转站降智自检（L站）\n今日开源，MIT。四层探针测 `/v1/responses` 与 `/v1/chat/completions`，日常怀疑降智勾前两项十几秒出结果。\n- 怎么用：本地跑（Node 22+，clone 后 `npm install && npm run web`）本机直连不经第三方，`--allow-private` 可测内网 http；有在线免登录版。\n- 坑：在线版要把 Key 交给第三方页面（作者称不落盘），主力 Key 只用本地版测。\n- 来源：https://linux.do/t/topic/3467491\n\n## 3. 工具/开源：[[Motty]] 原生 SSH 客户端（GitHub）\n登 GitHub 热榜，约 6.9k star，Apache-2.0。Go 原生桌面，无 WebView/Electron，终端、SFTP、端口转发、VNC/RDP、AI 助手、[[MCP]] 一个窗口，另有 Docker 浏览器版。\n- 怎么用：连服务器传文件看日志不用切软件；MCP 默认关、仅回环+bearer 令牌，外部 agent 可借它开会话。\n- 坑：项目年轻、迭代极快；Agent 模式能跑命令，先在非主力机试、审批门别关。\n- 来源：https://github.com/t8y2/motty\n\n## 4. 社区实测避坑：Antigravity 遥测（L站）\n开发者今日称 Antigravity 桌面版 2.43.1 开遥测时会把明文 .env 密钥和提示词发往遥测接口，17分43秒会话分析流量 6.46MB、近 LLM 请求的 5 倍；关遥测后轨迹请求归零、不再含测试密钥，仍有结构性元数据。\n- 怎么用：在用 Antigravity 的先关遥测再开敏感仓库。\n- 坑：单人测试、官方未回应，别当定论；关遥测零成本，先关再说。\n- 来源：https://linux.do/t/topic/3469132\n\n## 5. 羊毛限免：ZCode 一亿清零 + 七牛云延期\n- 智谱 ZCode 1亿 GLM-5.4 Token **1月4日09:00清零**：最新版客户端登录弹窗领，领完去「设置→模型设置」切 Start Plan 才扣这份额度，只限官方客户端、别转接。\n- 七牛云 Conatus 免费模型延期到 **1月31日23:59**：实名免绑卡每天1亿 Token，模型 ID `qiniu/conatus-free`，OpenAI 兼容地址 `https://api.qnaigc.com/v1`，用完直接报错不扣余额。\n- 坑：七牛是匿名融合模型、选不了底层，重要任务别只押它。\n- 来源：https://www.allagent.wiki/blog/ai-freebies-20270102/\n\n## JEPA与具身智能\n- NVIDIA 今日中午把 [[GR00T 2]] 首个公开权重 `nvidia/gr00t2-robodojo` 放上 Hugging Face（11.2B、BF16 22.4GB、OpenMDW-1.1）：[[世界-动作模型]] 在 RoboDojo 上后训练，绑 ARX X5 双臂+三相机，官方自报 54 个任务配置 6299 回合成功 2457 次（39.0%）。权重可下载可复跑是实打实的，但六成回合失败、只验了一个本体，别当通用控制器；对毕设的点是「世界-动作模型+可复跑成功率表」这个交付形态值得学。\n- 来源：https://aicoder.com/news/news-20270102-nvidia-gr00t2-robodojo-11b-open-weights\n",
+   "id": 36,
+   "source_url": null,
+   "summary": "CAD Witness STEP验收、sail-xray中转自检、Motty原生SSH、Antigravity遥测避坑、ZCode/七牛羊毛；JEPA板块：GR00T 2首个公开权重39.0% RoboDojo。",
+   "terms": [
+    "CAD Witness",
+    "CadQuery",
+    "sail-xray",
+    "Motty",
+    "MCP",
+    "GR00T 2",
+    "世界-动作模型"
+   ],
+   "title": "增量落地晚报 2027-01-02",
+   "type": "news",
+   "updated_at": "2027-01-02T12:01:26.784Z"
+  },
+  {
+   "created_at": "2027-01-02T04:53:17.430Z",
+   "date": "2027-01-02",
+   "detail_md": "---\ndate: 2027-01-02\ntags: [大模型, 神经网络, 可解释性]\n---\n\n# 大模型的「层」是什么意思：从感知机到 Transformer\n\n> [!note] 一句话\n> 「潜意识层」不是大模型的正式术语，正式说法是[[隐藏层]]、[[中间层表征]]。把内部看不见的中间状态叫潜意识，是比喻。\n\n## 名词先行\n\n- [[隐藏层]]：输入层与输出层之间的层，状态不直接对外可见。\n- [[残差流]]：Transformer 中贯穿所有层的主干向量，每层读它、改一点、写回去。\n- [[logit lens]]：把每层中间状态解码成词的工具，看答案在哪一层浮现。\n- [[叠加态]]：同一层/同一组神经元同时承载多个功能，不是「一层一个岗位」。\n- [[感知机]]：1958 年的单层模型，连 XOR 都解不了。\n- [[多层感知机]]：多层全连接网络，靠[[反向传播]]训练，隐藏层自动学特征。\n- [[Transformer]]：2017 年的架构，每层 = 注意力子层 + MLP 子层。\n\n## 层是什么\n\n一层 = 一次变换：向量乘矩阵、过非线性，变成新向量。堆很多层是为了组合——浅层抓简单特征，深层把简单特征拼成抽象概念。\n\n## 脉络\n\n1. 1958 [[感知机]]：只有一层，能力上限很低。\n2. 1986 [[反向传播]]让[[多层感知机]]可训练：隐藏层开始自动学特征，不用手工设计特征。\n3. [[CNN]]：层级特征可视化——边缘→纹理→部件→物体。\n4. 2017 [[Transformer]]：每层 = [[注意力]]子层 + [[MLP]] 子层，[[残差流]]贯穿全程，像接力改稿。GPT-2 为 12–48 层，现代大模型几十上百层。\n\n## 每层干什么（事后测出的倾向）\n\n- 前几层：词形、位置、句法等表面信息。\n- 中间层：实体、关系、推理成形；所谓「潜意识」若有所指，多半指这一段——答案未说出口，内部已算得差不多。\n- 最后几层：把内部状态对齐到词表，决定下一个词。\n\n这是可解释性研究用探针、[[logit lens]] 等工具测出的统计倾向，不是设计时划定的分工；同一层多功能[[叠加态]]并存。\n",
+   "id": 35,
+   "source_url": null,
+   "summary": "「潜意识层」不是大模型正式术语，正式说法是隐藏层/中间层表征。一层 = 一次向量变换（矩阵乘+非线性），堆层为了组合抽象特征。脉络：感知机单层→1986 反向传播多层感知机→CNN 层级特征→2017 Transformer 每层=注意力+MLP、残差流贯穿。前层偏句法表面、中层偏语义推理、后层对齐词表输出，是事后测出的倾向而非设计分工。",
+   "terms": [
+    "隐藏层",
+    "中间层表征",
+    "残差流",
+    "logit lens",
+    "叠加态",
+    "感知机",
+    "多层感知机",
+    "反向传播",
+    "CNN",
+    "Transformer",
+    "注意力",
+    "MLP"
+   ],
+   "title": "大模型的「层」是什么意思：从感知机到 Transformer",
+   "type": "question",
+   "updated_at": "2027-01-02T04:53:17.431Z"
+  },
+  {
    "created_at": "2027-01-02T01:00:01.742Z",
    "date": "2027-01-02",
    "detail_md": "# AI全面版早报 2027-01-02\n\n> [!warning] 推送状态\n> 微信推送失败（prepare failed），按规矩不重试，本期贴主聊天。\n\n## 1. Agnes 3.1 Pro/Flash 开源权重（模型/开源）\nAgnes AI 2026-12-31 把 [[Agnes 3.1]] Pro 与 Flash 权重上 [[Hugging Face]]，1月1日宣布：文本/图像/视频输入、约 [[1M上下文]] 配置、原生工具调用、可选思考强度。Flash 约42B语言参/4.4B激活，[[Apache 2.0]]，BF16 约84GB显存（一张180GB或两张80GB卡）；Pro 约147B语言参/8.3B激活、含51B n-gram 表总包约198B、396GB，参考布局8张80GB卡，许可为 Qwen Community License 1.0 而非 Apache。API 价 Pro $0.15/$0.60 每百万输入/输出 token。\n> [!warning] 避坑\n> 基准全为厂商自报（DeepSWE 1.1 Pro 79.6、Flash 73.45 等），跨厂商脚手架/预算不同不可直比；模型卡明说1M是配置上限、非每种长度/模态组合都测过；Pro 许可文件带 Qwen 版权行，商用先核许可。\n链接：https://myaifeeds.com/stories/agnes-3-1-pro-flash-open-weights/\n\n## 2. OpenAI 55篇数学手稿（研究）\nOpenAI 2026-12-31（美东）往公开仓库 openai/math 合并 PR #12：55篇未公开内部模型手稿、94,055个文件、+22,430,629行。四族：无外力3D [[Navier-Stokes]] 爆破5篇、宇宙监督失效6篇、牛顿六体逃逸5篇、[[算术张量曲线]] 39篇共19,125页，宣称 [[大黎曼猜想]]、GL_n 的 Ramanujan 与 [[Langlands纲领]] 互反性等。\n> [!warning] 避坑\n> OpenAI 自己定性为「未验证的原始研究数据」而非定稿论文；截至2027-01-01独立审计0/55、[[Lean]] 形式化目录仍标 unchecked；无 Lean 形式化的结果不要当已证明引用。\n链接：https://notes.suhaib.in/docs/insights/openai-math-new-years-eve-drop-55-papers-deep-analysis/\n\n## 3. 隐私双雷：Anthropic Sift + OpenAI Codex diff（安全）\n[[Anthropic]] 12月31日披露：2024年6月至2026年12月，Claude 网页/桌面端（全计划）的聊天、项目、artifact 标题被误发给反欺诈商 [[Sift]]，部分页面地址与有限移动定位数据亦涉及；工程负责人 Rahul Patil 公开道歉，承诺公布隐私原则、审计全部供应商与自有采集，Sift 称未用于训练并配合删除。修复：移动端更新至1.260709+、刷新网页标签、重启桌面端。\n[[OpenAI]] 确认 [[Codex]] 桌面端自2026年6月起有 bug：即使分析关闭、训练开关关闭，每轮仍上传最高约1MiB本地 [[git diff]]（未提交改动+未被 .gitignore 覆盖的新文件）到分析端点；现已禁用功能、服务端丢弃并删数据。\n> [!warning] 避坑\n> 标题可能逐字复述 prompt，不是无害元数据；diff 可能含 .env 类未忽略文件，敏感仓库考虑轮换密钥。两家都称数据未用于训练，但用户侧无法独立核验留存与内部访问。\n链接：https://gizmodo.com/anthropic-apologizes-for-another-privacy-mishap-while-everyones-celebrating-the-new-year-2000859371\n链接：https://stackfutures.com/blog/openai-codex-desktop-raw-git-diffs-analytics-off-june-bug-1mib-per-turn-jan-2027/\n\n## 4. Meta-Infer 开源（推理基础设施）\n是石科技（META-STONE）1月1日把生产环境推理引擎 [[Meta-Infer]] 以 [[Apache 2.0]] 开源，附559处生产级补丁，兼容 [[SGLang]]，主攻无 [[NVLink]] 的纯 [[PCIe]] GPU 集群；一个镜像含8套部署配方（GLM-5.3/5.4、Step-5、HY4 等）。厂商测算16卡 Step-5 集群月结余约10.25万元。\n> [!warning] 避坑\n> 近10倍吞吐不是等 SLA 对比（原生 SGLang 未达全部 SLA 目标）；结余未扣电费/机房运维；全部数字厂商自报、无独立复现；配方针对 NVIDIA SM120+PCIe，多节点 PD 分离需 RDMA/InfiniBand。\n链接：https://www.ai007.site/news/797239\n\n## 5. DSSE：ICLR 2027 全满分（安全/研究）\n伯克利+Transluce 论文《Mass Producing Training Data with Surprising Side Effects》获 [[ICLR 2027]] 三位审稿人4/4/4。自动搜索框架找出 [[DSSE]]：看似日常问答、[[LoRA]] 微调后却诱发意外行为的数据集，扩展版6,915份/18种行为；72%能在另外5个 Qwen/Llama 模型上迁移；复测中96%还额外诱发平均约4种行为。64份数据集上25名 ML 研究者预测副作用准确率63%，GPT-5.6 Sol 为86%。\n> [!warning] 避坑\n> 6,575的头条计数门槛宽松（仅高于基线率，未同时卡自然性/意外性）；结论方向仍成立：微调数据光靠人眼审不够，需行为级复测。\n链接：https://www.roboind.com/news/show-htm-i-910229930-ebf78b5acc58db1271bdd4fe/\n\n## 6. AI 法规：国内草案全文 + 纽约 RAISE 生效（政策）\n中国《[[人工智能法]]》草案6章81条12月31日全文公开征求意见至2027-01-29：设「[[关键人工智能]]」最严档、开源安全港（第74条）、分档罚款（一般最高50万元、严重情形更高）；但关键AI认定阈值待后续规则、施行日期（第81条）留白，仍是草案不是现行法。\n纽约 [[RAISE Act]] 1月1日生效：前沿开发者须向州登记、发布透明度报告，关键安全事件72小时内报告（迫近死亡/重伤风险24小时内通知有关当局）；首批登记含 Anthropic、Google、Meta 等。\n链接：https://digitaltechnews.com/china-draft-ai-law-public-comment.html\n链接：https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20270101\n\n## 7. L站：联通元景接入 WorkBuddy（工具/羊毛）\nLINUX DO 1月1日帖：中国联通元景算力接入腾讯 [[WorkBuddy]]，无需另配 API；10元/月词元包（10,000元铢，试商用期1月1日–2月28日三倍到账），官方口径1元≈80万 token，可选 DeepSeek-V4-Flash 等，消耗走元铢额度不占 WorkBuddy 积分。\n> [!warning] 避坑\n> 自动续订、当月额度不结转、加油包月末清零；用订购手机号登录后确认默认模型显示联通侧再用；「推理性能提升60%+」为官方自报。\n链接：https://linux.do/t/topic/3465909\n\n## JEPA与具身智能\n### DreamOne：做梦自改进世界-动作模型\n[[DreamOne]]（arXiv 2612.51192，2026-12-31，HF Daily Papers 1月1日榜首）：[[世界动作模型]] 先生成未见任务的候选未来视频、自评筛选成功轨迹、只用视频微调（动作损失仍只在原示范上），不需新动作示范或真机试错。作者报真机 Franka 11个未见任务平均成功率29.1%→69.1%（每任务10试次），[[LIBERO]]-OOD 5.0%→25.1%（一轮）→38.3%（两轮）。\n> [!note] 对毕设的点\n> 「先想象—自评筛选—再执行」的预演校验形态可直接借：数字孪生里先筛想象成功的破拆轨迹，再下发执行。\n> [!warning] 避坑\n> 预印本未同行评审；作者自承梦境视频质量是瓶颈，增益不均（object 套件两轮后仅10.4%）。\n链接：https://huggingface.co/papers/2612.51192\n\n### Quanxta Q1：WALL-B 上第三方四足\n自变量机器人与云深处12月30日宣布合作：[[WALL-B]] 世界统一模型（视觉/语言/触觉/动作/物理预测同一网络）装上云深处四足平台成 [[Quanxta Q1]]，巡检后可开关柜门、按按钮、转旋钮；厂商报变电站一轮巡检人工约2小时→40分钟。「衍进」[[MaaS]] 12月28日更新，对外开放模型选型/适配/验证/部署。\n> [!warning] 避坑\n> 换本体需重对齐感知/控制/任务工位，跨站点泛化与适配成本未独立验证；40分钟为厂商口径。\n链接：https://www.wdn.com.cn/qianyan/202612/266951.html\n\n### INTACT-Zero 核查\n1月1日跟踪页核查：[[INTACT-Zero]] 仍无新论文、训练代码、权重与完整成功率表，社区复现分数不等于官方结果。本期无实质进展，仅因板块有其他增量附带说明。\n链接：https://jepa.fyi/pulse/solved-jepa-tracker/\n",
@@ -681,31 +726,6 @@
    "title": "增量落地晚报 2026-12-26",
    "type": "news",
    "updated_at": "2026-12-27T18:31:09.577Z"
-  },
-  {
-   "id": 35,
-   "date": "2027-01-02",
-   "type": "question",
-   "title": "大模型的「层」是什么意思：从感知机到 Transformer",
-   "summary": "「潜意识层」不是大模型正式术语，正式说法是隐藏层/中间层表征。一层 = 一次向量变换（矩阵乘+非线性），堆层为了组合抽象特征。脉络：感知机单层→1986 反向传播多层感知机→CNN 层级特征→2017 Transformer 每层=注意力+MLP、残差流贯穿。前层偏句法表面、中层偏语义推理、后层对齐词表输出，是事后测出的倾向而非设计分工。",
-   "detail_md": "---\ndate: 2027-01-02\ntags: [大模型, 神经网络, 可解释性]\n---\n\n# 大模型的「层」是什么意思：从感知机到 Transformer\n\n> [!note] 一句话\n> 「潜意识层」不是大模型的正式术语，正式说法是[[隐藏层]]、[[中间层表征]]。把内部看不见的中间状态叫潜意识，是比喻。\n\n## 名词先行\n\n- [[隐藏层]]：输入层与输出层之间的层，状态不直接对外可见。\n- [[残差流]]：Transformer 中贯穿所有层的主干向量，每层读它、改一点、写回去。\n- [[logit lens]]：把每层中间状态解码成词的工具，看答案在哪一层浮现。\n- [[叠加态]]：同一层/同一组神经元同时承载多个功能，不是「一层一个岗位」。\n- [[感知机]]：1958 年的单层模型，连 XOR 都解不了。\n- [[多层感知机]]：多层全连接网络，靠[[反向传播]]训练，隐藏层自动学特征。\n- [[Transformer]]：2017 年的架构，每层 = 注意力子层 + MLP 子层。\n\n## 层是什么\n\n一层 = 一次变换：向量乘矩阵、过非线性，变成新向量。堆很多层是为了组合——浅层抓简单特征，深层把简单特征拼成抽象概念。\n\n## 脉络\n\n1. 1958 [[感知机]]：只有一层，能力上限很低。\n2. 1986 [[反向传播]]让[[多层感知机]]可训练：隐藏层开始自动学特征，不用手工设计特征。\n3. [[CNN]]：层级特征可视化——边缘→纹理→部件→物体。\n4. 2017 [[Transformer]]：每层 = [[注意力]]子层 + [[MLP]] 子层，[[残差流]]贯穿全程，像接力改稿。GPT-2 为 12–48 层，现代大模型几十上百层。\n\n## 每层干什么（事后测出的倾向）\n\n- 前几层：词形、位置、句法等表面信息。\n- 中间层：实体、关系、推理成形；所谓「潜意识」若有所指，多半指这一段——答案未说出口，内部已算得差不多。\n- 最后几层：把内部状态对齐到词表，决定下一个词。\n\n这是可解释性研究用探针、[[logit lens]] 等工具测出的统计倾向，不是设计时划定的分工；同一层多功能[[叠加态]]并存。\n",
-   "source_url": null,
-   "terms": [
-    "隐藏层",
-    "中间层表征",
-    "残差流",
-    "logit lens",
-    "叠加态",
-    "感知机",
-    "多层感知机",
-    "反向传播",
-    "CNN",
-    "Transformer",
-    "注意力",
-    "MLP"
-   ],
-   "created_at": "2027-01-02T04:53:51.000Z",
-   "updated_at": "2027-01-02T04:53:51.000Z"
   }
  ],
  "terms": [
@@ -871,367 +891,6 @@
    "id": 174,
    "last_attention_at": "2027-01-02T04:00:00.000Z",
    "name": "WorkBuddy",
-   "relations": []
-  },
-  {
-   "attention_count": 8,
-   "cooccurrences": [
-    {
-     "count": 6,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "INTACT-Zero"
-    },
-    {
-     "count": 3,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "数字孪生"
-    },
-    {
-     "count": 3,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "MoE"
-    },
-    {
-     "count": 3,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "Rust"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "世界动作模型"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "世界模型"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "AI Agent"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Hugging Face"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "KV缓存"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "MAGI-2"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "VLA"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-27T04:00:00.000Z",
-     "name": "本地推理"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "端到端加密"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "多Agent"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "后量子密码"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "机器人基座模型"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "具身智能"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-27T04:00:00.000Z",
-     "name": "开源大模型"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "可验证奖励强化学习"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "码班"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "密码分析"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "全双工"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "上下文窗口"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "视频监督"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "无头浏览器"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-27T04:00:00.000Z",
-     "name": "循环架构"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "ABot-Sim 0"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "Agent Harness"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Agent-Reach"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "agent-wechat"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-27T04:00:00.000Z",
-     "name": "Agent安全"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "Agent技能"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "AGENTS.md"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "AlphaBrain 2.0"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "Anthropic"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "Bloodmotion"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Coding-WAM"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Computer Use"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Cookie"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "Cursor插件"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Duo"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Engram"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Git worktree"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "GPUI"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Harness"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "itsy"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "LastKV"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Lusor"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "NVMe"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "pi"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "Qwen-Audio-4"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "Qwen-Image-3.5"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "RAG"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "Real2Sim2Real"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "RelayRouter"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Roll-JEPA"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "SFTP"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "SSH Tool"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "Swarm"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "SynapMem"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Token"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "UI-TARS"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "UIA"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Vela"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "VLM"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "WAM"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "wet-pixels"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "WoRV-0"
-    }
-   ],
-   "domain": "AI Agent/协议",
-   "entry_ids": [
-    3,
-    4,
-    8,
-    18,
-    28,
-    29,
-    30,
-    26
-   ],
-   "explanation": "Model Context Protocol，Agent 接外部工具的协议",
-   "id": 19,
-   "last_attention_at": "2026-12-31T04:00:00.000Z",
-   "name": "MCP",
    "relations": []
   },
   {
@@ -1526,6 +1185,834 @@
    "id": 111,
    "last_attention_at": "2027-01-02T04:00:00.000Z",
    "name": "Codex",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "叠加态"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "多层感知机"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "反向传播"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "感知机"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "隐藏层"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "中间层表征"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "注意力"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "CNN"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "logit lens"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "MLP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Transformer"
+    }
+   ],
+   "domain": "AI/Transformer",
+   "entry_ids": [
+    35
+   ],
+   "explanation": "贯穿所有层的主干向量，每层读写它",
+   "id": 190,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "残差流",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "残差流"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "叠加态"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "多层感知机"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "反向传播"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "感知机"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "隐藏层"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "中间层表征"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "注意力"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "CNN"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "logit lens"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "MLP"
+    }
+   ],
+   "domain": "AI/Transformer",
+   "entry_ids": [
+    35
+   ],
+   "explanation": "2017 年架构，每层=注意力子层+MLP 子层",
+   "id": 197,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "Transformer",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "残差流"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "叠加态"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "多层感知机"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "反向传播"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "感知机"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "隐藏层"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "中间层表征"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "CNN"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "logit lens"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "MLP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Transformer"
+    }
+   ],
+   "domain": "AI/Transformer",
+   "entry_ids": [
+    35
+   ],
+   "explanation": "让每个位置按相关性读取其他位置信息",
+   "id": 198,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "注意力",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "残差流"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "叠加态"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "多层感知机"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "反向传播"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "感知机"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "隐藏层"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "中间层表征"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "注意力"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "CNN"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "logit lens"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Transformer"
+    }
+   ],
+   "domain": "AI/Transformer",
+   "entry_ids": [
+    35
+   ],
+   "explanation": "Transformer 每层中的前馈子层",
+   "id": 199,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "MLP",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "残差流"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "叠加态"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "多层感知机"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "反向传播"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "感知机"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "隐藏层"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "注意力"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "CNN"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "logit lens"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "MLP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Transformer"
+    }
+   ],
+   "domain": "AI/可解释性",
+   "entry_ids": [
+    35
+   ],
+   "explanation": "模型中间层内部的向量状态",
+   "id": 189,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "中间层表征",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "残差流"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "叠加态"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "多层感知机"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "反向传播"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "感知机"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "隐藏层"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "中间层表征"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "注意力"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "CNN"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "MLP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Transformer"
+    }
+   ],
+   "domain": "AI/可解释性",
+   "entry_ids": [
+    35
+   ],
+   "explanation": "把每层中间状态解码成词，看答案在哪层浮现",
+   "id": 191,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "logit lens",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "残差流"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "多层感知机"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "反向传播"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "感知机"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "隐藏层"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "中间层表征"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "注意力"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "CNN"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "logit lens"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "MLP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Transformer"
+    }
+   ],
+   "domain": "AI/可解释性",
+   "entry_ids": [
+    35
+   ],
+   "explanation": "同一组神经元同时承载多个功能",
+   "id": 192,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "叠加态",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "残差流"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "叠加态"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "多层感知机"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "反向传播"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "感知机"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "中间层表征"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "注意力"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "CNN"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "logit lens"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "MLP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Transformer"
+    }
+   ],
+   "domain": "AI/神经网络",
+   "entry_ids": [
+    35
+   ],
+   "explanation": "输入与输出之间的层，中间状态不直接对外可见",
+   "id": 188,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "隐藏层",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "残差流"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "叠加态"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "多层感知机"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "反向传播"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "隐藏层"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "中间层表征"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "注意力"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "CNN"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "logit lens"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "MLP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Transformer"
+    }
+   ],
+   "domain": "AI/神经网络",
+   "entry_ids": [
+    35
+   ],
+   "explanation": "1958 年单层模型，连 XOR 都解不了",
+   "id": 193,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "感知机",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "残差流"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "叠加态"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "反向传播"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "感知机"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "隐藏层"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "中间层表征"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "注意力"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "CNN"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "logit lens"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "MLP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Transformer"
+    }
+   ],
+   "domain": "AI/神经网络",
+   "entry_ids": [
+    35
+   ],
+   "explanation": "多层全连接网络，隐藏层自动学特征",
+   "id": 194,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "多层感知机",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "残差流"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "叠加态"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "多层感知机"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "感知机"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "隐藏层"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "中间层表征"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "注意力"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "CNN"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "logit lens"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "MLP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Transformer"
+    }
+   ],
+   "domain": "AI/神经网络",
+   "entry_ids": [
+    35
+   ],
+   "explanation": "按梯度逐层回传误差、更新权重的训练方法",
+   "id": 195,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "反向传播",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "残差流"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "叠加态"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "多层感知机"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "反向传播"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "感知机"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "隐藏层"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "中间层表征"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "注意力"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "logit lens"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "MLP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Transformer"
+    }
+   ],
+   "domain": "AI/神经网络",
+   "entry_ids": [
+    35
+   ],
+   "explanation": "卷积神经网络，层级特征从边缘到物体",
+   "id": 196,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "CNN",
    "relations": []
   },
   {
@@ -3633,6 +4120,398 @@
    "id": 29,
    "last_attention_at": "2027-01-02T04:00:00.000Z",
    "name": "Hugging Face",
+   "relations": []
+  },
+  {
+   "attention_count": 9,
+   "cooccurrences": [
+    {
+     "count": 6,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 3,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 3,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "MoE"
+    },
+    {
+     "count": 3,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "世界模型"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "AI Agent"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "KV缓存"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "MAGI-2"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "VLA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-27T04:00:00.000Z",
+     "name": "本地推理"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "端到端加密"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "多Agent"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "后量子密码"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "机器人基座模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "具身智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-27T04:00:00.000Z",
+     "name": "开源大模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "可验证奖励强化学习"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "码班"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "密码分析"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "全双工"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "上下文窗口"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界-动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "视频监督"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "无头浏览器"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-27T04:00:00.000Z",
+     "name": "循环架构"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "ABot-Sim 0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Agent Harness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Agent-Reach"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "agent-wechat"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-27T04:00:00.000Z",
+     "name": "Agent安全"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Agent技能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AGENTS.md"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Bloodmotion"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "CAD Witness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "CadQuery"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Coding-WAM"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Computer Use"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Cookie"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Cursor插件"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Duo"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Engram"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Git worktree"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "GPUI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "GR00T 2"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Harness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "itsy"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "LastKV"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lusor"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Motty"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "NVMe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "pi"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Qwen-Audio-4"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Qwen-Image-3.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RAG"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Real2Sim2Real"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RelayRouter"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Roll-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "sail-xray"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SFTP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "SSH Tool"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Swarm"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Token"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "UI-TARS"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "UIA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Vela"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "VLM"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "WAM"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "wet-pixels"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "WoRV-0"
+    }
+   ],
+   "domain": "AI智能体/协议",
+   "entry_ids": [
+    3,
+    4,
+    8,
+    18,
+    28,
+    29,
+    30,
+    36,
+    26
+   ],
+   "explanation": "Model Context Protocol，模型与工具互通协议",
+   "id": 19,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "MCP",
    "relations": []
   },
   {
@@ -6218,6 +7097,94 @@
    "id": 136,
    "last_attention_at": "2026-12-31T04:00:00.000Z",
    "name": "WoRV-0",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界-动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "CAD Witness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "CadQuery"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Motty"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "sail-xray"
+    }
+   ],
+   "domain": "具身智能/世界-动作模型",
+   "entry_ids": [
+    36
+   ],
+   "explanation": "NVIDIA 世界-动作模型，首个公开权重 gr00t2-robodojo",
+   "id": 204,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "GR00T 2",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "CAD Witness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "CadQuery"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "GR00T 2"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Motty"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "sail-xray"
+    }
+   ],
+   "domain": "具身智能/世界-动作模型",
+   "entry_ids": [
+    36
+   ],
+   "explanation": "联合预测未来观测与动作的具身模型范式",
+   "id": 205,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "世界-动作模型",
    "relations": []
   },
   {
@@ -14872,6 +15839,138 @@
    "cooccurrences": [
     {
      "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界-动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "CAD Witness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "CadQuery"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "GR00T 2"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Motty"
+    }
+   ],
+   "domain": "开发工具/API中转",
+   "entry_ids": [
+    36
+   ],
+   "explanation": "开源中转站降智/掺水四层探针自检工具",
+   "id": 202,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "sail-xray",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界-动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "CadQuery"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "GR00T 2"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Motty"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "sail-xray"
+    }
+   ],
+   "domain": "开发工具/CAD",
+   "entry_ids": [
+    36
+   ],
+   "explanation": "开源 STEP 几何验收工具，拿 JSON 规格对尺寸孔位拓扑",
+   "id": 200,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "CAD Witness",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界-动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "CAD Witness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "GR00T 2"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Motty"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "sail-xray"
+    }
+   ],
+   "domain": "开发工具/CAD",
+   "entry_ids": [
+    36
+   ],
+   "explanation": "Python 参数化 CAD 建模库，可导出 STEP",
+   "id": 201,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "CadQuery",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "端到端加密"
     },
@@ -15241,6 +16340,50 @@
    "id": 123,
    "last_attention_at": "2026-12-30T04:00:00.000Z",
    "name": "无头浏览器",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界-动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "CAD Witness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "CadQuery"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "GR00T 2"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "sail-xray"
+    }
+   ],
+   "domain": "开发工具/终端",
+   "entry_ids": [
+    36
+   ],
+   "explanation": "Go 原生 SSH/SFTP/VNC/RDP+MCP 一体客户端",
+   "id": 203,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "Motty",
    "relations": []
   },
   {
@@ -20035,834 +21178,6 @@
    "last_attention_at": "2026-12-28T04:00:00.000Z",
    "name": "知识网络白板",
    "relations": []
-  },
-  {
-   "id": 188,
-   "name": "隐藏层",
-   "domain": "AI/神经网络",
-   "explanation": "输入与输出之间的层，中间状态不直接对外可见",
-   "attention_count": 1,
-   "last_attention_at": "2027-01-02T04:53:51.000Z",
-   "entry_ids": [
-    35
-   ],
-   "relations": [],
-   "cooccurrences": [
-    {
-     "name": "中间层表征",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "残差流",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "logit lens",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "叠加态",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "感知机",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "多层感知机",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "反向传播",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "CNN",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "Transformer",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "注意力",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "MLP",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    }
-   ]
-  },
-  {
-   "id": 189,
-   "name": "中间层表征",
-   "domain": "AI/可解释性",
-   "explanation": "模型中间层内部的向量状态",
-   "attention_count": 1,
-   "last_attention_at": "2027-01-02T04:53:51.000Z",
-   "entry_ids": [
-    35
-   ],
-   "relations": [],
-   "cooccurrences": [
-    {
-     "name": "隐藏层",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "残差流",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "logit lens",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "叠加态",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "感知机",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "多层感知机",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "反向传播",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "CNN",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "Transformer",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "注意力",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "MLP",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    }
-   ]
-  },
-  {
-   "id": 190,
-   "name": "残差流",
-   "domain": "AI/Transformer",
-   "explanation": "贯穿所有层的主干向量，每层读写它",
-   "attention_count": 1,
-   "last_attention_at": "2027-01-02T04:53:51.000Z",
-   "entry_ids": [
-    35
-   ],
-   "relations": [],
-   "cooccurrences": [
-    {
-     "name": "隐藏层",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "中间层表征",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "logit lens",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "叠加态",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "感知机",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "多层感知机",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "反向传播",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "CNN",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "Transformer",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "注意力",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "MLP",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    }
-   ]
-  },
-  {
-   "id": 191,
-   "name": "logit lens",
-   "domain": "AI/可解释性",
-   "explanation": "把每层中间状态解码成词，看答案在哪层浮现",
-   "attention_count": 1,
-   "last_attention_at": "2027-01-02T04:53:51.000Z",
-   "entry_ids": [
-    35
-   ],
-   "relations": [],
-   "cooccurrences": [
-    {
-     "name": "隐藏层",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "中间层表征",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "残差流",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "叠加态",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "感知机",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "多层感知机",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "反向传播",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "CNN",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "Transformer",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "注意力",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "MLP",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    }
-   ]
-  },
-  {
-   "id": 192,
-   "name": "叠加态",
-   "domain": "AI/可解释性",
-   "explanation": "同一组神经元同时承载多个功能",
-   "attention_count": 1,
-   "last_attention_at": "2027-01-02T04:53:51.000Z",
-   "entry_ids": [
-    35
-   ],
-   "relations": [],
-   "cooccurrences": [
-    {
-     "name": "隐藏层",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "中间层表征",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "残差流",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "logit lens",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "感知机",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "多层感知机",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "反向传播",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "CNN",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "Transformer",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "注意力",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "MLP",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    }
-   ]
-  },
-  {
-   "id": 193,
-   "name": "感知机",
-   "domain": "AI/神经网络",
-   "explanation": "1958 年单层模型，连 XOR 都解不了",
-   "attention_count": 1,
-   "last_attention_at": "2027-01-02T04:53:51.000Z",
-   "entry_ids": [
-    35
-   ],
-   "relations": [],
-   "cooccurrences": [
-    {
-     "name": "隐藏层",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "中间层表征",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "残差流",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "logit lens",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "叠加态",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "多层感知机",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "反向传播",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "CNN",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "Transformer",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "注意力",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "MLP",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    }
-   ]
-  },
-  {
-   "id": 194,
-   "name": "多层感知机",
-   "domain": "AI/神经网络",
-   "explanation": "多层全连接网络，隐藏层自动学特征",
-   "attention_count": 1,
-   "last_attention_at": "2027-01-02T04:53:51.000Z",
-   "entry_ids": [
-    35
-   ],
-   "relations": [],
-   "cooccurrences": [
-    {
-     "name": "隐藏层",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "中间层表征",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "残差流",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "logit lens",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "叠加态",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "感知机",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "反向传播",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "CNN",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "Transformer",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "注意力",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "MLP",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    }
-   ]
-  },
-  {
-   "id": 195,
-   "name": "反向传播",
-   "domain": "AI/神经网络",
-   "explanation": "按梯度逐层回传误差、更新权重的训练方法",
-   "attention_count": 1,
-   "last_attention_at": "2027-01-02T04:53:51.000Z",
-   "entry_ids": [
-    35
-   ],
-   "relations": [],
-   "cooccurrences": [
-    {
-     "name": "隐藏层",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "中间层表征",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "残差流",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "logit lens",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "叠加态",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "感知机",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "多层感知机",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "CNN",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "Transformer",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "注意力",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "MLP",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    }
-   ]
-  },
-  {
-   "id": 196,
-   "name": "CNN",
-   "domain": "AI/神经网络",
-   "explanation": "卷积神经网络，层级特征从边缘到物体",
-   "attention_count": 1,
-   "last_attention_at": "2027-01-02T04:53:51.000Z",
-   "entry_ids": [
-    35
-   ],
-   "relations": [],
-   "cooccurrences": [
-    {
-     "name": "隐藏层",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "中间层表征",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "残差流",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "logit lens",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "叠加态",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "感知机",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "多层感知机",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "反向传播",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "Transformer",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "注意力",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "MLP",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    }
-   ]
-  },
-  {
-   "id": 197,
-   "name": "Transformer",
-   "domain": "AI/Transformer",
-   "explanation": "2017 年架构，每层=注意力子层+MLP 子层",
-   "attention_count": 1,
-   "last_attention_at": "2027-01-02T04:53:51.000Z",
-   "entry_ids": [
-    35
-   ],
-   "relations": [],
-   "cooccurrences": [
-    {
-     "name": "隐藏层",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "中间层表征",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "残差流",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "logit lens",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "叠加态",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "感知机",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "多层感知机",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "反向传播",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "CNN",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "注意力",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "MLP",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    }
-   ]
-  },
-  {
-   "id": 198,
-   "name": "注意力",
-   "domain": "AI/Transformer",
-   "explanation": "让每个位置按相关性读取其他位置信息",
-   "attention_count": 1,
-   "last_attention_at": "2027-01-02T04:53:51.000Z",
-   "entry_ids": [
-    35
-   ],
-   "relations": [],
-   "cooccurrences": [
-    {
-     "name": "隐藏层",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "中间层表征",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "残差流",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "logit lens",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "叠加态",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "感知机",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "多层感知机",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "反向传播",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "CNN",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "Transformer",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "MLP",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    }
-   ]
-  },
-  {
-   "id": 199,
-   "name": "MLP",
-   "domain": "AI/Transformer",
-   "explanation": "Transformer 每层中的前馈子层",
-   "attention_count": 1,
-   "last_attention_at": "2027-01-02T04:53:51.000Z",
-   "entry_ids": [
-    35
-   ],
-   "relations": [],
-   "cooccurrences": [
-    {
-     "name": "隐藏层",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "中间层表征",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "残差流",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "logit lens",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "叠加态",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "感知机",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "多层感知机",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "反向传播",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "CNN",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "Transformer",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    },
-    {
-     "name": "注意力",
-     "count": 1,
-     "last_seen_at": "2027-01-02T04:53:51.000Z"
-    }
-   ]
   }
  ]
 }
