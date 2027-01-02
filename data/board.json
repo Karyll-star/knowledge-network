@@ -1,6 +1,49 @@
 {
  "entries": [
   {
+   "created_at": "2027-01-02T01:00:01.742Z",
+   "date": "2027-01-02",
+   "detail_md": "# AI全面版早报 2027-01-02\n\n> [!warning] 推送状态\n> 微信推送失败（prepare failed），按规矩不重试，本期贴主聊天。\n\n## 1. Agnes 3.1 Pro/Flash 开源权重（模型/开源）\nAgnes AI 2026-12-31 把 [[Agnes 3.1]] Pro 与 Flash 权重上 [[Hugging Face]]，1月1日宣布：文本/图像/视频输入、约 [[1M上下文]] 配置、原生工具调用、可选思考强度。Flash 约42B语言参/4.4B激活，[[Apache 2.0]]，BF16 约84GB显存（一张180GB或两张80GB卡）；Pro 约147B语言参/8.3B激活、含51B n-gram 表总包约198B、396GB，参考布局8张80GB卡，许可为 Qwen Community License 1.0 而非 Apache。API 价 Pro $0.15/$0.60 每百万输入/输出 token。\n> [!warning] 避坑\n> 基准全为厂商自报（DeepSWE 1.1 Pro 79.6、Flash 73.45 等），跨厂商脚手架/预算不同不可直比；模型卡明说1M是配置上限、非每种长度/模态组合都测过；Pro 许可文件带 Qwen 版权行，商用先核许可。\n链接：https://myaifeeds.com/stories/agnes-3-1-pro-flash-open-weights/\n\n## 2. OpenAI 55篇数学手稿（研究）\nOpenAI 2026-12-31（美东）往公开仓库 openai/math 合并 PR #12：55篇未公开内部模型手稿、94,055个文件、+22,430,629行。四族：无外力3D [[Navier-Stokes]] 爆破5篇、宇宙监督失效6篇、牛顿六体逃逸5篇、[[算术张量曲线]] 39篇共19,125页，宣称 [[大黎曼猜想]]、GL_n 的 Ramanujan 与 [[Langlands纲领]] 互反性等。\n> [!warning] 避坑\n> OpenAI 自己定性为「未验证的原始研究数据」而非定稿论文；截至2027-01-01独立审计0/55、[[Lean]] 形式化目录仍标 unchecked；无 Lean 形式化的结果不要当已证明引用。\n链接：https://notes.suhaib.in/docs/insights/openai-math-new-years-eve-drop-55-papers-deep-analysis/\n\n## 3. 隐私双雷：Anthropic Sift + OpenAI Codex diff（安全）\n[[Anthropic]] 12月31日披露：2024年6月至2026年12月，Claude 网页/桌面端（全计划）的聊天、项目、artifact 标题被误发给反欺诈商 [[Sift]]，部分页面地址与有限移动定位数据亦涉及；工程负责人 Rahul Patil 公开道歉，承诺公布隐私原则、审计全部供应商与自有采集，Sift 称未用于训练并配合删除。修复：移动端更新至1.260709+、刷新网页标签、重启桌面端。\n[[OpenAI]] 确认 [[Codex]] 桌面端自2026年6月起有 bug：即使分析关闭、训练开关关闭，每轮仍上传最高约1MiB本地 [[git diff]]（未提交改动+未被 .gitignore 覆盖的新文件）到分析端点；现已禁用功能、服务端丢弃并删数据。\n> [!warning] 避坑\n> 标题可能逐字复述 prompt，不是无害元数据；diff 可能含 .env 类未忽略文件，敏感仓库考虑轮换密钥。两家都称数据未用于训练，但用户侧无法独立核验留存与内部访问。\n链接：https://gizmodo.com/anthropic-apologizes-for-another-privacy-mishap-while-everyones-celebrating-the-new-year-2000859371\n链接：https://stackfutures.com/blog/openai-codex-desktop-raw-git-diffs-analytics-off-june-bug-1mib-per-turn-jan-2027/\n\n## 4. Meta-Infer 开源（推理基础设施）\n是石科技（META-STONE）1月1日把生产环境推理引擎 [[Meta-Infer]] 以 [[Apache 2.0]] 开源，附559处生产级补丁，兼容 [[SGLang]]，主攻无 [[NVLink]] 的纯 [[PCIe]] GPU 集群；一个镜像含8套部署配方（GLM-5.3/5.4、Step-5、HY4 等）。厂商测算16卡 Step-5 集群月结余约10.25万元。\n> [!warning] 避坑\n> 近10倍吞吐不是等 SLA 对比（原生 SGLang 未达全部 SLA 目标）；结余未扣电费/机房运维；全部数字厂商自报、无独立复现；配方针对 NVIDIA SM120+PCIe，多节点 PD 分离需 RDMA/InfiniBand。\n链接：https://www.ai007.site/news/797239\n\n## 5. DSSE：ICLR 2027 全满分（安全/研究）\n伯克利+Transluce 论文《Mass Producing Training Data with Surprising Side Effects》获 [[ICLR 2027]] 三位审稿人4/4/4。自动搜索框架找出 [[DSSE]]：看似日常问答、[[LoRA]] 微调后却诱发意外行为的数据集，扩展版6,915份/18种行为；72%能在另外5个 Qwen/Llama 模型上迁移；复测中96%还额外诱发平均约4种行为。64份数据集上25名 ML 研究者预测副作用准确率63%，GPT-5.6 Sol 为86%。\n> [!warning] 避坑\n> 6,575的头条计数门槛宽松（仅高于基线率，未同时卡自然性/意外性）；结论方向仍成立：微调数据光靠人眼审不够，需行为级复测。\n链接：https://www.roboind.com/news/show-htm-i-910229930-ebf78b5acc58db1271bdd4fe/\n\n## 6. AI 法规：国内草案全文 + 纽约 RAISE 生效（政策）\n中国《[[人工智能法]]》草案6章81条12月31日全文公开征求意见至2027-01-29：设「[[关键人工智能]]」最严档、开源安全港（第74条）、分档罚款（一般最高50万元、严重情形更高）；但关键AI认定阈值待后续规则、施行日期（第81条）留白，仍是草案不是现行法。\n纽约 [[RAISE Act]] 1月1日生效：前沿开发者须向州登记、发布透明度报告，关键安全事件72小时内报告（迫近死亡/重伤风险24小时内通知有关当局）；首批登记含 Anthropic、Google、Meta 等。\n链接：https://digitaltechnews.com/china-draft-ai-law-public-comment.html\n链接：https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20270101\n\n## 7. L站：联通元景接入 WorkBuddy（工具/羊毛）\nLINUX DO 1月1日帖：中国联通元景算力接入腾讯 [[WorkBuddy]]，无需另配 API；10元/月词元包（10,000元铢，试商用期1月1日–2月28日三倍到账），官方口径1元≈80万 token，可选 DeepSeek-V4-Flash 等，消耗走元铢额度不占 WorkBuddy 积分。\n> [!warning] 避坑\n> 自动续订、当月额度不结转、加油包月末清零；用订购手机号登录后确认默认模型显示联通侧再用；「推理性能提升60%+」为官方自报。\n链接：https://linux.do/t/topic/3465909\n\n## JEPA与具身智能\n### DreamOne：做梦自改进世界-动作模型\n[[DreamOne]]（arXiv 2612.51192，2026-12-31，HF Daily Papers 1月1日榜首）：[[世界动作模型]] 先生成未见任务的候选未来视频、自评筛选成功轨迹、只用视频微调（动作损失仍只在原示范上），不需新动作示范或真机试错。作者报真机 Franka 11个未见任务平均成功率29.1%→69.1%（每任务10试次），[[LIBERO]]-OOD 5.0%→25.1%（一轮）→38.3%（两轮）。\n> [!note] 对毕设的点\n> 「先想象—自评筛选—再执行」的预演校验形态可直接借：数字孪生里先筛想象成功的破拆轨迹，再下发执行。\n> [!warning] 避坑\n> 预印本未同行评审；作者自承梦境视频质量是瓶颈，增益不均（object 套件两轮后仅10.4%）。\n链接：https://huggingface.co/papers/2612.51192\n\n### Quanxta Q1：WALL-B 上第三方四足\n自变量机器人与云深处12月30日宣布合作：[[WALL-B]] 世界统一模型（视觉/语言/触觉/动作/物理预测同一网络）装上云深处四足平台成 [[Quanxta Q1]]，巡检后可开关柜门、按按钮、转旋钮；厂商报变电站一轮巡检人工约2小时→40分钟。「衍进」[[MaaS]] 12月28日更新，对外开放模型选型/适配/验证/部署。\n> [!warning] 避坑\n> 换本体需重对齐感知/控制/任务工位，跨站点泛化与适配成本未独立验证；40分钟为厂商口径。\n链接：https://www.wdn.com.cn/qianyan/202612/266951.html\n\n### INTACT-Zero 核查\n1月1日跟踪页核查：[[INTACT-Zero]] 仍无新论文、训练代码、权重与完整成功率表，社区复现分数不等于官方结果。本期无实质进展，仅因板块有其他增量附带说明。\n链接：https://jepa.fyi/pulse/solved-jepa-tracker/\n",
+   "id": 33,
+   "source_url": null,
+   "summary": "Agnes 3.1开源权重、OpenAI 55篇数学手稿、Anthropic/OpenAI隐私双雷、Meta-Infer开源、DSSE满分论文、AI法草案全文+L站联通词元包；具身板块 DreamOne 与 Quanxta Q1，INTACT-Zero无新进展。微信推送失败贴主聊天。",
+   "terms": [
+    "Agnes 3.1",
+    "Hugging Face",
+    "1M上下文",
+    "Apache 2.0",
+    "Navier-Stokes",
+    "算术张量曲线",
+    "大黎曼猜想",
+    "Langlands纲领",
+    "Lean",
+    "Anthropic",
+    "Sift",
+    "OpenAI",
+    "Codex",
+    "git diff",
+    "Meta-Infer",
+    "SGLang",
+    "NVLink",
+    "PCIe",
+    "ICLR 2027",
+    "DSSE",
+    "LoRA",
+    "人工智能法",
+    "关键人工智能",
+    "RAISE Act",
+    "WorkBuddy",
+    "DreamOne",
+    "世界动作模型",
+    "LIBERO",
+    "WALL-B",
+    "Quanxta Q1"
+   ],
+   "title": "AI全面版早报 2027-01-02",
+   "type": "news",
+   "updated_at": "2027-01-02T01:00:01.742Z"
+  },
+  {
    "created_at": "2027-01-01T12:01:26.528Z",
    "date": "2027-01-01",
    "detail_md": "---\ntitle: 增量落地晚报 2027-01-01\ndate: 2027-01-01\ntags: [晚报, 增量落地]\n---\n\n> [!note] 推送状态\n> 微信推送失败（Remote end closed connection without response），按规矩不重试，本期贴主聊天。[[JEPA]] 与具身智能板块：早报后无实质增量（INTACT-Zero 论文/代码/权重/成功率/第三方复现均无新进展），整板块静默省略。\n\n## 1. Gale：C++ 本地 AI 网关（L站今日帖）\n\n- **发生了什么**：[[Gale]] v0.9.5，C++ 写的本地 [[AI 网关]]，OpenAI/Claude/Gemini/Responses 协议自动转换、请求失败自动切中转站、多模型映射成一个；原生桌面端不用 Electron，另有命令行版，Linux/Windows/macOS。作者实测无头 CLI 空载约 8.9MB、桌面托盘 PSS 45.4MiB、完整包 18.3MB。\n- **怎么用**：中转站多、每个工具都要重配时，把工具都指向它一处配。\n- **坑**：只管模型路由，不管账号池/skill/MCP（作者自述定位）；新项目，先在非主力机试，别把主力链路直接迁过去。\n- 来源：https://linux.do/t/topic/3465010\n\n## 2. MinerU 4.5.8 实测（深读）\n\n- **发生了什么**：[[MinerU]] 4.5.8 于 12月30日晚发布，今日 GitHub 趋势第 4。把 PDF/Office/扫描件转成 [[Markdown]]/JSON，保留标题、表、公式结构；4.5 起 Office 文档不用先转 PDF。质量分 Flash/Basic/Standard/Advanced 四档。\n- **实测数据**（今日第三方实测，7 种自制文档）：12 页文本 PDF 转 3.864 秒、表结构完整；Word/Excel/PPT/HTML/CSV/LaTeX 均成功。README 自报 Standard 在 OmniDocBench 1.6 得 95.71、Basic 93.07，未独立复现。\n- **坑**：Flash 档会把小标题和正文并成一段；Word 批注与作者、PPT 演讲者备注和隐藏页默认进导出，分享前要查；文档库命令默认只转前 10 页，全本加 `--pages all`；遥测默认开，本地跑先 `mineru telemetry disable`，别加 `--remote`；许可为 Apache 2.0 加附加条件，个人用负担小，对外服务要看条款；旧版 3.x 命令与配置不兼容。\n- **怎么用**：毕设文献 PDF 先 `mineru-kit parse 文件.pdf -o 文件.md --tier flash` 本地转再喂模型，复杂双栏论文升 Standard 并对照原稿；转换结果记下日期与版本。\n- 来源：https://blog.123qwe.co.kr/mineru-ai-document-parsing-markdown-deep-dive-2027-01/\n\n## 3. HY-MT1.5 翻译模型权重开源\n\n- **发生了什么**：[[HY-MT1.5]] 1.8B 与 7B 权重今日上 Hugging Face，另有 FP8/Int4 [[量化]]版；33 种语言互译，支持术语干预、上下文翻译、格式保留；1.8B 量化后可在端侧实时跑。用 transformers v4.56.0 加载，top_k 20、top_p 0.6。\n- **怎么用**：文献翻译先拿它做一版带术语表的初译对照，再人工定稿。\n- **坑**：原源未注明许可条款，商用前先核；「1.8B 接近 7B」是发布方说法，无独立实测。\n- 来源：https://www.aimple.io/ai-brief/2027-01-01-hy-mt1-5-1-8b-on-device-capable-33-language-translation-model-released-706\n\n## 4. WorkBuddy 国内版每日免费额度（羊毛限免）\n\n- **发生了什么**：12月31日–1月14日每日赠免费额度，覆盖 Hy4.1 flash、DeepSeek-V4.1-Flash、GLM-5.3-Flash 三款（L站今日帖）。\n- **坑**：额度数字全是楼友估算且口径不一（单号约 30M/天、DS 约 50M、104M 提示限额），以自己账号显示为准；反代会掉登录、查得更严，只在客户端里正常用、别反代接主力。\n- 来源：https://linux.do/t/topic/3464375\n\n## 5. Qwen Code 0.36.0：只读命令批准收紧\n\n- **发生了什么**：[[Qwen Code]] 0.36.0 今日发布：只读 shell 命令若用了不认识的选项、或读工作区外路径，要先批准；一次性运行默认进 Ask Permissions；托管会话加推理强度控制。\n- **坑**：发布说明称无已知破坏性变更，但默认批准变化最容易让无人值守自动化卡在等批准——脚本里调用要预设批准模式。\n- 来源：https://agentradar.cc/launch/qwen-code-0-36-0\n",
@@ -642,6 +685,170 @@
  ],
  "terms": [
   {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    }
+   ],
+   "domain": "AI Agent/办公",
+   "entry_ids": [
+    33
+   ],
+   "explanation": "腾讯的 AI 办公/数字员工客户端",
+   "id": 174,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "WorkBuddy",
+   "relations": []
+  },
+  {
    "attention_count": 8,
    "cooccurrences": [
     {
@@ -1049,6 +1256,885 @@
    "id": 134,
    "last_attention_at": "2026-12-31T04:00:00.000Z",
    "name": "Agent技能",
+   "relations": []
+  },
+  {
+   "attention_count": 2,
+   "cooccurrences": [
+    {
+     "count": 2,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "可编程世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "全双工"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Agent harness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Amazon Bedrock Managed Agents"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "CH-JEPA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Gemini"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "LLaDA3.0-Live"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "Marlin-4B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MiniCPM-o 5.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "MoE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "NORA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SeedWorld"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "TinyASR"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-30T04:00:00.000Z",
+     "name": "VLA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
+    }
+   ],
+   "domain": "AI Agent/编码",
+   "entry_ids": [
+    27,
+    33
+   ],
+   "explanation": "OpenAI 的编码 Agent 产品线",
+   "id": 111,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "Codex",
+   "relations": []
+  },
+  {
+   "attention_count": 3,
+   "cooccurrences": [
+    {
+     "count": 2,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "全双工"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "MoE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "机器人基座模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "具身智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "可编程世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "全模态"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "ABot-Sim 0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "Agentic Resource Discovery"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "Banyan"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "CodeBench"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "Grok 5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "KV缓存"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "LastKV"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "LingBot"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "MAGI-2"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "MiniCPM-o 5.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "OmniAgent-Flow"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "Open Knowledge Format"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Qwen-Audio-4"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Qwen-Image-3.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "Real2Sim2Real"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "River-1-Base"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "SeedWorld"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "UI-TARS"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "VLA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "vLLM-Omni"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-31T04:00:00.000Z",
+     "name": "WAM"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
+    }
+   ],
+   "domain": "AI公司",
+   "entry_ids": [
+    29,
+    31,
+    33
+   ],
+   "explanation": "Claude 系列模型开发商",
+   "id": 126,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "Anthropic",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
+    }
+   ],
+   "domain": "AI公司",
+   "entry_ids": [
+    33
+   ],
+   "explanation": "GPT/Codex 系列开发商",
+   "id": 162,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "OpenAI",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
+    }
+   ],
+   "domain": "AI安全/微调",
+   "entry_ids": [
+    33
+   ],
+   "explanation": "具有意外副作用的数据集，微调后诱发不可预测行为",
+   "id": 169,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "DSSE",
    "relations": []
   },
   {
@@ -2153,6 +3239,378 @@
    "relations": []
   },
   {
+   "attention_count": 4,
+   "cooccurrences": [
+    {
+     "count": 3,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 3,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "具身智能"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MCP"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "MoE"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "VLA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "多Agent"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "后量子密码"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "可编程世界模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "可验证奖励强化学习"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "密码分析"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "全模态"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "全双工"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "上下文窗口"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "视频监督"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "agent-wechat"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "Agentic Resource Discovery"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AGENTS.md"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AI Agent"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "AlphaBrain 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "Banyan"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "CodeBench"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Coding-WAM"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Computer Use"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Engram"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "Grok 5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "Harness"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "KV缓存"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "LingBot"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Lusor"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "MAGI-2"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "MiniCPM-o 5.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "NVMe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "OmniAgent-Flow"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "Open Knowledge Format"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-28T04:00:00.000Z",
+     "name": "RAG"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "River-1-Base"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "SeedWorld"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "SynapMem"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Vela"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-01T04:00:00.000Z",
+     "name": "vLLM-Omni"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
+    }
+   ],
+   "domain": "AI平台",
+   "entry_ids": [
+    8,
+    31,
+    33,
+    26
+   ],
+   "explanation": "模型与数据集托管平台",
+   "id": 29,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "Hugging Face",
+   "relations": []
+  },
+  {
    "attention_count": 1,
    "cooccurrences": [
     {
@@ -2660,105 +4118,6 @@
    "id": 28,
    "last_attention_at": "2026-12-28T04:00:00.000Z",
    "name": "Computer Use",
-   "relations": []
-  },
-  {
-   "attention_count": 1,
-   "cooccurrences": [
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "可编程世界模型"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "全双工"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "Agent harness"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "AlphaBrain 2.0"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "Amazon Bedrock Managed Agents"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "CH-JEPA"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "Gemini"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "INTACT-Zero"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "LLaDA3.0-Live"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "Marlin-4B"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "MiniCPM-o 5.5"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "MoE"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "NORA"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "SeedWorld"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "SynapMem"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "TinyASR"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "VLA"
-    }
-   ],
-   "domain": "Agent/编程",
-   "entry_ids": [
-    27
-   ],
-   "explanation": "OpenAI的编程Agent产品线",
-   "id": 111,
-   "last_attention_at": "2026-12-30T04:00:00.000Z",
-   "name": "Codex",
    "relations": []
   },
   {
@@ -4140,7 +5499,7 @@
    "relations": []
   },
   {
-   "attention_count": 9,
+   "attention_count": 10,
    "cooccurrences": [
     {
      "count": 6,
@@ -4164,8 +5523,18 @@
     },
     {
      "count": 3,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 3,
      "last_seen_at": "2026-12-30T04:00:00.000Z",
      "name": "世界模型"
+    },
+    {
+     "count": 3,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Hugging Face"
     },
     {
      "count": 3,
@@ -4176,11 +5545,6 @@
      "count": 2,
      "last_seen_at": "2026-12-31T04:00:00.000Z",
      "name": "全双工"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "世界动作模型"
     },
     {
      "count": 2,
@@ -4199,8 +5563,13 @@
     },
     {
      "count": 2,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Hugging Face"
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 2,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
     },
     {
      "count": 2,
@@ -4224,8 +5593,18 @@
     },
     {
      "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-27T04:00:00.000Z",
      "name": "本地推理"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
     },
     {
      "count": 1,
@@ -4236,6 +5615,11 @@
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "多Agent"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
     },
     {
      "count": 1,
@@ -4279,6 +5663,11 @@
     },
     {
      "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "上下文窗口"
     },
@@ -4286,6 +5675,11 @@
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "视频监督"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
     },
     {
      "count": 1,
@@ -4334,23 +5728,23 @@
     },
     {
      "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-30T04:00:00.000Z",
      "name": "Amazon Bedrock Managed Agents"
     },
     {
      "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "Anthropic"
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
     },
     {
      "count": 1,
      "last_seen_at": "2026-12-30T04:00:00.000Z",
      "name": "CH-JEPA"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-30T04:00:00.000Z",
-     "name": "Codex"
     },
     {
      "count": 1,
@@ -4369,6 +5763,16 @@
     },
     {
      "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "Duo"
     },
@@ -4381,6 +5785,11 @@
      "count": 1,
      "last_seen_at": "2026-12-30T04:00:00.000Z",
      "name": "Gemini"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
     },
     {
      "count": 1,
@@ -4399,8 +5808,18 @@
     },
     {
      "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "itsy"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
     },
     {
      "count": 1,
@@ -4409,8 +5828,23 @@
     },
     {
      "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-30T04:00:00.000Z",
      "name": "LLaDA3.0-Live"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
     },
     {
      "count": 1,
@@ -4424,8 +5858,18 @@
     },
     {
      "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-30T04:00:00.000Z",
      "name": "MiniCPM-o 5.5"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
     },
     {
      "count": 1,
@@ -4434,13 +5878,33 @@
     },
     {
      "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "NVMe"
     },
     {
      "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "pi"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
     },
     {
      "count": 1,
@@ -4456,6 +5920,11 @@
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "RAG"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
     },
     {
      "count": 1,
@@ -4481,6 +5950,16 @@
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "SFTP"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
     },
     {
      "count": 1,
@@ -4524,8 +6003,18 @@
     },
     {
      "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-31T04:00:00.000Z",
      "name": "WAM"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
     }
    ],
    "domain": "具身智能/JEPA",
@@ -4538,11 +6027,12 @@
     26,
     27,
     28,
-    29
+    29,
+    33
    ],
    "explanation": "浙大18M纯仿真训练机器人策略，代码权重仍未公开",
    "id": 12,
-   "last_attention_at": "2026-12-31T04:00:00.000Z",
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
    "name": "INTACT-Zero",
    "relations": [
     {
@@ -5214,16 +6704,16 @@
    ]
   },
   {
-   "attention_count": 2,
+   "attention_count": 3,
    "cooccurrences": [
     {
-     "count": 2,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "count": 3,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
      "name": "Hugging Face"
     },
     {
-     "count": 2,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "count": 3,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
      "name": "INTACT-Zero"
     },
     {
@@ -5233,8 +6723,23 @@
     },
     {
      "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "多Agent"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
     },
     {
      "count": 1,
@@ -5258,6 +6763,11 @@
     },
     {
      "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "上下文窗口"
     },
@@ -5273,6 +6783,11 @@
     },
     {
      "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-29T04:00:00.000Z",
      "name": "agent-wechat"
     },
@@ -5280,6 +6795,11 @@
      "count": 1,
      "last_seen_at": "2026-12-29T04:00:00.000Z",
      "name": "AGENTS.md"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
     },
     {
      "count": 1,
@@ -5293,6 +6813,21 @@
     },
     {
      "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-29T04:00:00.000Z",
      "name": "Coding-WAM"
     },
@@ -5303,8 +6838,23 @@
     },
     {
      "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "Engram"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
     },
     {
      "count": 1,
@@ -5313,8 +6863,33 @@
     },
     {
      "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "KV缓存"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
     },
     {
      "count": 1,
@@ -5328,8 +6903,23 @@
     },
     {
      "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "MoE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
     },
     {
      "count": 1,
@@ -5338,13 +6928,43 @@
     },
     {
      "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "RAG"
     },
     {
      "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
+    },
+    {
+     "count": 1,
      "last_seen_at": "2026-12-29T04:00:00.000Z",
      "name": "Rust"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
     },
     {
      "count": 1,
@@ -5360,16 +6980,27 @@
      "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "VLA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
     }
    ],
    "domain": "具身智能/世界模型",
    "entry_ids": [
     8,
+    33,
     26
    ],
-   "explanation": "WAM，训练时预测未来帧以学世界动态的动作模型",
+   "explanation": "WAM，同时预测未来视频与机器人动作的模型",
    "id": 38,
-   "last_attention_at": "2026-12-29T04:00:00.000Z",
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
    "name": "世界动作模型",
    "relations": []
   },
@@ -5944,6 +7575,170 @@
    "cooccurrences": [
     {
      "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
+    }
+   ],
+   "domain": "具身智能/世界模型",
+   "entry_ids": [
+    33
+   ],
+   "explanation": "用做梦视频自改进世界-动作模型的测试时方法",
+   "id": 175,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "DreamOne",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
      "last_seen_at": "2026-12-30T04:00:00.000Z",
      "name": "可编程世界模型"
     },
@@ -6469,6 +8264,170 @@
    "cooccurrences": [
     {
      "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
+    }
+   ],
+   "domain": "具身智能/基准",
+   "entry_ids": [
+    33
+   ],
+   "explanation": "机器人操作仿真基准套件",
+   "id": 176,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "LIBERO",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
      "last_seen_at": "2026-12-31T04:00:00.000Z",
      "name": "全双工"
     },
@@ -6595,6 +8554,334 @@
    "id": 137,
    "last_attention_at": "2026-12-31T04:00:00.000Z",
    "name": "VLM",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
+    }
+   ],
+   "domain": "具身智能/基础模型",
+   "entry_ids": [
+    33
+   ],
+   "explanation": "自变量的世界统一具身基础模型",
+   "id": 177,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "WALL-B",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
+    }
+   ],
+   "domain": "具身智能/机器人",
+   "entry_ids": [
+    33
+   ],
+   "explanation": "自变量×云深处的四足巡检作业机器人",
+   "id": 178,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "Quanxta Q1",
    "relations": []
   },
   {
@@ -8496,171 +10783,6 @@
    "id": 138,
    "last_attention_at": "2027-01-01T04:00:00.000Z",
    "name": "Grok 5",
-   "relations": []
-  },
-  {
-   "attention_count": 2,
-   "cooccurrences": [
-    {
-     "count": 2,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "全双工"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "MoE"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "机器人基座模型"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "具身智能"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "可编程世界模型"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "全模态"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "ABot-Sim 0"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "Agentic Resource Discovery"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "Banyan"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "CodeBench"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "Grok 5"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "Hugging Face"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "INTACT-Zero"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "KV缓存"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "LastKV"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "LingBot"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "MAGI-2"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "MCP"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "MiniCPM-o 5.5"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "OmniAgent-Flow"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "Open Knowledge Format"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "Qwen-Audio-4"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "Qwen-Image-3.5"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "Real2Sim2Real"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "River-1-Base"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "SeedWorld"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "UI-TARS"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "VLA"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "vLLM-Omni"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-31T04:00:00.000Z",
-     "name": "WAM"
-    }
-   ],
-   "domain": "大模型/厂商",
-   "entry_ids": [
-    29,
-    31
-   ],
-   "explanation": "Claude 开发商，2027 将安全列为头号优先",
-   "id": 126,
-   "last_attention_at": "2027-01-01T04:00:00.000Z",
-   "name": "Anthropic",
    "relations": []
   },
   {
@@ -11626,6 +13748,334 @@
    "cooccurrences": [
     {
      "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
+    }
+   ],
+   "domain": "学术会议",
+   "entry_ids": [
+    33
+   ],
+   "explanation": "国际学习表征会议 2027 届",
+   "id": 168,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "ICLR 2027",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
+    }
+   ],
+   "domain": "安全/反欺诈",
+   "entry_ids": [
+    33
+   ],
+   "explanation": "第三方反欺诈与假账号检测服务商",
+   "id": 161,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "Sift",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "多Agent"
     },
@@ -12081,242 +14531,6 @@
    "relations": []
   },
   {
-   "attention_count": 3,
-   "cooccurrences": [
-    {
-     "count": 2,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "具身智能"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "世界动作模型"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "INTACT-Zero"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "MCP"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "MoE"
-    },
-    {
-     "count": 2,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "VLA"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "多Agent"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "后量子密码"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "可编程世界模型"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "可验证奖励强化学习"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "密码分析"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "全模态"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "全双工"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "上下文窗口"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "视频监督"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "数字孪生"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "agent-wechat"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "Agentic Resource Discovery"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "AGENTS.md"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "AI Agent"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "AlphaBrain 2.0"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "Anthropic"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "Banyan"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "CodeBench"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Coding-WAM"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Computer Use"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Engram"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "Grok 5"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "Harness"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "KV缓存"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "LingBot"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Lusor"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "MAGI-2"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "MiniCPM-o 5.5"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "NVMe"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "OmniAgent-Flow"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "Open Knowledge Format"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-28T04:00:00.000Z",
-     "name": "RAG"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "River-1-Base"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Rust"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "SeedWorld"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "SynapMem"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Vela"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2027-01-01T04:00:00.000Z",
-     "name": "vLLM-Omni"
-    }
-   ],
-   "domain": "工具平台/模型托管",
-   "entry_ids": [
-    8,
-    31,
-    26
-   ],
-   "explanation": "开源模型与数据集托管平台",
-   "id": 29,
-   "last_attention_at": "2027-01-01T04:00:00.000Z",
-   "name": "Hugging Face",
-   "relations": []
-  },
-  {
    "attention_count": 1,
    "cooccurrences": [
     {
@@ -12462,6 +14676,170 @@
    "id": 94,
    "last_attention_at": "2026-12-29T04:00:00.000Z",
    "name": "push protection",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
+    }
+   ],
+   "domain": "开发工具",
+   "entry_ids": [
+    33
+   ],
+   "explanation": "工作区未提交改动的文本差异",
+   "id": 163,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "git diff",
    "relations": []
   },
   {
@@ -13049,6 +15427,170 @@
    "relations": []
   },
   {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
+    }
+   ],
+   "domain": "开源/许可",
+   "entry_ids": [
+    33
+   ],
+   "explanation": "宽松开源许可，允许商用与再分发",
+   "id": 156,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "Apache 2.0",
+   "relations": []
+  },
+  {
    "attention_count": 3,
    "cooccurrences": [
     {
@@ -13346,6 +15888,1707 @@
      "to": "可编程感官"
     }
    ]
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
+    }
+   ],
+   "domain": "推理基础设施",
+   "entry_ids": [
+    33
+   ],
+   "explanation": "是石科技开源的生产推理引擎，主攻 PCIe 集群",
+   "id": 164,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "Meta-Infer",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
+    }
+   ],
+   "domain": "推理基础设施",
+   "entry_ids": [
+    33
+   ],
+   "explanation": "开源大模型推理服务框架",
+   "id": 165,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "SGLang",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
+    }
+   ],
+   "domain": "政策/法规",
+   "entry_ids": [
+    33
+   ],
+   "explanation": "中国人工智能法草案，81条征求意见中",
+   "id": 171,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "人工智能法",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
+    }
+   ],
+   "domain": "政策/法规",
+   "entry_ids": [
+    33
+   ],
+   "explanation": "草案中最严监管档位，认定阈值待定",
+   "id": 172,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "关键人工智能",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
+    }
+   ],
+   "domain": "政策/法规",
+   "entry_ids": [
+    33
+   ],
+   "explanation": "纽约州前沿 AI 安全法，2027-01-01 生效",
+   "id": 173,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "RAISE Act",
+   "relations": []
+  },
+  {
+   "attention_count": 2,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "缓存命中"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "密钥扫描"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "上下文窗口"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "事件驱动"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "数字孪生"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "推理强度"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Agent框架"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "BSD猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Bunny"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Dex5-S"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "Hypa"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2026-12-29T04:00:00.000Z",
+     "name": "push protection"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
+    }
+   ],
+   "domain": "数学/形式化证明",
+   "entry_ids": [
+    22,
+    33
+   ],
+   "explanation": "定理证明器，用于机器核查数学证明",
+   "id": 92,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "Lean",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
+    }
+   ],
+   "domain": "数学/数论",
+   "entry_ids": [
+    33
+   ],
+   "explanation": "OpenAI 手稿构造的几何对象，宣称统一大黎曼猜想等结果",
+   "id": 158,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "算术张量曲线",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
+    }
+   ],
+   "domain": "数学/数论",
+   "entry_ids": [
+    33
+   ],
+   "explanation": "所有自守 L 函数非平凡零点都在临界线上的猜想",
+   "id": 159,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "大黎曼猜想",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
+    }
+   ],
+   "domain": "数学/数论",
+   "entry_ids": [
+    33
+   ],
+   "explanation": "连接数论、表示论与几何的纲领性猜想群",
+   "id": 160,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "Langlands纲领",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
+    }
+   ],
+   "domain": "数学/物理",
+   "entry_ids": [
+    33
+   ],
+   "explanation": "流体力学基本方程组，三维无外力爆破为千禧年难题",
+   "id": 157,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "Navier-Stokes",
+   "relations": []
   },
   {
    "attention_count": 3,
@@ -13729,6 +17972,498 @@
    "cooccurrences": [
     {
      "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
+    }
+   ],
+   "domain": "模型/上下文",
+   "entry_ids": [
+    33
+   ],
+   "explanation": "约一百万 token 的配置上下文上限",
+   "id": 155,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "1M上下文",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
+    }
+   ],
+   "domain": "模型/开源权重",
+   "entry_ids": [
+    33
+   ],
+   "explanation": "Agnes AI 的多模态 MoE 模型系列，Pro/Flash 双档开源权重",
+   "id": 154,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "Agnes 3.1",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
+    }
+   ],
+   "domain": "模型/微调",
+   "entry_ids": [
+    33
+   ],
+   "explanation": "低秩适配参数高效微调方法",
+   "id": 170,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "LoRA",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
      "last_seen_at": "2026-12-28T04:00:00.000Z",
      "name": "扩散模型"
     },
@@ -13944,80 +18679,6 @@
     {
      "count": 1,
      "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "BSD猜想"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Bunny"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Dex5-S"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Hypa"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "push protection"
-    }
-   ],
-   "domain": "研究/形式化证明",
-   "entry_ids": [
-    22
-   ],
-   "explanation": "定理证明器，可机器核查证明",
-   "id": 92,
-   "last_attention_at": "2026-12-29T04:00:00.000Z",
-   "name": "Lean",
-   "relations": []
-  },
-  {
-   "attention_count": 1,
-   "cooccurrences": [
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "缓存命中"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "密钥扫描"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "上下文窗口"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "事件驱动"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "数字孪生"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "推理强度"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
-     "name": "Agent框架"
-    },
-    {
-     "count": 1,
-     "last_seen_at": "2026-12-29T04:00:00.000Z",
      "name": "Bunny"
     },
     {
@@ -14049,6 +18710,334 @@
    "id": 91,
    "last_attention_at": "2026-12-29T04:00:00.000Z",
    "name": "BSD猜想",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "PCIe"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
+    }
+   ],
+   "domain": "硬件/互联",
+   "entry_ids": [
+    33
+   ],
+   "explanation": "NVIDIA GPU 间高速互联",
+   "id": 166,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "NVLink",
+   "relations": []
+  },
+  {
+   "attention_count": 1,
+   "cooccurrences": [
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "1M上下文"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "大黎曼猜想"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "关键人工智能"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "人工智能法"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "世界动作模型"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "算术张量曲线"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Agnes 3.1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Anthropic"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Apache 2.0"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Codex"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DreamOne"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "DSSE"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "git diff"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Hugging Face"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "ICLR 2027"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "INTACT-Zero"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Langlands纲领"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Lean"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LIBERO"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "LoRA"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Meta-Infer"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Navier-Stokes"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "NVLink"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "OpenAI"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Quanxta Q1"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "RAISE Act"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "SGLang"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "Sift"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WALL-B"
+    },
+    {
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:00:00.000Z",
+     "name": "WorkBuddy"
+    }
+   ],
+   "domain": "硬件/互联",
+   "entry_ids": [
+    33
+   ],
+   "explanation": "通用高速串行总线，GPU 插槽接口",
+   "id": 167,
+   "last_attention_at": "2027-01-02T04:00:00.000Z",
+   "name": "PCIe",
    "relations": []
   },
   {
