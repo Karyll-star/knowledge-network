@@ -683,26 +683,29 @@
    "updated_at": "2026-12-27T18:31:09.577Z"
   },
   {
-   "id": 34,
+   "id": 35,
    "date": "2027-01-02",
    "type": "question",
-   "title": "潜意识层等「层」究竟是什么意思：发展脉络",
-   "summary": "「层」不是大脑的真实楼层，而是不同时代用空间比喻给心理活动分类：弗洛伊德意识/前意识/无意识，后改本我/自我/超我（功能而非层）；荣格加集体无意识；现代认知科学改讲自动化加工、内隐记忆等过程。中文「潜意识」把前意识与无意识混译，并非弗洛伊德正式术语。",
-   "detail_md": "---\ndate: 2027-01-02\ntags: [心理学, 意识]\n---\n\n# 潜意识层等「层」究竟是什么意思：发展脉络\n\n> [!note] 一句话\n> 大脑里没有真的「几层楼」。「层」是不同时代的人用空间比喻给心理活动分类，分的是：能不能觉察到、能不能主动想起来、靠什么驱动。把几套分法混在一起，就会越听越乱。\n\n## 名词先行\n\n- [[意识]]：此刻正觉察到的内容。\n- [[前意识]]：不在眼前，但一想就能调出来的内容（学号、昨天吃了什么）。\n- [[无意识]]：弗洛伊德指被压抑的欲望、冲突、创伤，主动进不去，只能从梦、口误、症状漏出。\n- [[潜意识]]：中文常用词，英文 subconscious，并非弗洛伊德正式术语，常把前意识与无意识混为一谈；冰山图是后人所画。\n- [[本我]]/[[自我]]/[[超我]]：弗洛伊德 1923 年的第二套模型，是功能角色（冲动/现实/规矩与内疚），不是层，三者都横跨意识与无意识。\n- [[集体无意识]]：荣格提出的全人类共有的原型倾向（母亲、英雄、阴影等象征），不是祖先记忆硬盘；证据争议大。\n- [[内隐记忆]]：现代认知科学的概念，不需有意识回忆也能影响行为的记忆与自动化加工。\n\n## 脉络\n\n1. 19 世纪催眠与歇斯底里研究（沙可、雅内）：意识可以分离。\n2. 弗洛伊德《梦的解析》（1900）：意识/前意识/无意识的地形学模型，核心机制是压抑。\n3. 弗洛伊德 1923 年改版：本我/自我/超我，结构模型取代地形学。「本我=潜意识层」是常见误解。\n4. 荣格扩展：个人无意识（个人经历压成的情结）+ 集体无意识（原型）。\n5. 行为主义：嫌这套不可测量，整体抛弃内省与无意识。\n6. 1950 年代认知革命：用实验把无意识加工捡回来（启动效应、内隐学习等；阈下效应需谨慎看待，效应量通常小）。\n7. 今天：神经科学讲自动化加工、习惯回路、预测加工；意识常被比作全局广播——被注意选中的信息才被全脑广泛使用。不再讲「层」。\n\n## 容易混的另一条线\n\n身体层、情绪层、灵性层、高我层，来自人本主义、超个人心理学与新时代灵性说法，与弗洛伊德不是一回事，也没有统一的操作定义。听到「层」先问：这是哪一家的分法？\n\n## 误区提醒\n\n大量加工不进意识（熟练打字、开车）是真的；但那不等于一个统一的「潜意识层」在暗中操控人，更不等于成功学说的可编程磁带（放录音改命）。\n",
+   "title": "大模型的「层」是什么意思：从感知机到 Transformer",
+   "summary": "「潜意识层」不是大模型正式术语，正式说法是隐藏层/中间层表征。一层 = 一次向量变换（矩阵乘+非线性），堆层为了组合抽象特征。脉络：感知机单层→1986 反向传播多层感知机→CNN 层级特征→2017 Transformer 每层=注意力+MLP、残差流贯穿。前层偏句法表面、中层偏语义推理、后层对齐词表输出，是事后测出的倾向而非设计分工。",
+   "detail_md": "---\ndate: 2027-01-02\ntags: [大模型, 神经网络, 可解释性]\n---\n\n# 大模型的「层」是什么意思：从感知机到 Transformer\n\n> [!note] 一句话\n> 「潜意识层」不是大模型的正式术语，正式说法是[[隐藏层]]、[[中间层表征]]。把内部看不见的中间状态叫潜意识，是比喻。\n\n## 名词先行\n\n- [[隐藏层]]：输入层与输出层之间的层，状态不直接对外可见。\n- [[残差流]]：Transformer 中贯穿所有层的主干向量，每层读它、改一点、写回去。\n- [[logit lens]]：把每层中间状态解码成词的工具，看答案在哪一层浮现。\n- [[叠加态]]：同一层/同一组神经元同时承载多个功能，不是「一层一个岗位」。\n- [[感知机]]：1958 年的单层模型，连 XOR 都解不了。\n- [[多层感知机]]：多层全连接网络，靠[[反向传播]]训练，隐藏层自动学特征。\n- [[Transformer]]：2017 年的架构，每层 = 注意力子层 + MLP 子层。\n\n## 层是什么\n\n一层 = 一次变换：向量乘矩阵、过非线性，变成新向量。堆很多层是为了组合——浅层抓简单特征，深层把简单特征拼成抽象概念。\n\n## 脉络\n\n1. 1958 [[感知机]]：只有一层，能力上限很低。\n2. 1986 [[反向传播]]让[[多层感知机]]可训练：隐藏层开始自动学特征，不用手工设计特征。\n3. [[CNN]]：层级特征可视化——边缘→纹理→部件→物体。\n4. 2017 [[Transformer]]：每层 = [[注意力]]子层 + [[MLP]] 子层，[[残差流]]贯穿全程，像接力改稿。GPT-2 为 12–48 层，现代大模型几十上百层。\n\n## 每层干什么（事后测出的倾向）\n\n- 前几层：词形、位置、句法等表面信息。\n- 中间层：实体、关系、推理成形；所谓「潜意识」若有所指，多半指这一段——答案未说出口，内部已算得差不多。\n- 最后几层：把内部状态对齐到词表，决定下一个词。\n\n这是可解释性研究用探针、[[logit lens]] 等工具测出的统计倾向，不是设计时划定的分工；同一层多功能[[叠加态]]并存。\n",
    "source_url": null,
    "terms": [
-    "意识",
-    "前意识",
-    "无意识",
-    "潜意识",
-    "本我",
-    "自我",
-    "超我",
-    "集体无意识",
-    "内隐记忆"
+    "隐藏层",
+    "中间层表征",
+    "残差流",
+    "logit lens",
+    "叠加态",
+    "感知机",
+    "多层感知机",
+    "反向传播",
+    "CNN",
+    "Transformer",
+    "注意力",
+    "MLP"
    ],
-   "created_at": "2027-01-02T04:50:24.000Z",
-   "updated_at": "2027-01-02T04:50:24.000Z"
+   "created_at": "2027-01-02T04:53:51.000Z",
+   "updated_at": "2027-01-02T04:53:51.000Z"
   }
  ],
  "terms": [
@@ -20034,488 +20037,830 @@
    "relations": []
   },
   {
-   "id": 179,
-   "name": "意识",
-   "domain": "心理学/意识研究",
-   "explanation": "此刻正觉察到的心理内容",
+   "id": 188,
+   "name": "隐藏层",
+   "domain": "AI/神经网络",
+   "explanation": "输入与输出之间的层，中间状态不直接对外可见",
    "attention_count": 1,
-   "last_attention_at": "2027-01-02T04:50:24.000Z",
+   "last_attention_at": "2027-01-02T04:53:51.000Z",
    "entry_ids": [
-    34
+    35
    ],
    "relations": [],
    "cooccurrences": [
     {
-     "name": "前意识",
+     "name": "中间层表征",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "无意识",
+     "name": "残差流",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "潜意识",
+     "name": "logit lens",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "本我",
+     "name": "叠加态",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "自我",
+     "name": "感知机",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "超我",
+     "name": "多层感知机",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "集体无意识",
+     "name": "反向传播",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "内隐记忆",
+     "name": "CNN",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "Transformer",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "注意力",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "MLP",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     }
    ]
   },
   {
-   "id": 180,
-   "name": "前意识",
-   "domain": "心理学/精神分析",
-   "explanation": "不在眼前但可主动调取的内容",
+   "id": 189,
+   "name": "中间层表征",
+   "domain": "AI/可解释性",
+   "explanation": "模型中间层内部的向量状态",
    "attention_count": 1,
-   "last_attention_at": "2027-01-02T04:50:24.000Z",
+   "last_attention_at": "2027-01-02T04:53:51.000Z",
    "entry_ids": [
-    34
+    35
    ],
    "relations": [],
    "cooccurrences": [
     {
-     "name": "意识",
+     "name": "隐藏层",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "无意识",
+     "name": "残差流",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "潜意识",
+     "name": "logit lens",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "本我",
+     "name": "叠加态",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "自我",
+     "name": "感知机",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "超我",
+     "name": "多层感知机",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "集体无意识",
+     "name": "反向传播",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "内隐记忆",
+     "name": "CNN",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "Transformer",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "注意力",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "MLP",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     }
    ]
   },
   {
-   "id": 181,
-   "name": "无意识",
-   "domain": "心理学/精神分析",
-   "explanation": "弗洛伊德指被压抑、只能间接漏出的欲望与冲突",
+   "id": 190,
+   "name": "残差流",
+   "domain": "AI/Transformer",
+   "explanation": "贯穿所有层的主干向量，每层读写它",
    "attention_count": 1,
-   "last_attention_at": "2027-01-02T04:50:24.000Z",
+   "last_attention_at": "2027-01-02T04:53:51.000Z",
    "entry_ids": [
-    34
+    35
    ],
    "relations": [],
    "cooccurrences": [
     {
-     "name": "意识",
+     "name": "隐藏层",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "前意识",
+     "name": "中间层表征",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "潜意识",
+     "name": "logit lens",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "本我",
+     "name": "叠加态",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "自我",
+     "name": "感知机",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "超我",
+     "name": "多层感知机",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "集体无意识",
+     "name": "反向传播",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "内隐记忆",
+     "name": "CNN",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "Transformer",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "注意力",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "MLP",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     }
    ]
   },
   {
-   "id": 182,
-   "name": "潜意识",
-   "domain": "心理学/精神分析",
-   "explanation": "中文常用词，非弗洛伊德正式术语，常混前意识与无意识",
+   "id": 191,
+   "name": "logit lens",
+   "domain": "AI/可解释性",
+   "explanation": "把每层中间状态解码成词，看答案在哪层浮现",
    "attention_count": 1,
-   "last_attention_at": "2027-01-02T04:50:24.000Z",
+   "last_attention_at": "2027-01-02T04:53:51.000Z",
    "entry_ids": [
-    34
+    35
    ],
    "relations": [],
    "cooccurrences": [
     {
-     "name": "意识",
+     "name": "隐藏层",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "前意识",
+     "name": "中间层表征",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "无意识",
+     "name": "残差流",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "本我",
+     "name": "叠加态",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "自我",
+     "name": "感知机",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "超我",
+     "name": "多层感知机",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "集体无意识",
+     "name": "反向传播",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "内隐记忆",
+     "name": "CNN",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "Transformer",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "注意力",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "MLP",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     }
    ]
   },
   {
-   "id": 183,
-   "name": "本我",
-   "domain": "心理学/精神分析",
-   "explanation": "冲动的功能角色，横跨意识与无意识",
+   "id": 192,
+   "name": "叠加态",
+   "domain": "AI/可解释性",
+   "explanation": "同一组神经元同时承载多个功能",
    "attention_count": 1,
-   "last_attention_at": "2027-01-02T04:50:24.000Z",
+   "last_attention_at": "2027-01-02T04:53:51.000Z",
    "entry_ids": [
-    34
+    35
    ],
    "relations": [],
    "cooccurrences": [
     {
-     "name": "意识",
+     "name": "隐藏层",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "前意识",
+     "name": "中间层表征",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "无意识",
+     "name": "残差流",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "潜意识",
+     "name": "logit lens",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "自我",
+     "name": "感知机",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "超我",
+     "name": "多层感知机",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "集体无意识",
+     "name": "反向传播",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "内隐记忆",
+     "name": "CNN",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "Transformer",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "注意力",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "MLP",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     }
    ]
   },
   {
-   "id": 184,
-   "name": "自我",
-   "domain": "心理学/精神分析",
-   "explanation": "调停冲动与现实的功能角色",
+   "id": 193,
+   "name": "感知机",
+   "domain": "AI/神经网络",
+   "explanation": "1958 年单层模型，连 XOR 都解不了",
    "attention_count": 1,
-   "last_attention_at": "2027-01-02T04:50:24.000Z",
+   "last_attention_at": "2027-01-02T04:53:51.000Z",
    "entry_ids": [
-    34
+    35
    ],
    "relations": [],
    "cooccurrences": [
     {
-     "name": "意识",
+     "name": "隐藏层",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "前意识",
+     "name": "中间层表征",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "无意识",
+     "name": "残差流",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "潜意识",
+     "name": "logit lens",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "本我",
+     "name": "叠加态",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "超我",
+     "name": "多层感知机",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "集体无意识",
+     "name": "反向传播",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "内隐记忆",
+     "name": "CNN",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "Transformer",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "注意力",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "MLP",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     }
    ]
   },
   {
-   "id": 185,
-   "name": "超我",
-   "domain": "心理学/精神分析",
-   "explanation": "规矩与内疚的功能角色",
+   "id": 194,
+   "name": "多层感知机",
+   "domain": "AI/神经网络",
+   "explanation": "多层全连接网络，隐藏层自动学特征",
    "attention_count": 1,
-   "last_attention_at": "2027-01-02T04:50:24.000Z",
+   "last_attention_at": "2027-01-02T04:53:51.000Z",
    "entry_ids": [
-    34
+    35
    ],
    "relations": [],
    "cooccurrences": [
     {
-     "name": "意识",
+     "name": "隐藏层",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "前意识",
+     "name": "中间层表征",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "无意识",
+     "name": "残差流",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "潜意识",
+     "name": "logit lens",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "本我",
+     "name": "叠加态",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "自我",
+     "name": "感知机",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "集体无意识",
+     "name": "反向传播",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "内隐记忆",
+     "name": "CNN",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "Transformer",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "注意力",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "MLP",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     }
    ]
   },
   {
-   "id": 186,
-   "name": "集体无意识",
-   "domain": "心理学/分析心理学",
-   "explanation": "荣格提出的全人类共有原型倾向",
+   "id": 195,
+   "name": "反向传播",
+   "domain": "AI/神经网络",
+   "explanation": "按梯度逐层回传误差、更新权重的训练方法",
    "attention_count": 1,
-   "last_attention_at": "2027-01-02T04:50:24.000Z",
+   "last_attention_at": "2027-01-02T04:53:51.000Z",
    "entry_ids": [
-    34
+    35
    ],
    "relations": [],
    "cooccurrences": [
     {
-     "name": "意识",
+     "name": "隐藏层",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "前意识",
+     "name": "中间层表征",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "无意识",
+     "name": "残差流",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "潜意识",
+     "name": "logit lens",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "本我",
+     "name": "叠加态",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "自我",
+     "name": "感知机",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "超我",
+     "name": "多层感知机",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "内隐记忆",
+     "name": "CNN",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "Transformer",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "注意力",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "MLP",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     }
    ]
   },
   {
-   "id": 187,
-   "name": "内隐记忆",
-   "domain": "心理学/认知科学",
-   "explanation": "不需有意识回忆即可影响行为的记忆",
+   "id": 196,
+   "name": "CNN",
+   "domain": "AI/神经网络",
+   "explanation": "卷积神经网络，层级特征从边缘到物体",
    "attention_count": 1,
-   "last_attention_at": "2027-01-02T04:50:24.000Z",
+   "last_attention_at": "2027-01-02T04:53:51.000Z",
    "entry_ids": [
-    34
+    35
    ],
    "relations": [],
    "cooccurrences": [
     {
-     "name": "意识",
+     "name": "隐藏层",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "前意识",
+     "name": "中间层表征",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "无意识",
+     "name": "残差流",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "潜意识",
+     "name": "logit lens",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "本我",
+     "name": "叠加态",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "自我",
+     "name": "感知机",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "超我",
+     "name": "多层感知机",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     },
     {
-     "name": "集体无意识",
+     "name": "反向传播",
      "count": 1,
-     "last_seen_at": "2027-01-02T04:50:24.000Z"
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "Transformer",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "注意力",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "MLP",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    }
+   ]
+  },
+  {
+   "id": 197,
+   "name": "Transformer",
+   "domain": "AI/Transformer",
+   "explanation": "2017 年架构，每层=注意力子层+MLP 子层",
+   "attention_count": 1,
+   "last_attention_at": "2027-01-02T04:53:51.000Z",
+   "entry_ids": [
+    35
+   ],
+   "relations": [],
+   "cooccurrences": [
+    {
+     "name": "隐藏层",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "中间层表征",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "残差流",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "logit lens",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "叠加态",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "感知机",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "多层感知机",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "反向传播",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "CNN",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "注意力",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "MLP",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    }
+   ]
+  },
+  {
+   "id": 198,
+   "name": "注意力",
+   "domain": "AI/Transformer",
+   "explanation": "让每个位置按相关性读取其他位置信息",
+   "attention_count": 1,
+   "last_attention_at": "2027-01-02T04:53:51.000Z",
+   "entry_ids": [
+    35
+   ],
+   "relations": [],
+   "cooccurrences": [
+    {
+     "name": "隐藏层",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "中间层表征",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "残差流",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "logit lens",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "叠加态",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "感知机",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "多层感知机",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "反向传播",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "CNN",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "Transformer",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "MLP",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    }
+   ]
+  },
+  {
+   "id": 199,
+   "name": "MLP",
+   "domain": "AI/Transformer",
+   "explanation": "Transformer 每层中的前馈子层",
+   "attention_count": 1,
+   "last_attention_at": "2027-01-02T04:53:51.000Z",
+   "entry_ids": [
+    35
+   ],
+   "relations": [],
+   "cooccurrences": [
+    {
+     "name": "隐藏层",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "中间层表征",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "残差流",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "logit lens",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "叠加态",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "感知机",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "多层感知机",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "反向传播",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "CNN",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "Transformer",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
+    },
+    {
+     "name": "注意力",
+     "count": 1,
+     "last_seen_at": "2027-01-02T04:53:51.000Z"
     }
    ]
   }
